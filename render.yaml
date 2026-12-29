@@ -1,0 +1,12 @@
+# Vaanila FM — Render Blueprint (Static Site, free)
+# Use EITHER this file (New > Blueprint) OR the manual dashboard steps
+# in DEPLOY-RENDER.md — not both, to avoid creating the service twice.
+services:
+  - type: web
+    name: vaanila-fm
+    runtime: static
+    branch: main
+    # Plain HTML/JS: nothing to build. "true" is a no-op that always succeeds.
+    buildCommand: "true"
+    # Repo root is where index.html lives.
+    staticPublishPath: .
