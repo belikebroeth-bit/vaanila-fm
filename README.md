@@ -47,6 +47,11 @@ no legacy overrides:
   with the ✎ button and synced to your person.
 - **Compact header** (48–52px), a grouped station rail on desktop, a floating
   dock + sheet on phones, and a two-column desktop layout.
+- A **design craft pass** on top: a modular type/spacing scale, an illustrated
+  cover-page hero with a page-number stamp, punched paper holes and a spine
+  line, folded card corners, striped washi tape, title highlighter swipes,
+  paperclip dashboard tiles, layered elevation, staggered tile reveals,
+  page-turn / sheet / modal motion, and clear focus-visible rings.
 - Simple notebook mode, reduced-motion support and responsive layouts for
   phone, tablet and desktop. No touch wave, ripple or aurora effects.
 
@@ -157,7 +162,7 @@ changes. `manifest.webmanifest` makes it installable on a phone.
 ## ✅ Checks
 
 The rebuilt app was validated with `node --check` on every inlined script,
-css-tree parsing of the single stylesheet, a 143-check jsdom harness covering
+css-tree parsing of the single stylesheet, a 155-check jsdom harness covering
 every station and interaction, a 19-check two-device sync simulation on a fake
 PeerJS cloud, duplicate-id / nested-button audits and a live HTTP check. No
 real-device voice call or real-browser media test is included in those checks.

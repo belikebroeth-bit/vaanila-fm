@@ -4,9 +4,9 @@
    internet to connect with your person. */
 'use strict';
 
-const CACHE = 'vaanila-fm-fresh-notebook';
+const CACHE = 'vaanila-fm-craft';
 // Still a single self-contained index.html (styles, scripts and art inlined);
-// bumped so the rebuilt notebook shell reaches installed home-screen copies.
+// bumped so the design-craft shell reaches installed home-screen copies.
 const SHELL = [
   './',
   'index.html',
