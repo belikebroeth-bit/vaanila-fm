@@ -4,9 +4,9 @@
    internet to connect with your person. */
 'use strict';
 
-const CACHE = 'vaanila-fm-doodle';
+const CACHE = 'vaanila-fm-games';
 // Still a single self-contained index.html (styles, scripts and art inlined);
-// bumped so the doodle notebook skin reaches installed home-screen copies.
+// bumped so the 120-game hub reaches installed home-screen copies.
 const SHELL = [
   './',
   'index.html',
