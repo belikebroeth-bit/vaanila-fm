@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Vaanila FM — A fresh notebook for two</title>
 <meta name="theme-color" content="#fbf7ee" />
-<meta name="description" content="Vaanila FM — a hand-drawn notebook for two. One secret key, live voice and chat, four shared pen colours, 120 couple games, gifts, a real-store wishlist, letters and daily rituals." />
+<meta name="description" content="Vaanila FM — a hand-drawn notebook for two. One secret key, live voice and chat, four shared pen colours, 15 playable duels, gifts, a real-store wishlist, letters and daily rituals." />
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="apple-touch-icon" href="icon-180.png" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📻</text></svg>" />
@@ -1107,6 +1107,51 @@ body.simple .dock{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .leave-chat-box #mLeaveYes:focus-visible,.leave-chat-box #mStay:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @media(max-width:360px){.leave-chat-box .btn-row{flex-direction:column}}
 
+
+/* ============================================================
+   22 · THE CHALLENGE — playable minigames
+   ============================================================ */
+.arcade-cup{
+  display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 4px;padding:8px 11px;
+  border:1.7px dashed var(--line);border-radius:var(--r-sm);background:var(--card-2);
+}
+.cup-title{font-family:var(--hand);font-size:14px;font-weight:700;color:var(--ink)}
+.cup-chip{
+  padding:3px 9px;border:1.6px solid var(--line);border-radius:99px;background:var(--card);
+  font-family:var(--hand);font-size:12.5px;
+}
+.cup-chip b{color:var(--accent);font-size:14px}
+.cup-chip.lead{border-color:var(--accent);background:var(--tint)}
+.cup-empty,.cup-rounds{font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--ink-3)}
+.cup-rounds{margin-left:auto}
+.arcade-modes{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0}
+.arcade-modes .chip.on{background:var(--accent);border-color:var(--accent);color:#fffdf6}
+.arcade-hud{
+  display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;
+  padding:7px 12px;margin:6px 0 10px;border:1.6px dashed var(--line);border-radius:var(--r-sm);
+  background:var(--card);font-family:var(--hand);font-size:15px;
+}
+.arcade-hud .ah b{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-right:5px}
+.arcade-hud .ah-mid{color:var(--ink-3)}
+.arcade-hud .ah-note{font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--ink-3)}
+.arcade-wrap{
+  width:100%;max-width:620px;margin:0 auto;padding:8px;border:2px solid var(--line);
+  border-radius:var(--r);background:var(--paper-2);box-shadow:var(--sketch);
+}
+#arcadeCanvas{
+  display:block;width:100%;height:auto;aspect-ratio:5/3;border-radius:10px;
+  touch-action:none;cursor:crosshair;background:var(--paper);
+}
+.arcade-actions{display:flex;gap:7px;align-items:center;justify-content:center;flex-wrap:wrap;margin:10px 0 2px;min-height:0}
+.arcade-actions .btn{min-width:46px}
+.aa-label{font-family:var(--mono);font-size:9.5px;color:var(--ink-3)}
+#gameStage .dg-score{margin-top:9px}
+@media(max-width:640px){
+  .arcade-hud{font-size:13px;gap:7px}
+  .arcade-wrap{padding:5px}
+  .arcade-modes .chip{font-size:11px}
+}
+
 </style>
 </head>
 <body data-pen="blush">
@@ -1415,12 +1460,12 @@ body.simple .dock{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
           </div>
         </div></section>
 
-        <!-- 120 GAMES -->
+        <!-- THE CHALLENGE MINIGAMES -->
         <section class="pane" data-pane="games"><div class="pane-grid">
           <div class="card wide" id="gamesHub">
             <span class="tape" aria-hidden="true"></span>
-            <div class="card-head"><h2>🎮 100+ games for two</h2><span class="tag hot" id="gameCount">120 games</span></div>
-            <p class="hint">Pick a game, play a round, and your person gets the very same round on their phone. Favourites and wins stay on this device.</p>
+            <div class="card-head"><h2>🎮 The Challenge · games for two</h2><span class="tag hot" id="gameCount">15 games</span></div>
+            <p class="hint">Real, playable little duels in our own notebook colours and sounds. Play the bot, share one phone, or challenge your person to the very same scene and keep a cup between you.</p>
             <div class="dg-toolbar">
               <input class="field" id="gameSearch" type="search" placeholder="Find a game…" autocomplete="off">
               <button class="btn" id="gameRandom" type="button">✦ Surprise me</button>
@@ -1428,6 +1473,7 @@ body.simple .dock{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
             </div>
             <div class="scroll-x" id="gameCats"></div>
             <div class="dg-meta"><span id="gameShowing"></span><span class="dg-partner hidden" id="gamePartner"></span></div>
+            <div class="arcade-cup" id="cupBoard"></div>
             <div class="dg-grid" id="gameGrid"></div>
             <div class="dg-stage hidden" id="gameStage"></div>
           </div>
@@ -1718,6 +1764,7 @@ function defaults() {
     music: { url: '', embed: '', title: '', platform: '', kind: '', control: '', playing: false, volume: 80, updated: 0 },
     watch: { url: '', embed: '', updated: 0 }, scape: '',
     boardGame: '', gameRound: 0, removed: [],
+    cup: { totals: {}, done: [], plays: 0, updated: 0 },
     account: { mode: 'guest', handle: '', dp: '', created: '' },
     couple: { dp: '', bio: '', city: '', anniversary: '', ourSong: '', status: 'Together ♡', coupleName: '' },
     chatTheme: { preset: 'paper', bubble: '#fffdf6', me: '#f9e9e4', bg: '#fbf7ee', accent: '#bd4e5b',
@@ -1748,6 +1795,9 @@ function loadState() {
   if (!S.pet || typeof S.pet !== 'object') S.pet = d.pet;
   if (!S.photo || typeof S.photo !== 'object') S.photo = d.photo;
   if (!S.surprise || typeof S.surprise !== 'object') S.surprise = d.surprise;
+  if (!S.cup || typeof S.cup !== 'object') S.cup = d.cup;
+  if (!S.cup.totals || typeof S.cup.totals !== 'object') S.cup.totals = {};
+  if (!Array.isArray(S.cup.done)) S.cup.done = [];
 }
 function save() {
   try {
@@ -1795,7 +1845,7 @@ function snapshot() {
   const lists = {}; LISTS.forEach(k => { lists[k] = S[k].slice(-200); });
   return { lists, pen: S.pen, pet: S.pet, music: S.music, watch: S.watch, scape: S.scape, name: S.name,
     boardGame: S.boardGame, startDay: S.startDay, removed: S.removed || [],
-    account: S.account, couple: S.couple, chatTheme: S.chatTheme };
+    account: S.account, couple: S.couple, chatTheme: S.chatTheme, cup: S.cup };
 }
 function applySnapshot(s) {
   if (!s || typeof s !== 'object') return;
@@ -1808,6 +1858,7 @@ function applySnapshot(s) {
   ['music', 'watch'].forEach(k => { if (s[k] && typeof s[k] === 'object' && (s[k].updated || 0) >= ((S[k] || {}).updated || 0)) S[k] = s[k]; });
   if (s.couple && typeof s.couple === 'object' && (s.couple.updated || 0) >= (S.couple.updated || 0)) S.couple = s.couple;
   if (s.chatTheme && typeof s.chatTheme === 'object' && (s.chatTheme.updated || 0) >= (S.chatTheme.updated || 0)) S.chatTheme = s.chatTheme;
+  if (s.cup && typeof s.cup === 'object' && (s.cup.updated || 0) > (S.cup.updated || 0)) S.cup = s.cup;
   if (s.account && typeof s.account === 'object') setPartnerAccount(s.account);
   if (S.chatTheme) applyChatTheme();
   if (typeof s.scape === 'string') S.scape = s.scape;
@@ -1936,7 +1987,7 @@ function applyPrefs() {
 
 const NAV = [
   { title: 'Tonight', items: [['talk', '🎙', 'Voice & hugs'], ['chat', '💬', 'Our chat'], ['themes', '🎨', 'Chat themes'], ['music', '♫', 'Music together']] },
-  { title: 'Play', items: [['draw', '✎', 'Draw together'], ['games', '🎮', '100+ games'], ['board', '🎲', 'Five board games'], ['frames', '🖼', 'Photo-a-day & frames'], ['watch', '🍿', 'Watch together']] },
+  { title: 'Play', items: [['draw', '✎', 'Draw together'], ['games', '🎮', 'The Challenge'], ['board', '🎲', 'Five board games'], ['frames', '🖼', 'Photo-a-day & frames'], ['watch', '🍿', 'Watch together']] },
   { title: 'Gifts', items: [['gifts', '🎁', 'Gift store'], ['surprise', '✦', 'Daily surprise'], ['wish', '♥', 'Wishlist'], ['shelf', '🗃', 'Collection shelf']] },
   { title: 'Keepsakes', items: [['notes', '💌', 'Miss-you notes'], ['letters', '✉', 'Letters & jar'], ['poster', '🖼', 'Poster & invite']] },
   { title: 'Us', items: [['profile', '♧', 'Our profile'], ['story', '📖', 'Our story'], ['counts', '⏳', 'Countdowns'], ['pet', '🐶', 'Our little pet'], ['reminders', '⏰', 'Gentle reminders'], ['settings', '⚙', 'Settings']] }
@@ -2048,7 +2099,7 @@ function renderDash() {
     ['💞', 'Days on air', '<div class="big">' + day + '</div><p>since ' + esc(S.startDay) + '</p>'],
     ['📻', 'Our person', '<div class="big" style="font-size:19px">' + esc(partnerName) + '</div><p>' + (connected() ? 'tuned in right now ♡' : 'waiting on the same key') + '</p>'],
     ['🪙', 'Love coins', '<div class="big">' + (Number(S.coins) || 0) + '</div><p>for gifts and our pet</p>'],
-    ['🎮', 'Games played', '<div class="big">' + Object.keys(S.played || {}).length + '</div><p>of 120 couple games</p>'],
+    ['🎮', 'Games played', '<div class="big">' + Object.keys(S.played || {}).length + '</div><p>of 15 little duels</p>'],
     ['📸', 'Photo streak', '<div class="big">' + (S.photo.streak || 0) + '</div><p>days of little frames</p>'],
     ['💌', 'Keepsakes', '<div class="big">' + (S.chat.length + S.frames.length + S.letters.length + S.jar.length) + '</div><p>notes, frames & memories</p>']
   ];
@@ -2225,169 +2276,6 @@ function leaveRoom() {
   }
   confirmBox('Leave this station? Your notebook stays on this device.', leave);
 }
-
-  const DECKS = {
-    WARM: [
-      'What was the smallest thing that made you smile today?', 'What did you eat first today?', 'Describe your day in three words.',
-      'Who did you talk to most today?', 'What song is stuck in your head?', 'What are you wearing right now?',
-      'What is one thing on your to-do list you actually finished?', 'Tea, coffee, or something else today?',
-      'What was the weather like where you are?', 'What is the last photo you took?', 'What made you tired today?',
-      'What are you looking forward to this week?', 'Name one thing on the table next to you.', 'What did you do for a break?',
-      'Which room have you spent the most time in today?', 'What is one nice thing someone said to you lately?',
-      'What would make tonight perfect?', 'What did you watch or read recently?', 'What is your current mood in one emoji?',
-      'What is one tiny thing you are grateful for?', 'What is the best thing you ate this week?',
-      'If today had a title, what would it be?', 'What is one thing you want to tell me before bed?',
-      'What is your favourite way to waste ten minutes?'
-    ],
-    DEEP: [
-      'When did you first feel we were "us"?', 'What is a memory of us you would keep forever?', 'What do you need more of from me?',
-      'What are you most afraid to tell me?', 'Where do you see us in five years?', 'What does "home" mean to you?',
-      'Which of my habits secretly makes you smile?', 'What did love look like in your family?', 'What is a dream you have never said out loud?',
-      'When do you feel most understood by me?', 'What would you want our life to look like on a slow Sunday?',
-      'What is something you have forgiven me for?', 'What do you admire most about yourself?', 'What do you want us to be known for?',
-      'What is a fear you would like me to hold with you?', 'Which moment changed how you see me?', 'What does a good apology look like to you?',
-      'What is one thing you would like us to try together?', 'How do you know you are loved?', 'What is a boundary that matters to you?',
-      'What do you miss about an earlier version of us?', 'What would you write in a letter to us ten years from now?',
-      'What makes you feel safe?', 'What is one thing we never talk about but maybe should?'
-    ],
-    EITHER: [
-      'A long walk||A long nap', 'Cook together||Order in', 'Beach at sunrise||Mountains at dusk', 'Text me all day||One long call at night',
-      'Rainy window||Sunny balcony', 'A big party||Just the two of us', 'Sweet||Savoury', 'Old film||New series',
-      'Surprise trip||Planned itinerary', 'Singing in the car||Silence in the car', 'Breakfast date||Midnight snack',
-      'Handwritten letter||Voice note', 'Dress up||Stay in pyjamas', 'Hot chai||Cold coffee', 'Board games||Movie marathon',
-      'A photo of us||A song for us', 'Talk about the future||Talk about the past', 'Cuddles||Space', 'Cooking||Cleaning up',
-      'City lights||Village quiet', 'One big gift||Tiny gifts often', 'Spontaneous||Scheduled', 'Dance||Doodle',
-      'Tell me first||Let me guess'
-    ],
-    DARE: [
-      'Send me a compliment in a silly voice.', 'Make up a three-line poem about what you can see.', 'Do your best impression of me.',
-      'Name five things you love about today in fifteen seconds.', 'Send a selfie making your strangest face.',
-      'Sing the chorus of any song, dramatically.', 'Tell me a joke — the worse the better.', 'Draw a heart with your eyes closed and show me.',
-      'Say "I adore you" in a made-up accent.', 'Invent a secret handshake and describe it.', 'Give the room around you a five-star review.',
-      'Make a sound effect for your current mood.', 'Write a tiny love note in under twenty words.', 'Imitate a movie trailer voice about dinner.',
-      'Send me an emoji story with exactly five emojis.', 'Dance for ten seconds, no music.', 'Describe me using only food words.',
-      'Whisper something sweet, then say it loudly.', 'Make up a nickname for the moon.', 'Tell me the last thing that made you laugh, in character.',
-      'Balance something on your head for twenty seconds.', 'Find something red near you and show me.', 'Give our frequency a jingle.',
-      'Say three nice things about yourself, out loud.'
-    ],
-    WORD: [
-      'Name a food that starts with the letter M.', 'Say the first word that comes to mind when I say "home".',
-      'Finish the sentence: "If we had a free afternoon we would…"', 'Name a song with the word "love" in it.',
-      'Give me a word that rhymes with "sky".', 'Name three things that are round.',
-      'Make a two-word story about us.', 'Name a place we have never been together.', 'Say a word that begins with the last letter of "frequency".',
-      'Describe our last date in exactly six words.', 'Name a colour that feels like a Sunday.', 'Invent a word for the feeling of missing someone a little.',
-      'Give me a word that starts with "S" and ends with "e".', 'Name an animal that would make a terrible roommate.',
-      'Finish: "The best thing about rainy days is…"', 'Write a haiku about tea.', 'Name something you can never have too much of.',
-      'Say a word in another language that you find beautiful.', 'Make a sentence where every word starts with "L".',
-      'Describe me in one compound word (like "sunshine").', 'Name a smell that takes you back to childhood.', 'Give this round a title in three words.'
-    ],
-    GUESS: [
-      'I am thinking of the first film we watched together::The first film', 'This clue is about a place you always mention::Your favourite place',
-      'Guess the number between 1 and 20 I picked::7', 'I am thinking of a food you would never share::Your secret snack',
-      'This song has been in my head all day::The earworm', 'Name the thing I always forget to charge::My phone',
-      'Guess which emoji describes my mood today::♡', 'I am thinking of the first thing we ever cooked together::Our first recipe',
-      'This memory involves rain::A rainy day together', 'Guess the word: it has four letters and means everything here::love',
-      'I am thinking of a small thing you do that I notice::Your little habit', 'Guess how many messages we sent this week::A lot!',
-      'This clue is about a song we both know::Our song', 'I am thinking of the last thing that made you laugh::The joke',
-      'Guess which colour I would paint our front door::Your choice', 'This one is about a plan we never finished::That plan',
-      'I am thinking of the smell of a place we love::Home', 'Guess the word: not a place, but where we feel safe::us',
-      'This clue is about something tiny but precious::A small keepsake', 'I am thinking of the hour we usually call::Late night',
-      'Guess which of us said "good night" first last night::The sweet one', 'This memory has music in it::A song moment',
-      'I am thinking of a promise we made::That promise', 'Guess the thing we always say at the same time::Our inside joke'
-    ],
-    QUIZ: [
-      'Which planet is known as the Red Planet?::Venus|Mars|Jupiter|Mercury::1',
-      'How many strings does a standard guitar have?::4|5|6|7::2',
-      'What is the chemical symbol for gold?::Go|Gd|Au|Ag::2',
-      'Which language has the most native speakers?::English|Hindi|Mandarin Chinese|Spanish::2',
-      'In which year did the first moon landing happen?::1965|1969|1972|1959::1',
-      'What does "FM" stand for in radio?::Frequency Modulation|Fast Music|Far Medium|Frequency Mix::0',
-      'Which fruit is botanically a berry?::Strawberry|Banana|Peach|Cherry::1',
-      'How many colours are in a rainbow (traditionally)?::5|6|7|8::2',
-      'Which animal can sleep standing up?::Cow|Horse|Cat|Dog::1',
-      'What is the capital of Tamil Nadu?::Coimbatore|Madurai|Chennai|Salem::2',
-      'Which instrument measures temperature?::Barometer|Thermometer|Hygrometer|Seismograph::1',
-      'How many minutes are in a day?::1240|1440|1640|86400::1',
-      'Which planet has the most moons (of these)?::Earth|Mars|Jupiter|Venus::2',
-      'What is the largest organ of the human body?::Heart|Liver|Skin|Brain::2',
-      'Which of these is a prime number?::21|27|29|33::2',
-      'What does a "crescendo" mean in music?::Getting quieter|Getting louder|Getting faster|Stopping::1',
-      'Which ocean is the largest?::Atlantic|Indian|Arctic|Pacific::3',
-      'How many players are on a standard chess side?::8|12|16|20::2',
-      'Which vitamin does sunlight help the body make?::A|C|D|B12::2',
-      'What is the smallest prime number?::0|1|2|3::2'
-    ],
-    DRAW: [
-      'Draw our dream home in ten seconds.', 'Draw the view from your window.', 'Draw me as a cartoon animal.',
-      'Draw today\'s weather as a face.', 'Draw the thing you ate first today.', 'Draw a imaginary pet for us.',
-      'Draw our frequency as a shape.', 'Draw a map of a place we would visit.', 'Draw your mood as a squiggle.',
-      'Draw a bouquet without flowers.', 'Draw the last film we watched in one symbol.', 'Draw a tiny spaceship for two.',
-      'Draw a cup that describes your day.', 'Draw an alien who says hello.', 'Draw our story in three panels.',
-      'Draw a monster made of household objects.', 'Draw a heart using only straight lines.', 'Draw the moon with a personality.',
-      'Draw a city in the clouds.', 'Draw a gift you would give me.', 'Draw a song.', 'Draw us as two dots and anything else you like.',
-      'Draw a garden at midnight.', 'Draw the first thing you will do after this.'
-    ],
-    SPIN: [
-      'A blanket fort and a film', 'Cook a recipe neither of us knows', 'A walk with no destination', 'Swap playlists for the evening',
-      'Breakfast for dinner', 'A photo walk around the block', 'Tea and a long talk', 'A tiny picnic indoors',
-      'Write each other a letter', 'Stargaze for ten minutes', 'A no-phones hour', 'Learn a two-step dance together',
-      'Make a shared playlist', 'Order the weirdest thing on the menu', 'Rewatch an old favourite', 'Draw each other badly',
-      'A "ten questions" night', 'Bake something small', 'A sunset call, even if apart', 'Read aloud to each other',
-      'A mini puzzle tournament', 'Plan a trip we cannot take yet', 'A gratitude round', 'Dance in the kitchen',
-      'A memory-lane slideshow', 'Try a new snack each', 'A story one sentence at a time', 'Nothing at all, just us'
-    ],
-    RATE: [
-      'How was today, 1 to 10?', 'How much do you like surprise plans?', 'Rate our last date.', 'How cosy is your spot right now?',
-      'Rate this song', 'How sleepy are you?', 'How much do you love rainy weather?', 'Rate your current snack.',
-      'How well do I know your mood today?', 'Rate our next imaginary holiday.', 'How good is a slow Sunday?',
-      'Rate my last joke honestly', 'How much do you miss me right now?', 'Rate the film we last saw.', 'How brave are you feeling today?',
-      'Rate your energy in one number.', 'How excited are you for tomorrow?', 'Rate this little game.',
-      'How much do you like handwritten notes?', 'Rate our frequency as a vibe.', 'How warm is the light where you are?',
-      'Rate how much you want a treat.', 'How well did we do this week?', 'Rate the feeling of being understood.'
-    ]
-  };
-  const GRID_BOARDS = [
-    ['Couple Bingo', ['Said "I love you"', 'Shared a snack', 'Sent a selfie', 'Made each other laugh', 'A long call', 'Said thank you', 'A silly voice note', 'Planned something', 'A goodnight message', 'A shared song', 'A tiny secret', 'A hug (or an air hug)']],
-    ['Date Night Checklist', ['Cooked together', 'Dressed up', 'Candles or fairy lights', 'A playlist', 'No phones for an hour', 'Dessert', 'A slow dance', 'A photo', 'A new recipe', 'A film', 'A walk', 'A goodnight kiss']],
-    ['Bucket List Board', ['See the northern lights', 'A road trip', 'Learn a dance', 'A sunrise together', 'Plant something', 'A train journey', 'Swim in the sea', 'A cooking class', 'A concert', 'A museum date', 'Write a song', 'A tiny adventure']],
-    ['Little Adventures Grid', ['A new café', 'A new street', 'A new song', 'A new food', 'A new word', 'A new game', 'A new view', 'A new photo', 'A new story', 'A new smell', 'A new sound', 'A new memory']],
-    ['Cosy Night Bingo', ['Blanket', 'Warm drink', 'Dim lights', 'Old film', 'Pillows everywhere', 'Pyjamas before 8', 'Rain outside', 'A shared snack', 'A quiet call', 'A story read aloud', 'Nothing on the calendar', 'One more episode']],
-    ['Kindness Squares', ['A compliment', 'A thank-you', 'A surprise note', 'Did a chore', 'Let them choose', 'Listened fully', 'Sent a song', 'Made tea', 'Checked in', 'Forgave quickly', 'Encouraged', 'Said "I am here"']],
-    ['Memory Checklist', ['First hello', 'First photo', 'First song', 'First meal', 'First fight', 'First trip', 'First gift', 'First "I love you"', 'First inside joke', 'First goodnight', 'First plan', 'First dance']],
-    ['Travel Dreams Board', ['A mountain', 'A beach', 'A city at night', 'A train window', 'A tiny airport', 'A map', 'Street food', 'A museum', 'A sunset', 'A language we cannot speak', 'A long walk', 'A postcard home']],
-    ['12 Things To Do Together', ['Bake', 'Draw', 'Sing', 'Write', 'Walk', 'Watch', 'Listen', 'Cook', 'Dance', 'Plan', 'Rest', 'Laugh']],
-    ['Our Yes-List', ['Try something new', 'Say yes to a walk', 'Say yes to dancing', 'Say yes to a silly photo', 'Say yes to a second helping', 'Say yes to a slow morning', 'Say yes to a question', 'Say yes to a detour', 'Say yes to a story', 'Say yes to a call', 'Say yes to a nap', 'Say yes to us']]
-  ];
-
-  /* -------------------------------------------------------------- 120 game definitions */
-  const CATS = [
-    { key: 'warm', name: 'Warm-up', type: 'prompt', deck: 'WARM', emoji: '☕', how: 'Take turns answering one little question each round. No right answers, just you two catching up.' },
-    { key: 'deep', name: 'Deep talk', type: 'prompt', deck: 'DEEP', emoji: '🌙', how: 'One question, as much time as you need. Answer honestly, listen gently, then draw the next one.' },
-    { key: 'either', name: 'This or That', type: 'either', deck: 'EITHER', emoji: '⚖️', how: 'Both pick one secretly. Your choices appear together — then argue happily about it.' },
-    { key: 'dare', name: 'Tiny dares', type: 'challenge', deck: 'DARE', emoji: '🎯', how: 'A 30-second challenge for one or both of you. Do it, tap "Done!", then draw another.' },
-    { key: 'word', name: 'Word play', type: 'word', deck: 'WORD', emoji: '✏️', how: 'Type your answer and send it. Both answers are revealed together when you have each sent one.' },
-    { key: 'guess', name: 'Guess & reveal', type: 'guess', deck: 'GUESS', emoji: '🔮', how: 'Read the clue, make a guess out loud, then reveal. Claim a point if you knew it!' },
-    { key: 'quiz', name: 'Quiz night', type: 'quiz', deck: 'QUIZ', emoji: '🧠', how: 'Four options, one correct. Keep your own score, compare with your person after each round.' },
-    { key: 'draw', name: 'Doodle games', type: 'draw', deck: 'DRAW', emoji: '🖍', how: 'Draw the prompt on the shared whiteboard — or on paper and send a photo. Next prompt anytime.' },
-    { key: 'spin', name: 'Spin & pick', type: 'spin', deck: 'SPIN', emoji: '🎡', how: 'Spin for a tiny idea for the two of you. Same spin on both phones, so no arguments.' },
-    { key: 'rate', name: 'Rate it', type: 'rating', deck: 'RATE', emoji: '⭐', how: 'Both rate 1 to 10 secretly. The numbers are revealed together — then explain yours.' },
-    { key: 'grid', name: 'Checklist games', type: 'grid', deck: 'GRID', emoji: '🗳', how: 'Tick squares together as you do them. Both phones stay in sync. Five in a line wins a hug.' },
-    { key: 'timer', name: 'Against the clock', type: 'timer', deck: 'DARE', emoji: '⏱', how: 'Sixty seconds on the clock. Do the challenge, tap "Done!", then go again.' }
-  ];
-  const TITLES = {
-    warm: ['Two-Minute Catch-Up', 'The "Today" Round', 'First Impressions', 'Small Talk, Big Smiles', 'Five Favourites', 'The Compliment Round', 'Morning Coffee Questions', 'Hi, How Was Your Day?', 'Ten Tiny Answers', 'The Warm-Up Lap'],
-    deep: ['Midnight Questions', 'The "Us" Interview', 'Future Us', 'Things I Never Said', 'Memory Lane', 'What We Believe', 'The Gratitude Round', 'Fears & Dreams', 'Our Definition of Love', 'Letters We Would Write'],
-    either: ['This or That: Classics', 'Would You Rather: Home', 'Sweet or Savoury', 'Adventure or Cosy', 'This or That: Date Night', 'Big Choices, Small Choices', 'Rainy Day Picks', 'Travel Tug-of-War', 'The "Forever" Edition', 'Silly Either/Or'],
-    dare: ['30-Second Dares', 'The Compliment Challenge', 'Voice Note Dares', 'Make-Me-Laugh', 'The Selfie Swap', 'Tiny Acts of Love', 'Accent Challenge', 'One-Minute Dance-Off', 'The Impossible Serious Face', 'Dare Roulette'],
-    word: ['Word Association', 'Categories Race', 'Rhyme Time', 'A-to-Z About Us', 'Finish the Sentence', 'Two-Word Stories', 'Last Letter', 'Secret Code Words', 'Haiku for You', 'The Alphabet Game'],
-    guess: ['Guess the Memory', 'Who Said It?', 'Guess My Number', 'The Clue Game', 'Mystery Song', 'Guess the Emoji', 'How Well Do You Know Me?', 'Blind Ranking', 'Secret Reveal', 'Twenty Clues'],
-    quiz: ['Us Trivia', 'Love & Movies Quiz', 'Music Quiz', 'Foodie Quiz', 'Around-the-World Quiz', 'The 90s Quiz', 'Science of Love', 'Random Facts Quiz', 'Tamil Cinema Quiz', 'General Knowledge Duel'],
-    draw: ['Doodle Me This', 'Blind Portrait', 'Pass-the-Doodle', 'Emoji to Drawing', 'One-Line Challenge', 'Draw Our Future Home', 'Pictionary Lite', 'Squiggle Story', 'Two-Handed Drawing', 'Doodle a Memory'],
-    spin: ['Date Night Spinner', 'What Is for Dinner?', 'Song Roulette', 'Movie Night Wheel', 'Weekend Picker', 'Treat Ourselves Spin', 'Random Act of Love', 'Topic Wheel', 'Location Lottery', 'Spin a Memory'],
-    rate: ['Rate Our Day', 'The 1-to-10 Game', 'Guess My Rating', 'Rate the Date', 'Food Ratings', 'Song Scale', 'How Much Do You Love…?', 'Rate the Memory', 'The Honest Scale', 'Score the Moment'],
-    grid: ['Couple Bingo', 'Date Night Checklist', 'The Bucket List Board', 'Little Adventures Grid', 'Cosy Night Bingo', 'Kindness Squares', 'Memory Checklist', 'Travel Dreams Board', '12 Things To Do Together', 'Our Yes-List'],
-    timer: ['60-Second Story', 'Speed Compliments', 'One-Minute List', 'Rapid Fire Questions', 'Quick Draw Duel', '30-Second Alphabet', 'Fast Five', 'Beat the Clock Dares', 'The Minute of Us', 'Lightning Round']
-  };
 
 
 /* ---------------------------------------------------------- 8. talk, hugs & knocks */
@@ -2929,237 +2817,1180 @@ function wireWish() {
 }
 
 
-/* ---------------------------------------------------------- 15. 120 games for two */
-const GAMES = [];
-CATS.forEach(c => (TITLES[c.key] || []).forEach((t, i) => GAMES.push({
-  id: c.key + '-' + i, cat: c.key, catName: c.name, type: c.type, deck: c.deck,
-  title: t, emoji: c.emoji, how: c.how, idx: i, seed: hash(t + '|' + c.key + '|vfm2'),
-  board: c.type === 'grid' ? GRID_BOARDS[i % GRID_BOARDS.length] : null
-})));
-const gameById = id => GAMES.find(g => g.id === id);
-const GC = { cur: null, partner: null, cat: 'all', q: '', fav: false };
-function boardFor(g, r) { return GRID_BOARDS[(g.idx + (Number(r) || 0)) % GRID_BOARDS.length]; }
-function deckFor(g) { return g.type === 'grid' ? boardFor(g, GC.cur ? GC.cur.round : 0)[1] : DECKS[g.deck]; }
-function orderFor(g) {
-  const n = deckFor(g).length, r = rng(g.seed), a = Array.from({ length: n }, (_, i) => i);
-  for (let i = n - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
-  return a;
-}
-function item() { const d = deckFor(GC.cur.g); return d[GC.cur.order[GC.cur.round % GC.cur.order.length]]; }
-function stopGameTimer() { if (GC.cur && GC.cur.timerId) { clearInterval(GC.cur.timerId); GC.cur.timerId = null; } }
-function startGameTimer() {
-  stopGameTimer();
-  const c = GC.cur; if (!c) return;
-  c.time = c.g.type === 'timer' ? 60 : 30;
-  c.timerId = setInterval(() => {
-    if (!GC.cur || GC.cur !== c) return stopGameTimer();
-    c.time--;
-    const t = $('#dgTimer'); if (t) t.textContent = c.time > 0 ? (c.time < 10 ? '0' + c.time : c.time) + 's' : 'Time\'s up!';
-    if (c.time <= 0) { stopGameTimer(); sfx('error'); toast('⏱ Time\'s up! Show me what you did ♡'); }
-  }, 1000);
-}
-function openGame(g) {
-  if (!g) return;
-  stopGameTimer();
-  GC.cur = { g, order: orderFor(g), round: 0, mine: null, theirs: null, revealed: false, ticks: [], rTicks: [], score: 0,
-    time: 0, quizPick: null, timerId: null };
-  S.played[g.id] = (S.played[g.id] || 0) + 1; save();
-  GC.partner = g.id;
-  const st = $('#gameStage'); st.classList.remove('hidden');
-  renderStage();
-  if (g.type === 'timer' || g.type === 'challenge') startGameTimer();
-  send('game', { a: 'play', id: g.id, round: 0 });
-  sfx('game'); haptic(12);
-  try { st.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
-}
-function closeGame() {
-  stopGameTimer(); GC.cur = null;
-  $('#gameStage').classList.add('hidden');
-  send('game', { a: 'close' }); renderGameGrid();
-}
-function gameBubble(label, val) { return '<div class="dg-bubble"><b>' + esc(label) + '</b>' + esc(val) + '</div>'; }
-function gameReveal() {
-  const c = GC.cur;
-  if (c.mine == null && c.theirs == null) return '';
-  return '<div class="dg-reveal">' +
-    (c.mine != null && c.mine !== '' ? gameBubble('You', c.mine) : '<div class="dg-bubble"><b>You</b>thinking…</div>') +
-    (c.theirs != null && c.theirs !== '' ? gameBubble('Your person', c.theirs) : '<div class="dg-bubble"><b>Your person</b>waiting…</div>') + '</div>';
-}
-function gamePanel() {
-  const c = GC.cur, g = c.g, it = item();
-  switch (g.type) {
-    case 'prompt': return '<p class="dg-q">“' + esc(it) + '”</p>' + gameReveal();
-    case 'either': {
-      const p = String(it).split('||');
-      return '<p class="dg-small">Pick one — your choices reveal together ♡</p><div class="dg-choices">' +
-        p.map(x => '<button type="button" class="dg-choice' + (c.mine === x ? ' picked' : '') + '" data-choice="' + esc(x) + '">' + esc(x) + '</button>').join('') +
-        '</div>' + gameReveal();
-    }
-    case 'challenge': case 'timer': return '<p class="dg-timer" id="dgTimer">' + (c.time || (g.type === 'timer' ? 60 : 30)) + 's</p>' +
-      '<p class="dg-q">' + esc(it) + '</p><div class="btn-row" style="justify-content:center"><button class="btn primary" data-act="done">Done! ♡</button></div>' +
-      (c.mine === 'done' ? '<p class="dg-small">You did it ✦</p>' : '') + (c.theirs === 'done' ? '<p class="dg-small">Your person did it too ♡</p>' : '');
-    case 'word': return '<p class="dg-q">' + esc(it) + '</p>' +
-      (c.mine == null ? '<input class="field" id="dgAnswer" maxlength="120" placeholder="Your answer…" style="max-width:320px"><div class="btn-row" style="justify-content:center"><button class="btn primary" data-act="answer">Send answer ♡</button></div>' : '') + gameReveal();
-    case 'guess': {
-      const p = String(it).split('::');
-      return '<p class="dg-small">A little clue for you:</p><p class="dg-q" style="font-size:17px">“' + esc(p[0]) + '”</p>' +
-        (c.revealed ? '<p class="dg-small">✦ ' + esc(p[1]) + '</p><div class="btn-row" style="justify-content:center"><button class="btn primary" data-act="knew">I knew it +1</button></div>'
-          : '<div class="btn-row" style="justify-content:center"><button class="btn" data-act="reveal">Reveal answer</button></div>') +
-        (c.theirs === 'knew' ? '<p class="dg-small">Your person knew it too ♡</p>' : '');
-    }
-    case 'quiz': {
-      const p = String(it).split('::'), opts = p[1].split('|'), correct = Number(p[2]);
-      return '<p class="dg-q">' + esc(p[0]) + '</p><div class="dg-choices">' +
-        opts.map((o, i) => '<button type="button" class="dg-choice' + (c.quizPick != null ? (i === correct ? ' correct' : (i === c.quizPick ? ' wrong' : '')) : '') +
-          '" data-quiz="' + i + '"' + (c.quizPick != null ? ' disabled' : '') + '>' + esc(o) + '</button>').join('') + '</div>' +
-        (c.quizPick != null ? '<p class="dg-small">' + (c.quizPick === correct ? 'Yes! +1 point ✦' : 'Not quite — ' + esc(opts[correct]) + ' ♡') + '</p>' : '') +
-        (c.theirs != null ? '<p class="dg-small">Your person picked ' + esc(c.theirs) + '</p>' : '');
-    }
-    case 'draw': return '<p class="dg-q">“' + esc(it) + '”</p><p class="dg-small">Draw it on the shared whiteboard, or on paper and send a photo.</p>' +
-      '<div class="btn-row" style="justify-content:center"><button class="btn primary" data-act="board">✎ Go to whiteboard</button></div>' +
-      (c.theirs === 'drawing' ? '<p class="dg-small">Your person is drawing too ♡</p>' : '');
-    case 'spin': return '<p class="dg-small">Tonight, the spin says…</p><p class="dg-q">' + esc(it) + '</p>';
-    case 'rating': return '<p class="dg-q">' + esc(it) + '</p><div class="dg-rate">' +
-      Array.from({ length: 10 }, (_, i) => '<button type="button" class="' + (Number(c.mine) === i + 1 ? 'on' : '') + '" data-rate="' + (i + 1) + '">' + (i + 1) + '</button>').join('') + '</div>' + gameReveal();
-    case 'grid': {
-      const b = boardFor(g, c.round), d = b[1];
-      return '<p class="dg-small">' + esc(b[0]) + ' · tap a square to tick it</p><div class="dg-bingo">' +
-        d.map((x, i) => '<button type="button" class="dg-cell' + (c.ticks.includes(i) || c.rTicks.includes(i) ? ' on' : '') + '" data-cell="' + i + '">' + esc(x) + '</button>').join('') + '</div>';
-    }
-    default: return '<p class="dg-q">Let\'s play ♡</p>';
+/* ============================================================
+   15 · THE CHALLENGE — playable two-player minigames
+   Notebook graphics, our pen colours and our sound effects.
+   Every game is playable against a bot, two on one phone, or as
+   a same-scene challenge against your person (scores synced).
+   ============================================================ */
+const A_W = 400, A_H = 240;
+const A_PEN = { blush: '#bd4e5b', peony: '#a9623c', sage: '#3f776e', violet: '#7a5f8d' };
+const aCol = () => A_PEN[document.body.dataset.pen] || A_PEN.blush;
+const bCol = () => '#3f776e' === aCol() ? '#a9623c' : '#3f776e';
+const A_INK = '#2b3947', A_PAPER = '#fbf7ee', A_PAPER2 = '#f5efdf', A_HI = '#f6e3a0';
+const A_LINE = 'rgba(43,57,71,.24)', A_FAINT = 'rgba(43,57,71,.09)';
+const clampA = (v, a, b) => Math.max(a, Math.min(b, v));
+const distA = (x, y, u, v) => Math.hypot(x - u, y - v);
+
+const A_CATS = [
+  { key: 'table', emoji: '🎯', name: 'Tabletop' },
+  { key: 'duel', emoji: '⚔', name: 'Duels' },
+  { key: 'sport', emoji: '⚽', name: 'Sport' },
+  { key: 'speed', emoji: '🏁', name: 'Speed' },
+  { key: 'classic', emoji: '♟', name: 'Classics' }
+];
+/* Titles follow the 2 Player Games : the Challenge collection. */
+const ARCADE = [
+  { id: 'pong', title: 'Ping Pong', emoji: '🏓', cat: 'table', kind: 'paddle', cfg: {},
+    how: 'Move your racket with a finger, W/S or ↑/↓. First to 5 wins — the ball gets quicker with every hit.' },
+  { id: 'hockey', title: 'Air Hockey', emoji: '🏒', cat: 'table', kind: 'paddle', cfg: { hockey: 1 },
+    how: 'Slide the round striker into the puck and send it through the gap in your opponent\u2019s goal.' },
+  { id: 'pool', title: 'Pool', emoji: '🎱', cat: 'table', kind: 'aim', cfg: {},
+    how: 'Pull back from the cue ball and let go. Pot a ball to keep your turn; six balls on a tiny table.' },
+  { id: 'golf', title: 'Mini Golf', emoji: '⛳', cat: 'table', kind: 'aim', cfg: { golf: 1 },
+    how: 'Aim with a pull-back drag, mind the little walls, and find the hole in as few strokes as you can.' },
+  { id: 'spinner', title: 'Spinner War', emoji: '🌀', cat: 'duel', kind: 'sumo', cfg: { spin: 1 },
+    how: 'Two spinning tops, one shrinking stage. Hold your side of the screen to push and shove them off.' },
+  { id: 'sumo', title: 'Sumo', emoji: '🤼', cat: 'duel', kind: 'sumo', cfg: {},
+    how: 'Bump your person out of the ring. Three pushes win the bout — the floor is a wobbly circle.' },
+  { id: 'snakes', title: 'Snakes', emoji: '🐍', cat: 'duel', kind: 'snakes', cfg: {},
+    how: 'Don\u2019t touch either trail or the edge. Steer with WASD / arrows, or tap your half of the board.' },
+  { id: 'swords', title: 'Sword Duels', emoji: '🗡', cat: 'duel', kind: 'sword', cfg: {},
+    how: 'Hold to charge (or press Space), release on the glowing clash to strike. First to three touches.' },
+  { id: 'barrier', title: 'Barrier', emoji: '🧱', cat: 'duel', kind: 'barrier', cfg: {},
+    how: 'Dodge the falling bars in your lane. Three hearts each; last one standing takes the round.' },
+  { id: 'hippos', title: 'Hungry Hippos', emoji: '🦛', cat: 'duel', kind: 'hippos', cfg: {},
+    how: 'Tap the marbles in your half to gobble them up. Twenty seconds, most marbles wins.' },
+  { id: 'penalty', title: 'Penalty Kicks', emoji: '⚽', cat: 'sport', kind: 'penalty', cfg: {},
+    how: 'Pick one of five lanes and shoot. The keeper dives — five shots to beat them.' },
+  { id: 'racing', title: 'Racing Cars', emoji: '🏎', cat: 'speed', kind: 'race', cfg: {},
+    how: 'Steer with A/D or a finger, keep to the oval and be first to three laps.' },
+  { id: 'ttt', title: 'Tic Tac Toe', emoji: '❌', cat: 'classic', kind: 'grid', cfg: { n: 3, need: 3 },
+    how: 'The pen-and-paper classic, drawn in ink. Tap a square; three in a row wins.' },
+  { id: 'five', title: '5 in a Row', emoji: '⭕', cat: 'classic', kind: 'grid', cfg: { n: 9, need: 5 },
+    how: 'A bigger paper grid: five marks in a line, any direction, wins the duel.' },
+  { id: 'chess', title: 'Casual Chess', emoji: '♟', cat: 'classic', kind: 'route', cfg: { board: 'chess' },
+    how: 'Our full chess board lives in the board-games station — this tile opens it with the pieces ready.' }
+];
+const gameByIdA = id => ARCADE.find(g => g.id === id);
+const AC = { cur: null, cat: 'all', q: '', fav: false, mode: 'bot', raf: 0, ctx: null,
+  partner: null, challenge: null, results: {}, hudHtml: '', actionsHtml: '' };
+
+/* ---------------------------------------------------------- world factory */
+function newWorld(g, seed, mode) {
+  const w = {
+    g: g, seed: seed, mode: mode, rng: rng(seed >>> 0), W: A_W, H: A_H,
+    t: 0, over: false, winner: '', msg: '', flash: 0, score: { a: 0, b: 0 },
+    keys: {}, ptr: { a: { x: 100, y: 120, down: false }, b: { x: 300, y: 120, down: false } },
+    a: {}, b: {}, ball: null, cells: [], parts: [], blocks: [], pockets: [], marbles: [],
+    turn: 'a', round: 0, shots: 0, think: 0, acc: 0, spawn: 0, lives: { a: 3, b: 3 },
+    aiming: false, aim: { x: 0, y: 0 }, gfx: {}
+  };
+  switch (g.kind) {
+    case 'paddle': initPaddle(w); break;
+    case 'sumo': initSumo(w); break;
+    case 'snakes': initSnakes(w); break;
+    case 'aim': initAim(w); break;
+    case 'penalty': initPenalty(w); break;
+    case 'race': initRace(w); break;
+    case 'sword': initSword(w); break;
+    case 'hippos': initHippos(w); break;
+    case 'barrier': initBarrier(w); break;
+    case 'grid': initGrid(w); break;
   }
+  return w;
+}
+function aiOn(w) { return w.mode !== 'local'; }
+function other(p) { return p === 'a' ? 'b' : 'a'; }
+function aSay(w, msg, sound) { w.msg = msg; w.flash = 1.15; if (sound) sfx(sound); }
+
+/* ------------------------------- paddle: ping pong & air hockey */
+function initPaddle(w) {
+  w.hockey = !!w.g.cfg.hockey;
+  w.a = { x: 24, y: 120, target: 120 };
+  w.b = { x: 376, y: 120, target: 120 };
+  w.ball = { x: 200, y: 120, vx: (w.rng() < .5 ? -1 : 1) * (w.hockey ? 165 : 195),
+    vy: (w.rng() * 2 - 1) * 90, r: w.hockey ? 9 : 6 };
+}
+function servePaddle(w, towards) {
+  w.ball.x = 200; w.ball.y = 120;
+  w.ball.vx = (towards === 'a' ? -1 : 1) * (w.hockey ? 165 : 195);
+  w.ball.vy = (w.rng() * 2 - 1) * 95;
+}
+function stPaddle(w, dt) {
+  if (aiOn(w)) {
+    const lag = w.hockey ? 5.2 : 6.4;
+    const want = w.ball.vx > 0 ? w.ball.y + (w.ball.vy * .14) : 120 + Math.sin(w.t * 1.3) * 22;
+    w.b.target += clampA(want - w.b.target, -155 * dt, 155 * dt);
+  }
+  ['a', 'b'].forEach(p => {
+    const o = w[p];
+    if (w.keys[p === 'a' ? 'up' : 'arrowup']) o.target -= 260 * dt;
+    if (w.keys[p === 'a' ? 'down' : 'arrowdown']) o.target += 260 * dt;
+    o.target = clampA(o.target, 26, 214);
+    o.y += clampA(o.target - o.y, -285 * dt, 285 * dt);
+  });
+  const b = w.ball;
+  b.x += b.vx * dt; b.y += b.vy * dt;
+  if (b.y < b.r + 3) { b.y = b.r + 3; b.vy = Math.abs(b.vy); sfx('tick'); }
+  if (b.y > A_H - b.r - 3) { b.y = A_H - b.r - 3; b.vy = -Math.abs(b.vy); sfx('tick'); }
+  let hit = false;
+  if (w.hockey) {
+    ['a', 'b'].forEach(p => {
+      const o = w[p];
+      if (distA(b.x, b.y, o.x, o.y) < 16 + b.r) {
+        const nx = (b.x - o.x) / (distA(b.x, b.y, o.x, o.y) || 1), ny = (b.y - o.y) / (distA(b.x, b.y, o.x, o.y) || 1);
+        const sp = Math.max(190, Math.hypot(b.vx, b.vy) * 1.03);
+        b.vx = nx * sp + (p === 'a' ? 24 : -24); b.vy = ny * sp * .8;
+        b.x = o.x + nx * (17 + b.r); hit = true;
+      }
+    });
+  } else {
+    if (b.vx < 0 && b.x - b.r < w.a.x + 6 && b.x > w.a.x - 10 && Math.abs(b.y - w.a.y) < 31) {
+      b.vx = Math.abs(b.vx) * 1.045 + 6; b.vy += (b.y - w.a.y) * 3.4; b.x = w.a.x + 8 + b.r; hit = true;
+    }
+    if (b.vx > 0 && b.x + b.r > w.b.x - 6 && b.x < w.b.x + 10 && Math.abs(b.y - w.b.y) < 31) {
+      b.vx = -Math.abs(b.vx) * 1.045 - 6; b.vy += (b.y - w.b.y) * 3.4; b.x = w.b.x - 8 - b.r; hit = true;
+    }
+  }
+  if (hit) { sfx('tick'); haptic(8); }
+  const goal = w.hockey ? 44 : A_H;
+  if (b.x < -b.r) {
+    if (w.hockey && Math.abs(b.y - 120) > goal) { b.x = b.r + 2; b.vx = Math.abs(b.vx); return; }
+    w.score.b++; aSay(w, w.mode === 'local' ? '⭕ scores!' : 'They scored', 'error');
+    servePaddle(w, 'b');
+  } else if (b.x > A_W + b.r) {
+    if (w.hockey && Math.abs(b.y - 120) > goal) { b.x = A_W - b.r - 2; b.vx = -Math.abs(b.vx); return; }
+    w.score.a++; aSay(w, '✦ Point for us!', 'win'); servePaddle(w, 'a');
+  }
+  if (w.score.a >= 5 || w.score.b >= 5 || w.t > 95) endWorld(w, w.score.a === w.score.b ? 'draw' : (w.score.a > w.score.b ? 'a' : 'b'));
+}
+
+/* -------------------------------- sumo: spinner war & sumo */
+function initSumo(w) {
+  w.cx = 200; w.cy = 120; w.R = 104; w.spin = !!w.g.cfg.spin;
+  w.a = { x: 152, y: 120, vx: 0, vy: 0, r: 16 };
+  w.b = { x: 248, y: 120, vx: 0, vy: 0, r: 16 };
+}
+function resetSumo(w) {
+  w.a = { x: 152, y: 120, vx: 0, vy: 0, r: 16 };
+  w.b = { x: 248, y: 120, vx: 0, vy: 0, r: 16 };
+  w.t = 0;
+}
+function stSumo(w, dt) {
+  w.R = w.spin ? Math.max(74, 104 - w.t * 2.4) : 104;
+  const push = (p, dx, dy) => {
+    const o = w[p]; const m = Math.hypot(dx, dy) || 1;
+    o.vx += dx / m * 340 * dt; o.vy += dy / m * 340 * dt;
+  };
+  if (w.ptr.a.down) push('a', w.ptr.a.x - w.a.x, w.ptr.a.y - w.a.y);
+  if (w.mode === 'local' && w.ptr.b.down) push('b', w.ptr.b.x - w.b.x, w.ptr.b.y - w.b.y);
+  if (aiOn(w)) {
+    const dx = w.a.x - w.b.x + Math.sin(w.t * 2.1) * 18, dy = w.a.y - w.b.y;
+    push('b', dx, dy);
+  }
+  if (w.keys.a) push('a', -1, 0); if (w.keys.d) push('a', 1, 0);
+  if (w.keys.w) push('a', 0, -1); if (w.keys.s) push('a', 0, 1);
+  ['a', 'b'].forEach(p => {
+    const o = w[p];
+    o.vx *= Math.pow(.986, dt * 60); o.vy *= Math.pow(.986, dt * 60);
+    const sp = Math.hypot(o.vx, o.vy);
+    if (sp > 185) { o.vx *= 185 / sp; o.vy *= 185 / sp; }
+    o.x += o.vx * dt; o.y += o.vy * dt;
+  });
+  const dd = distA(w.a.x, w.a.y, w.b.x, w.b.y), md = w.a.r + w.b.r;
+  if (dd < md && dd > 0) {
+    const nx = (w.b.x - w.a.x) / dd, ny = (w.b.y - w.a.y) / dd, overlap = md - dd;
+    w.a.x -= nx * overlap / 2; w.a.y -= ny * overlap / 2;
+    w.b.x += nx * overlap / 2; w.b.y += ny * overlap / 2;
+    const rel = (w.b.vx - w.a.vx) * nx + (w.b.vy - w.a.vy) * ny;
+    if (rel < 0) {
+      const imp = -rel * .86;
+      w.a.vx -= nx * imp; w.a.vy -= ny * imp; w.b.vx += nx * imp; w.b.vy += ny * imp;
+      if (Math.abs(rel) > 55) { sfx('knock'); haptic(14); }
+    }
+  }
+  const oa = distA(w.a.x, w.a.y, w.cx, w.cy) > w.R - w.a.r;
+  const ob = distA(w.b.x, w.b.y, w.cx, w.cy) > w.R - w.b.r;
+  if (oa || ob) {
+    const win = oa && ob ? 'draw' : (oa ? 'b' : 'a');
+    if (win === 'a') w.score.a++; else if (win === 'b') w.score.b++;
+    aSay(w, win === 'a' ? '✦ Pushed them out!' : win === 'b' ? 'Out of the ring!' : 'Both out — a draw', win === 'a' ? 'win' : 'error');
+    if (w.score.a >= 3 || w.score.b >= 3) { endWorld(w, w.score.a > w.score.b ? 'a' : 'b'); return; }
+    resetSumo(w);
+  }
+  if (w.t > 90) endWorld(w, w.score.a === w.score.b ? 'draw' : (w.score.a > w.score.b ? 'a' : 'b'));
+}
+
+/* ------------------------------------------------------------- snakes */
+function initSnakes(w) {
+  w.cell = 10; w.cols = 40; w.rows = 24; w.acc = 0; w.moves = 0;
+  w.a = { x: 6, y: 12, dx: 1, dy: 0, alive: true };
+  w.b = { x: 33, y: 11, dx: -1, dy: 0, alive: true };
+  w.trail = {};
+  w.trail['6,12'] = 'a'; w.trail['33,11'] = 'b';
+  w.parts = [];
+}
+function snakeSafe(w, x, y) {
+  return x >= 0 && y >= 0 && x < w.cols && y < w.rows && !w.trail[x + ',' + y];
+}
+function snakeLook(w, p, dx, dy) {
+  const s = w[p]; let n = 0;
+  for (let k = 1; k <= 8; k++) { if (!snakeSafe(w, s.x + dx * k, s.y + dy * k)) break; n++; }
+  return n;
+}
+function snakeAI(w) {
+  const s = w.b, opts = [[s.dx, s.dy], [-s.dy, s.dx], [s.dy, -s.dx]];
+  let best = null, score = -1;
+  opts.forEach(o => {
+    if (o[0] === -s.dx && o[1] === -s.dy) return;
+    let v = snakeLook(w, 'b', o[0], o[1]) + w.rng() * .6;
+    const nx = s.x + o[0], ny = s.y + o[1];
+    if (Math.abs(nx - w.a.x) + Math.abs(ny - w.a.y) < 3) v -= 1;
+    if (v > score) { score = v; best = o; }
+  });
+  if (best) { s.dx = best[0]; s.dy = best[1]; }
+}
+function snakeTurn(w, p, dx, dy) {
+  const s = w[p];
+  if (!s || !s.alive || (dx === -s.dx && dy === -s.dy)) return;
+  s.dx = dx; s.dy = dy;
+}
+function stSnakes(w, dt) {
+  w.acc += dt;
+  if (w.acc < .095) return;
+  w.acc = 0; w.moves++;
+  if (aiOn(w)) snakeAI(w);
+  ['a', 'b'].forEach(p => {
+    const s = w[p]; if (!s.alive) return;
+    const nx = s.x + s.dx, ny = s.y + s.dy;
+    if (!snakeSafe(w, nx, ny)) { s.alive = false; return; }
+    s.x = nx; s.y = ny; w.trail[nx + ',' + ny] = p;
+    w.parts.push({ x: nx, y: ny, p: p });
+    if (w.parts.length > 480) w.parts.shift();
+  });
+  if (w.moves % 8 === 0) sfx('tick');
+  if (w.a.alive && w.b.alive) return;
+  const win = !w.a.alive && !w.b.alive ? 'draw' : (!w.b.alive ? 'a' : 'b');
+  w.score[win === 'a' ? 'a' : win === 'b' ? 'b' : 'a'] += win === 'draw' ? 0 : 1;
+  endWorld(w, win);
+}
+
+/* ------------------------------------- aim: pool & mini golf (pull-back shots) */
+function initAim(w) {
+  w.golf = !!w.g.cfg.golf;
+  if (w.golf) {
+    w.ball = { x: 62, y: 186, vx: 0, vy: 0, r: 7 };
+    w.hole = { x: 338, y: 62, r: 13 };
+    w.walls = [];
+    for (let i = 0; i < 3; i++) w.walls.push({ x: 135 + i * 70, y: 40 + Math.floor(w.rng() * 3) * 45, w: 12, h: 62 });
+    w.shots = 0; w.score.a = 0;
+  } else {
+    w.pockets = [{ x: 10, y: 10 }, { x: 200, y: 8 }, { x: 390, y: 10 },
+      { x: 10, y: 230 }, { x: 200, y: 232 }, { x: 390, y: 230 }];
+    w.parts = [{ x: 92, y: 120, vx: 0, vy: 0, r: 7, cue: true, col: A_INK }];
+    const cols = [aCol(), bCol(), A_HI, aCol(), bCol(), A_HI];
+    for (let row = 0; row < 3; row++) for (let k = 0; k <= row; k++) {
+      w.parts.push({ x: 266 + row * 17, y: 120 - row * 9 + k * 18, vx: 0, vy: 0, r: 7, col: cols[(row + k) % cols.length] });
+    }
+    w.turn = 'a'; w.think = .8; w.lastBalls = w.parts.length;
+  }
+  w.aiming = false; w.shooting = false; w.aim = { x: 0, y: 0 };
+}
+function aimShoot(w, dx, dy, power) {
+  const p = w.golf ? w.ball : w.parts[0];
+  if (!p || w.shooting) return;
+  const m = Math.hypot(dx, dy) || 1, sp = clampA(power || 230, 80, 420);
+  p.vx = dx / m * sp; p.vy = dy / m * sp;
+  w.shooting = true; w.shots++; sfx('whoosh'); haptic(10);
+}
+function stAim(w, dt) {
+  if (w.t > 120) { if (!w.golf) w.score.a = w.score.a || 0; endWorld(w, w.golf ? 'b' : (w.score.a === w.score.b ? 'draw' : (w.score.a > w.score.b ? 'a' : 'b'))); return; }
+  const balls = w.golf ? [w.ball] : w.parts;
+  let moving = false;
+  balls.forEach(p => {
+    if (Math.abs(p.vx) + Math.abs(p.vy) < 3) { p.vx = 0; p.vy = 0; return; }
+    moving = true;
+    p.x += p.vx * dt; p.y += p.vy * dt;
+    p.vx *= Math.pow(.976, dt * 60); p.vy *= Math.pow(.976, dt * 60);
+    if (p.x < p.r + 8) { p.x = p.r + 8; p.vx = Math.abs(p.vx) * .82; }
+    if (p.x > A_W - p.r - 8) { p.x = A_W - p.r - 8; p.vx = -Math.abs(p.vx) * .82; }
+    if (p.y < p.r + 8) { p.y = p.r + 8; p.vy = Math.abs(p.vy) * .82; }
+    if (p.y > A_H - p.r - 8) { p.y = A_H - p.r - 8; p.vy = -Math.abs(p.vy) * .82; }
+    if (w.golf) w.walls.forEach(o => {
+      if (p.x + p.r > o.x && p.x - p.r < o.x + o.w && p.y + p.r > o.y && p.y - p.r < o.y + o.h) {
+        const cx = o.x + o.w / 2, cy = o.y + o.h / 2;
+        if (Math.abs(p.x - cx) / (o.w / 2) > Math.abs(p.y - cy) / (o.h / 2)) { p.vx = -p.vx * .8; p.x += p.vx * dt * 2; }
+        else { p.vy = -p.vy * .8; p.y += p.vy * dt * 2; }
+      }
+    });
+  });
+  if (!w.golf) {
+    for (let i = 0; i < balls.length; i++) for (let j = i + 1; j < balls.length; j++) {
+      const p = balls[i], q = balls[j], dd = distA(p.x, p.y, q.x, q.y);
+      if (dd > 0 && dd < p.r + q.r) {
+        const nx = (q.x - p.x) / dd, ny = (q.y - p.y) / dd;
+        const rel = (q.vx - p.vx) * nx + (q.vy - p.vy) * ny;
+        if (rel < 0) {
+          const im = -rel * .88;
+          p.vx -= nx * im; p.vy -= ny * im; q.vx += nx * im; q.vy += ny * im;
+          sfx('tick');
+        }
+        const ov = (p.r + q.r - dd) / 2;
+        p.x -= nx * ov; p.y -= ny * ov; q.x += nx * ov; q.y += ny * ov;
+      }
+    }
+  }
+  if (w.golf) {
+    if (distA(w.ball.x, w.ball.y, w.hole.x, w.hole.y) < w.hole.r && Math.hypot(w.ball.vx, w.ball.vy) < 150) {
+      w.ball.vx = 0; w.ball.vy = 0; w.score.a = Math.max(0, 600 - w.shots * 100);
+      aSay(w, '⛳ In the hole in ' + w.shots + ' strokes!', 'win');
+      endWorld(w, 'a'); return;
+    }
+  } else {
+    w.parts.slice(1).forEach((p, i) => {
+      const pk = w.pockets.find(o => distA(p.x, p.y, o.x, o.y) < 13);
+      if (pk) { p.gone = true; p.vx = 0; p.vy = 0; p.x = -50; p.y = -50; if (w.turn === 'a') { w.score.a++; aSay(w, '🎱 Pot!', 'win'); } else w.score.b++; }
+    });
+    w.parts = w.parts.filter(p => !p.gone);
+    if (!w.parts[0]) { w.parts.push({ x: 92, y: 120, vx: 0, vy: 0, r: 7, cue: true, col: A_INK }); }
+    if (w.parts.length === 1) { endWorld(w, w.score.a === w.score.b ? 'draw' : (w.score.a > w.score.b ? 'a' : 'b')); return; }
+  }
+  if (w.shooting && !moving) {
+    w.shooting = false;
+    if (w.golf) {
+      if (w.shots >= 6) { w.score.a = Math.max(0, 600 - w.shots * 100); endWorld(w, 'b'); return; }
+      aSay(w, 'Stroke ' + (w.shots + 1) + ' — pull back and let go', 'tick');
+    } else {
+      const pottedThisTurn = w.parts.length < 10 && w.lastBalls !== w.parts.length;
+      w.lastBalls = w.parts.length;
+      if (w.turn === 'a') { if (pottedThisTurn) aSay(w, '✦ Again!', 'win'); else { w.turn = 'b'; w.think = .7; } }
+      else { w.turn = 'a'; w.think = 0; }
+      if (w.shots >= 12) { endWorld(w, w.score.a === w.score.b ? 'draw' : (w.score.a > w.score.b ? 'a' : 'b')); return; }
+    }
+  }
+  if (aiOn(w) && w.turn === 'b' && !w.shooting && !w.golf) {
+    w.think -= dt;
+    if (w.think <= 0) {
+      const cue = w.parts[0], tgt = w.parts.slice(1).sort((x, y) => distA(x.x, x.y, cue.x, cue.y) - distA(y.x, y.y, cue.x, cue.y))[0];
+      if (tgt) aimShoot(w, tgt.x - cue.x, tgt.y - cue.y, 250 + w.rng() * 90);
+      w.think = 1.2;
+    }
+  }
+}
+
+/* ------------------------------------------------------------ penalty kicks */
+function initPenalty(w) {
+  w.round = 0; w.lane = -1; w.keeper = -1; w.anim = 0; w.phase = 'aim';
+  w.score.a = 0; w.keeperPlan = [];
+  for (let i = 0; i < 5; i++) w.keeperPlan.push(w.rng() < .36 ? -1 : Math.floor(w.rng() * 5));
+  aSay(w, 'Pick a lane to shoot ✦');
+}
+function penaltyShoot(w, lane) {
+  if (w.phase !== 'aim' || lane < 0 || lane > 4) return;
+  let k = w.keeperPlan[w.round];
+  if (k === -1 || k === lane) k = (lane + 1 + Math.floor(w.rng() * 4)) % 5;
+  w.keeper = k; w.lane = lane; w.phase = 'fly'; w.anim = 0; sfx('whoosh');
+}
+function stPenalty(w, dt) {
+  if (w.phase !== 'fly') return;
+  w.anim += dt / .72;
+  if (w.anim >= 1) {
+    const goal = w.keeper !== w.lane;
+    if (goal) w.score.a++;
+    aSay(w, goal ? '⚽ GOAL!' : '🧤 Saved!', goal ? 'win' : 'error');
+    if (goal) hearts(5);
+    w.round++; w.phase = 'aim'; w.lane = -1; w.keeper = -1; w.anim = 0;
+    if (w.round >= 5) endWorld(w, 'a');
+  }
+}
+
+/* -------------------------------------------------------------- racing cars */
+function initRace(w) {
+  w.way = [];
+  for (let i = 0; i < 32; i++) { const a = i / 32 * Math.PI * 2 - Math.PI / 2; w.way.push({ x: 200 + Math.cos(a) * 145, y: 120 + Math.sin(a) * 84 }); }
+  w.a = { x: 200, y: 204, ang: -Math.PI / 2, spd: 0, lap: 0, next: 0 };
+  w.b = { x: 200, y: 36, ang: Math.PI / 2, spd: 0, lap: 0, next: 16 };
+  w.score.a = 0; w.score.b = 0;
+}
+function stRace(w, dt) {
+  ['a', 'b'].forEach(p => {
+    const c = w[p]; let steer = 0, acc = 1;
+    if (p === 'a') {
+      if (w.keys.a || w.keys.arrowleft) steer = -1;
+      if (w.keys.d || w.keys.arrowright) steer = 1;
+      if (w.ptr.a.down) {
+        const want = Math.atan2(w.ptr.a.y - c.y, w.ptr.a.x - c.x);
+        let d = want - c.ang; while (d > Math.PI) d -= Math.PI * 2; while (d < -Math.PI) d += Math.PI * 2;
+        steer = clampA(d * 2.2, -1, 1);
+      }
+    } else if (aiOn(w)) {
+      const wp = w.way[c.next % 32], want = Math.atan2(wp.y - c.y, wp.x - c.x);
+      let d = want - c.ang; while (d > Math.PI) d -= Math.PI * 2; while (d < -Math.PI) d += Math.PI * 2;
+      steer = clampA(d * 2, -1, 1); acc = .96;
+    } else {
+      if (w.keys.arrowleft) steer = -1; if (w.keys.arrowright) steer = 1;
+      if (w.ptr.b.down) { const want = Math.atan2(w.ptr.b.y - c.y, w.ptr.b.x - c.x); let d = want - c.ang; steer = clampA(d * 2.2, -1, 1); }
+    }
+    const rr = Math.hypot((c.x - 200) / 145, (c.y - 120) / 84);
+    if (rr < .72 || rr > 1.28) { c.spd *= Math.pow(.94, dt * 60); acc = .55; }
+    c.spd = clampA(c.spd + 105 * acc * dt, 0, 158);
+    c.ang += steer * 2.5 * dt;
+    c.x += Math.cos(c.ang) * c.spd * dt; c.y += Math.sin(c.ang) * c.spd * dt;
+    c.x = clampA(c.x, 8, 392); c.y = clampA(c.y, 8, 232);
+    const wp = w.way[c.next % 32];
+    if (distA(c.x, c.y, wp.x, wp.y) < 30) {
+      c.next++;
+      if (c.next % 32 === 0) { c.lap++; if (c.lap >= 3) { w.score[p] = 1000 - Math.round(w.t * 10); endWorld(w, p); return; } sfx('win'); }
+    }
+  });
+  w.score.a = w.a.lap; w.score.b = w.b.lap;
+  if (w.t > 75) endWorld(w, w.a.lap === w.b.lap ? 'draw' : (w.a.lap > w.b.lap ? 'a' : 'b'));
+}
+
+/* ------------------------------------------------------------- sword duels */
+function initSword(w) {
+  w.a = { x: 110, charge: 0, hold: false, hp: 3, strike: 0 };
+  w.b = { x: 290, charge: 0, hold: false, hp: 3, strike: 0 };
+  w.clash = 0; w.window = false; w.think = 1.2; w.score.a = 0; w.score.b = 0;
+  aSay(w, 'Hold to charge — release when the ring glows');
+}
+function swordStrike(w, p) {
+  const s = w[p];
+  if (!w.window || s.hold === false && s.charge < .35) return;
+  s.hold = false;
+  const power = s.charge >= .55 ? 1 : 0;
+  const otherStrike = w[other(p)].strike;
+  if (power && otherStrike <= 0) {
+    w.score[p]++; s.strike = .45; s.charge = 0;
+    w.window = false; w.clash = 1.3;
+    aSay(w, p === 'a' ? '🗡 A clean touch!' : 'They got a touch', p === 'a' ? 'win' : 'error');
+    if (w.score[p] >= 3) { endWorld(w, p); return; }
+  } else { sfx('error'); s.charge = 0; }
+}
+function stSword(w, dt) {
+  w.clash -= dt;
+  ['a', 'b'].forEach(p => {
+    const s = w[p];
+    if (s.strike > 0) s.strike -= dt;
+    if (s.hold) s.charge = clampA(s.charge + dt * .85, 0, 1);
+  });
+  if (aiOn(w)) {
+    w.think -= dt;
+    if (w.window && w.think <= 0) { w.b.hold = true; w.b.charge = .75; swordStrike(w, 'b'); w.think = .5 + w.rng() * .5; }
+  }
+  if (!w.window && w.clash <= 0) {
+    w.window = true; w.clash = 0; w.think = .28 + w.rng() * .5;
+    aSay(w, '✦ Clash! Release now');
+  }
+  if (w.window) {
+    w.thinkGlobal = (w.thinkGlobal || 0) + dt;
+    if (w.thinkGlobal > 1.1) { w.window = false; w.clash = .75; w.thinkGlobal = 0; w.a.charge = 0; w.b.charge = 0; }
+  }
+  if (w.t > 60) endWorld(w, w.score.a === w.score.b ? 'draw' : (w.score.a > w.score.b ? 'a' : 'b'));
+}
+
+/* ------------------------------------------------------------ hungry hippos */
+function initHippos(w) {
+  w.marbles = [];
+  for (let i = 0; i < 20; i++) w.marbles.push(makeMarble(w, i % 2 ? 'a' : 'b'));
+  w.time = 20; w.chomp = { a: 0, b: 0 };
+}
+function makeMarble(w, side) {
+  const r = w.rng();
+  return { x: side === 'a' ? 25 + r * 165 : 210 + r * 165, y: 30 + w.rng() * 180,
+    vx: (w.rng() * 2 - 1) * 34, vy: (w.rng() * 2 - 1) * 34, r: 6, col: w.rng() < .5 ? aCol() : bCol() };
+}
+function hippoChomp(w, p, x, y) {
+  const m = w.marbles.find(o => (p === 'a' ? o.x < 200 : o.x >= 200) && distA(o.x, o.y, x, y) < 36);
+  if (!m) return;
+  w.score[p]++; w.chomp[p] = .28; sfx('tap'); haptic(8);
+  const i = w.marbles.indexOf(m); w.marbles[i] = makeMarble(w, p);
+}
+function stHippos(w, dt) {
+  w.time -= dt;
+  w.chomp.a = Math.max(0, w.chomp.a - dt); w.chomp.b = Math.max(0, w.chomp.b - dt);
+  w.marbles.forEach(m => {
+    m.x += m.vx * dt; m.y += m.vy * dt;
+    if (m.x < 14 || (m.x > 193 && m.x < 207) || m.x > 386) { m.vx *= -1; m.x = clampA(m.x, 14, 386); }
+    if (m.y < 14 || m.y > 226) { m.vy *= -1; m.y = clampA(m.y, 14, 226); }
+  });
+  if (aiOn(w)) {
+    w.think -= dt;
+    if (w.think <= 0) {
+      const m = w.marbles.find(o => o.x >= 200);
+      if (m) hippoChomp(w, 'b', m.x, m.y);
+      w.think = .42 + w.rng() * .35;
+    }
+  }
+  if (w.time <= 0) { aSay(w, '⏱ Time!', 'win'); endWorld(w, w.score.a === w.score.b ? 'draw' : (w.score.a > w.score.b ? 'a' : 'b')); }
+}
+
+/* ------------------------------------------------------------------ barrier */
+function initBarrier(w) {
+  w.blocks = []; w.spawn = .6; w.lives = { a: 3, b: 3 };
+  w.a = { x: 100, alive: true, out: 0 };
+  w.b = { x: 300, alive: true, out: 0 };
+  w.speed = 96;
+}
+function stBarrier(w, dt) {
+  w.speed = 96 + w.t * 3.2;
+  if (!aiOn(w)) { if (w.keys.arrowleft) w.b.x -= 190 * dt; if (w.keys.arrowright) w.b.x += 190 * dt; }
+  if (w.ptr.a.down) w.a.x += clampA(w.ptr.a.x - w.a.x, -190 * dt, 190 * dt);
+  if (w.mode === 'local' && w.ptr.b.down) w.b.x += clampA(w.ptr.b.x - w.b.x, -190 * dt, 190 * dt);
+  if (w.keys.a) w.a.x -= 190 * dt; if (w.keys.d) w.a.x += 190 * dt;
+  w.a.x = clampA(w.a.x, 20, 180); w.b.x = clampA(w.b.x, 220, 380);
+  w.spawn -= dt;
+  if (w.spawn <= 0) {
+    w.spawn = Math.max(.36, .78 - w.t * .008);
+    ['a', 'b'].forEach(p => w.blocks.push({ x: (p === 'a' ? 20 : 220) + w.rng() * 160, y: -18, p: p, w: 58, h: 14 }));
+  }
+  w.blocks.forEach(b => { b.y += w.speed * dt; });
+  w.blocks.forEach(b => {
+    const o = w[b.p];
+    if (o.alive && b.y > 190 && b.y < 226 && Math.abs(b.x - o.x) < 38) {
+      b.y = 500; w.lives[b.p]--; aSay(w, b.p === 'a' ? '💔 A bar caught us' : 'Their bar hit!', 'error');
+      if (w.lives[b.p] <= 0) { o.alive = false; o.out = w.t; }
+    }
+  });
+  w.blocks = w.blocks.filter(b => b.y < 260);
+  if (aiOn(w)) {
+    const danger = w.blocks.filter(b => b.p === 'b' && b.y > 90 && b.y < 190);
+    if (danger.length) {
+      const b = danger[0];
+      w.b.x += clampA((b.x < 300 ? b.x + 62 : b.x - 62) - w.b.x, -170 * dt, 170 * dt);
+    }
+  }
+  w.score.a = Math.round(w.a.alive ? w.t * 10 + w.lives.a * 20 : w.a.out * 10);
+  w.score.b = Math.round(w.b.alive ? w.t * 10 + w.lives.b * 20 : w.b.out * 10);
+  if ((!w.a.alive || !w.b.alive) || w.t > 35) {
+    const win = w.a.alive === w.b.alive ? (w.score.a === w.score.b ? 'draw' : (w.score.a > w.score.b ? 'a' : 'b')) : (w.a.alive ? 'a' : 'b');
+    endWorld(w, win);
+  }
+}
+
+/* ------------------------------------------------- grid: tic tac toe / 5 in a row */
+function initGrid(w) {
+  w.n = w.g.cfg.n; w.need = w.g.cfg.need;
+  w.cells = Array(w.n * w.n).fill('');
+  w.turn = 'a'; w.think = .5;
+}
+function gridWin(w, p) {
+  const n = w.n, k = w.need, c = w.cells;
+  const dirs = [[1, 0], [0, 1], [1, 1], [1, -1]];
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) for (const d of dirs) {
+    let ok = true;
+    for (let i = 0; i < k; i++) {
+      const xx = x + d[0] * i, yy = y + d[1] * i;
+      if (xx < 0 || yy < 0 || xx >= n || yy >= n || c[yy * n + xx] !== p) { ok = false; break; }
+    }
+    if (ok) return true;
+  }
+  return false;
+}
+function gridMove(w, p, idx) {
+  if (w.over || idx < 0 || idx >= w.cells.length || w.cells[idx] || w.turn !== p) return;
+  w.cells[idx] = p; sfx('tick');
+  if (gridWin(w, p)) { w.score[p === 'a' ? 'a' : 'b'] = 1; endWorld(w, p); return; }
+  if (w.cells.every(Boolean)) { endWorld(w, 'draw'); return; }
+  w.turn = other(p);
+  w.think = .45 + w.rng() * .35;
+}
+function gridAI(w) {
+  const free = w.cells.map((c, i) => c ? -1 : i).filter(i => i >= 0);
+  if (!free.length) return;
+  let pickAt = -1;
+  for (const p of ['b', 'a']) {
+    for (const i of free) { w.cells[i] = p; const win = gridWin(w, p); w.cells[i] = ''; if (win) { pickAt = i; break; } }
+    if (pickAt >= 0) break;
+  }
+  if (pickAt < 0) pickAt = free[Math.floor(w.rng() * free.length)];
+  gridMove(w, 'b', pickAt);
+}
+function stGrid(w, dt) {
+  if (aiOn(w) && w.turn === 'b') { w.think -= dt; if (w.think <= 0) gridAI(w); }
+}
+
+/* --------------------------------------------------------------- world step */
+function worldStep(w, dt) {
+  if (w.over || !w.g || w.g.kind === 'route') return;
+  w.t += dt; w.flash = Math.max(0, w.flash - dt);
+  switch (w.g.kind) {
+    case 'paddle': stPaddle(w, dt); break;
+    case 'sumo': stSumo(w, dt); break;
+    case 'snakes': stSnakes(w, dt); break;
+    case 'aim': stAim(w, dt); break;
+    case 'penalty': stPenalty(w, dt); break;
+    case 'race': stRace(w, dt); break;
+    case 'sword': stSword(w, dt); break;
+    case 'hippos': stHippos(w, dt); break;
+    case 'barrier': stBarrier(w, dt); break;
+    case 'grid': stGrid(w, dt); break;
+  }
+}
+function performance(w) {
+  const base = w.winner === 'a' ? 500 : 0;
+  switch (w.g.kind) {
+    case 'paddle': case 'sumo': case 'sword': return base + w.score.a * 100;
+    case 'snakes': return w.winner === 'a' ? 1000 : (w.winner === 'draw' ? 500 : 0);
+    case 'aim': return w.golf ? Math.max(0, 600 - w.shots * 100) : base + w.score.a * 100;
+    case 'penalty': return w.score.a * 100;
+    case 'race': return w.winner === 'a' ? 1000 - Math.round(w.t * 5) : w.a.lap * 100;
+    case 'hippos': return w.score.a * 100;
+    case 'barrier': return Math.round(w.t * 100) + w.lives.a * 20;
+    case 'grid': return w.winner === 'a' ? 1000 : (w.winner === 'draw' ? 500 : 0);
+    default: return 0;
+  }
+}
+function endWorld(w, winner) {
+  if (w.over) return;
+  w.over = true; w.winner = winner || 'draw';
+  const who = w.winner === 'a' ? (w.mode === 'local' ? 'Player 1' : 'You') : w.winner === 'b' ? (w.mode === 'local' ? 'Player 2' : 'The bot') : 'Nobody';
+  w.msg = (w.winner === 'draw' ? '♡ A draw' : '🏆 ' + who + ' won!') + ' · ' + Math.round(w.t) + 's';
+  S.played[w.g.id] = (S.played[w.g.id] || 0) + 1;
+  S.scores[w.g.id] = Math.max(S.scores[w.g.id] || 0, performance(w));
+  save();
+  if (w.winner === 'a') { sfx('win'); hearts(9); haptic(24); } else sfx('error');
+  earnCoins(w.winner === 'a' ? 8 : 3, 'a round of ' + w.g.title);
+  if (w.mode === 'remote') finishRemote(w);
+  renderGameGrid();
+}
+
+/* --------------------------------------------------------------- drawing */
+function aCtx() {
+  if (AC.ctx !== null) return AC.ctx;
+  const c = $('#arcadeCanvas');
+  if (!c || !c.getContext) { AC.ctx = false; return false; }
+  try { AC.ctx = c.getContext('2d') || false; } catch (e) { AC.ctx = false; }
+  return AC.ctx;
+}
+function paperA(c, w) {
+  c.clearRect(0, 0, A_W, A_H);
+  c.fillStyle = A_PAPER; c.fillRect(0, 0, A_W, A_H);
+  c.strokeStyle = A_FAINT; c.lineWidth = 1; c.setLineDash([]);
+  for (let y = 24; y < A_H; y += 24) { c.beginPath(); c.moveTo(0, y); c.lineTo(A_W, y); c.stroke(); }
+  c.strokeStyle = 'rgba(189,78,91,.12)'; c.beginPath(); c.moveTo(40, 0); c.lineTo(40, A_H); c.stroke();
+  c.setLineDash([7, 6]); c.strokeStyle = A_LINE; c.lineWidth = 2;
+  c.strokeRect(5, 5, A_W - 10, A_H - 10); c.setLineDash([]);
+}
+function aText(c, text, x, y, size, col, align) {
+  c.fillStyle = col || A_INK; c.textAlign = align || 'left';
+  c.font = '700 ' + (size || 15) + 'px Kalam, Caveat, cursive';
+  c.fillText(text, x, y);
+}
+function aCircle(c, x, y, r, fill, stroke, lw) {
+  c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2);
+  if (fill) { c.fillStyle = fill; c.fill(); }
+  if (stroke !== false) { c.strokeStyle = stroke || A_INK; c.lineWidth = lw || 2; c.stroke(); }
+}
+function aRect(c, x, y, w, h, fill, r) {
+  c.beginPath();
+  if (c.roundRect) c.roundRect(x, y, w, h, r || 6);
+  else c.rect(x, y, w, h);
+  if (fill) { c.fillStyle = fill; c.fill(); }
+  c.strokeStyle = A_INK; c.lineWidth = 2; c.stroke();
+}
+function aFlash(c, w) {
+  if (!w.msg || (w.flash <= 0 && !w.over)) return;
+  c.setLineDash([]);
+  c.globalAlpha = w.over ? .95 : Math.min(.9, w.flash);
+  aRect(c, 56, A_H / 2 - 26, 288, 52, A_PAPER, 14);
+  aText(c, w.msg, 200, A_H / 2 + 6, 19, w.winner === 'a' ? aCol() : A_INK, 'center');
+  c.globalAlpha = 1;
+}
+function drawPaddle(c, w) {
+  c.setLineDash([6, 7]); c.strokeStyle = A_LINE; c.lineWidth = 2;
+  c.beginPath(); c.moveTo(200, 12); c.lineTo(200, 228); c.stroke();
+  c.beginPath(); c.arc(200, 120, 34, 0, Math.PI * 2); c.stroke(); c.setLineDash([]);
+  if (w.hockey) {
+    aRect(c, 8, 76, 6, 88, A_PAPER2, 3); aRect(c, 386, 76, 6, 88, A_PAPER2, 3);
+    ['a', 'b'].forEach(p => {
+      const o = w[p]; aCircle(c, o.x, o.y, 16, p === 'a' ? aCol() : bCol(), A_INK, 2.5);
+      aCircle(c, o.x, o.y, 6, A_PAPER, false);
+    });
+  } else {
+    ['a', 'b'].forEach(p => {
+      const o = w[p]; aRect(c, o.x - 6, o.y - 30, 12, 60, p === 'a' ? aCol() : bCol(), 6);
+    });
+  }
+  const b = w.ball;
+  aCircle(c, b.x + 2, b.y + 2, b.r, 'rgba(43,57,71,.13)', false);
+  aCircle(c, b.x, b.y, b.r, w.hockey ? A_HI : A_PAPER, A_INK, 2);
+}
+function drawSumo(c, w) {
+  aCircle(c, w.cx, w.cy, w.R, A_PAPER2, A_LINE, 2.5);
+  c.setLineDash([4, 6]); aCircle(c, w.cx, w.cy, w.R - 12, null, A_LINE, 1.5); c.setLineDash([]);
+  aCircle(c, w.cx, w.cy, 5, A_HI, A_LINE, 1);
+  ['a', 'b'].forEach(p => {
+    const o = w[p], col = p === 'a' ? aCol() : bCol();
+    aCircle(c, o.x + 2, o.y + 3, o.r, 'rgba(43,57,71,.14)', false);
+    aCircle(c, o.x, o.y, o.r, col, A_INK, 2.4);
+    c.strokeStyle = A_PAPER; c.lineWidth = 2;
+    c.beginPath(); c.arc(o.x, o.y, 9, w.t * 4 + (p === 'b' ? 1 : 0), w.t * 4 + 4.2); c.stroke();
+    aText(c, p === 'a' ? '♥' : '✦', o.x, o.y + 5, 13, A_PAPER, 'center');
+  });
+}
+function drawSnakes(c, w) {
+  c.fillStyle = A_FAINT;
+  for (let x = 5; x < 400; x += 10) for (let y = 5; y < 240; y += 10) c.fillRect(x, y, 1, 1);
+  w.parts.forEach(p => {
+    c.globalAlpha = .8; aRect(c, p.x * 10 + 1, p.y * 10 + 1, 8, 8, p.p === 'a' ? aCol() : bCol(), 2);
+    c.globalAlpha = 1;
+  });
+  ['a', 'b'].forEach(p => {
+    const s = w[p], col = p === 'a' ? aCol() : bCol();
+    aCircle(c, s.x * 10 + 5, s.y * 10 + 5, 6, col, A_INK, 2);
+  });
+}
+function drawAim(c, w) {
+  if (w.golf) {
+    aRect(c, 8, 8, 384, 224, '#f4f1e3', 10);
+    w.walls.forEach(o => aRect(c, o.x, o.y, o.w, o.h, A_PAPER2, 3));
+    aCircle(c, w.hole.x, w.hole.y, w.hole.r, A_INK, A_INK, 1);
+    aCircle(c, w.hole.x, w.hole.y, w.hole.r - 4, A_PAPER2, false);
+    aText(c, '⛳', w.hole.x, w.hole.y - 20, 15, A_INK, 'center');
+    aCircle(c, w.ball.x, w.ball.y, w.ball.r, A_PAPER, A_INK, 2);
+    if (w.aiming) {
+      c.setLineDash([5, 4]); c.strokeStyle = aCol(); c.lineWidth = 2.4;
+      c.beginPath(); c.moveTo(w.ball.x, w.ball.y); c.lineTo(w.aim.x, w.aim.y); c.stroke(); c.setLineDash([]);
+      aText(c, '↻', w.aim.x, w.aim.y - 8, 14, aCol(), 'center');
+    }
+  } else {
+    aRect(c, 8, 8, 384, 224, '#eef1e6', 12);
+    c.setLineDash([3, 5]); c.strokeStyle = A_LINE; c.beginPath(); c.moveTo(92, 8); c.lineTo(92, 232); c.stroke(); c.setLineDash([]);
+    w.pockets.forEach(p => aCircle(c, p.x, p.y, 11, A_INK, A_INK, 1));
+    w.parts.forEach(p => {
+      aCircle(c, p.x + 1, p.y + 2, p.r, 'rgba(43,57,71,.15)', false);
+      aCircle(c, p.x, p.y, p.r, p.cue ? A_PAPER : p.col, A_INK, 1.6);
+      if (!p.cue) aCircle(c, p.x, p.y, 2.6, A_PAPER, false);
+    });
+    if (w.aiming && w.parts[0]) {
+      c.setLineDash([5, 4]); c.strokeStyle = aCol(); c.lineWidth = 2.4;
+      c.beginPath(); c.moveTo(w.parts[0].x, w.parts[0].y); c.lineTo(w.aim.x, w.aim.y); c.stroke(); c.setLineDash([]);
+    }
+  }
+}
+function drawPenalty(c, w) {
+  aRect(c, 78, 34, 244, 104, '#f4f1e3', 8);
+  c.setLineDash([4, 5]); c.strokeStyle = A_LINE; c.lineWidth = 1.6;
+  for (let i = 1; i < 5; i++) { c.beginPath(); c.moveTo(78 + i * 48.8, 34); c.lineTo(78 + i * 48.8, 138); c.stroke(); }
+  c.setLineDash([]);
+  const lx = l => 78 + (l + .5) * 48.8;
+  if (w.keeper >= 0) {
+    const kx = lx(w.keeper) + (w.phase === 'fly' ? (w.anim - .5) * 16 : 0);
+    aRect(c, kx - 13, 82, 26, 26, bCol(), 9);
+    aText(c, '🧤', kx, 102, 16, A_INK, 'center');
+  } else aText(c, '🧤', 200, 102, 18, A_INK, 'center');
+  if (w.phase === 'fly') {
+    const t = w.anim, bx = 200 + (lx(w.lane) - 200) * t, by = 205 - 135 * t;
+    aCircle(c, bx, by, 10 - t * 3, A_PAPER, A_INK, 2);
+    aCircle(c, bx - 3, by - 3, 2, A_INK, false);
+  } else aCircle(c, 200, 205, 10, A_PAPER, A_INK, 2);
+  aText(c, '↖    ←    ↑    →    ↗', 200, 228, 15, A_LINE === '' ? A_INK : '#67747f', 'center');
+}
+function drawRace(c, w) {
+  const oval = (rx, ry, col, lw, dash) => {
+    c.setLineDash(dash || []); c.strokeStyle = col; c.lineWidth = lw;
+    c.beginPath(); c.ellipse(200, 120, rx, ry, 0, 0, Math.PI * 2); c.stroke(); c.setLineDash([]);
+  };
+  oval(172, 111, '#e9e4d3', 54, []);
+  oval(172, 111, A_LINE, 2, [6, 6]);
+  oval(145, 84, A_LINE, 1.6, [4, 8]);
+  oval(118, 57, A_FAINT, 2, []);
+  c.setLineDash([5, 6]); c.strokeStyle = A_LINE; c.lineWidth = 2;
+  c.beginPath(); c.moveTo(200, 8); c.lineTo(200, 30); c.stroke(); c.setLineDash([]);
+  ['a', 'b'].forEach(p => {
+    const o = w[p]; c.save(); c.translate(o.x, o.y); c.rotate(o.ang);
+    aRect(c, -11, -7, 22, 14, p === 'a' ? aCol() : bCol(), 4);
+    aRect(c, -3, -5, 9, 10, A_PAPER, 2);
+    aText(c, p === 'a' ? '♥' : '✦', 0, 4, 10, A_INK, 'center');
+    c.restore();
+  });
+}
+function drawSword(c, w) {
+  c.setLineDash([5, 6]); c.strokeStyle = A_LINE; c.lineWidth = 2;
+  c.beginPath(); c.moveTo(12, 196); c.lineTo(388, 196); c.stroke(); c.setLineDash([]);
+  const fig = (o, p) => {
+    const col = p === 'a' ? aCol() : bCol();
+    aCircle(c, o.x, 150, 12, A_PAPER, A_INK, 2);
+    c.strokeStyle = A_INK; c.lineWidth = 3;
+    c.beginPath(); c.moveTo(o.x, 162); c.lineTo(o.x, 194); c.moveTo(o.x, 178); c.lineTo(o.x + (p === 'a' ? 12 : -12), 170); c.stroke();
+    const ext = o.strike > 0 ? 34 : 20;
+    c.strokeStyle = col; c.lineWidth = 4;
+    c.beginPath(); c.moveTo(o.x + (p === 'a' ? 10 : -10), 170);
+    c.lineTo(o.x + (p === 'a' ? 10 + ext : -10 - ext), 152 - (o.strike > 0 ? 14 : 0)); c.stroke();
+    aRect(c, o.x - 26, 216, 52, 8, A_PAPER2, 3);
+    aRect(c, o.x - 26, 216, 52 * o.charge, 8, col, 3);
+  };
+  fig(w.a, 'a'); fig(w.b, 'b');
+  if (w.window) {
+    c.setLineDash([4, 4]); aCircle(c, 200, 90, 26 + Math.sin(w.t * 12) * 3, null, aCol(), 3); c.setLineDash([]);
+    aText(c, '✦ CLASH', 200, 96, 16, aCol(), 'center');
+  }
+}
+function drawHippos(c, w) {
+  aRect(c, 8, 8, 190, 224, '#f6f1e2', 12); aRect(c, 202, 8, 190, 224, '#eef1e9', 12);
+  w.marbles.forEach(m => aCircle(c, m.x, m.y, m.r, m.col, A_INK, 1.6));
+  ['a', 'b'].forEach(p => {
+    const x = p === 'a' ? 100 : 300, open = w.chomp[p] > 0;
+    aCircle(c, x, 226, 30, p === 'a' ? aCol() : bCol(), A_INK, 2.4);
+    aRect(c, x - 17, 208, 34, open ? 14 : 5, A_PAPER, 4);
+    aCircle(c, x - 9, 214, 2.5, A_INK, false); aCircle(c, x + 9, 214, 2.5, A_INK, false);
+  });
+  c.setLineDash([4, 6]); c.strokeStyle = A_LINE; c.beginPath(); c.moveTo(200, 8); c.lineTo(200, 232); c.stroke(); c.setLineDash([]);
+}
+function drawBarrier(c, w) {
+  c.setLineDash([5, 6]); c.strokeStyle = A_LINE; c.lineWidth = 2;
+  c.beginPath(); c.moveTo(200, 8); c.lineTo(200, 232); c.stroke(); c.setLineDash([]);
+  w.blocks.forEach(b => aRect(c, b.x - b.w / 2, b.y, b.w, b.h, b.p === 'a' ? aCol() : bCol(), 4));
+  ['a', 'b'].forEach(p => {
+    const o = w[p], col = p === 'a' ? aCol() : bCol();
+    if (!o.alive) { aText(c, '✕', o.x, 214, 22, A_LINE, 'center'); return; }
+    c.beginPath(); c.moveTo(o.x, 196); c.lineTo(o.x - 12, 218); c.lineTo(o.x + 12, 218); c.closePath();
+    c.fillStyle = col; c.fill(); c.strokeStyle = A_INK; c.lineWidth = 2; c.stroke();
+    for (let i = 0; i < 3; i++) aText(c, i < w.lives[p] ? '♥' : '♡', (p === 'a' ? 22 : 222) + i * 16, 24, 14, col);
+  });
+}
+function drawGrid(c, w) {
+  const n = w.n, size = Math.min(320, 210), ox = (A_W - size) / 2, oy = (A_H - size) / 2, s = size / n;
+  aRect(c, ox, oy, size, size, A_PAPER, 8);
+  c.setLineDash([4, 5]); c.strokeStyle = A_LINE; c.lineWidth = 1.8;
+  for (let i = 1; i < n; i++) {
+    c.beginPath(); c.moveTo(ox + i * s, oy); c.lineTo(ox + i * s, oy + size); c.stroke();
+    c.beginPath(); c.moveTo(ox, oy + i * s); c.lineTo(ox + size, oy + i * s); c.stroke();
+  }
+  c.setLineDash([]);
+  w.cells.forEach((v, i) => {
+    if (!v) return;
+    const x = ox + (i % n) * s + s / 2, y = oy + Math.floor(i / n) * s + s / 2, r = Math.min(s * .32, 26);
+    c.strokeStyle = v === 'a' ? aCol() : bCol(); c.lineWidth = 3.4;
+    if (v === 'a') {
+      c.beginPath(); c.moveTo(x - r, y - r); c.lineTo(x + r, y + r); c.moveTo(x + r, y - r); c.lineTo(x - r, y + r); c.stroke();
+    } else { c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.stroke(); }
+  });
+}
+function paintWorld(w) {
+  const c = aCtx(); if (!c) return;
+  try {
+    paperA(c, w);
+    switch (w.g.kind) {
+      case 'paddle': drawPaddle(c, w); break;
+      case 'sumo': drawSumo(c, w); break;
+      case 'snakes': drawSnakes(c, w); break;
+      case 'aim': drawAim(c, w); break;
+      case 'penalty': drawPenalty(c, w); break;
+      case 'race': drawRace(c, w); break;
+      case 'sword': drawSword(c, w); break;
+      case 'hippos': drawHippos(c, w); break;
+      case 'barrier': drawBarrier(c, w); break;
+      case 'grid': drawGrid(c, w); break;
+    }
+    aText(c, '✎ vaanila fm', 388, 232, 10, '#67747f', 'right');
+    aFlash(c, w);
+  } catch (e) { /* canvas unavailable — the DOM HUD still works */ }
+}
+
+/* ------------------------------------------------------------ pointer & keys */
+function worldPointer(w, role, x, y, down) {
+  if (!w || w.over) return;
+  const p = w.ptr[role]; p.x = x; p.y = y; p.down = down;
+  const k = w.g.kind;
+  if (k === 'paddle') { if (role === 'a' || w.mode === 'local') w[role].target = y; }
+  if (k === 'snakes' && down) {
+    const s = w[role];
+    const dx = x - (s.x * 10 + 5), dy = y - (s.y * 10 + 5);
+    const d = Math.abs(dx) > Math.abs(dy) ? [Math.sign(dx), 0] : [0, Math.sign(dy)];
+    if (d[0] || d[1]) snakeTurn(w, role, d[0], d[1]);
+  }
+  if (k === 'aim' && w.turn === 'a') {
+    const cue = w.golf ? w.ball : w.parts[0];
+    if (!cue || w.shooting) return;
+    if (down) { w.aiming = true; w.aim = { x: x, y: y }; }
+    else if (w.aiming) { w.aiming = false; aimShoot(w, cue.x - w.aim.x, cue.y - w.aim.y, clampA(distA(cue.x, cue.y, w.aim.x, w.aim.y) * 4, 90, 420)); }
+  }
+  if (k === 'aim' && down) w.aim = { x: x, y: y };
+  if (k === 'penalty' && down) penaltyShoot(w, clampA(Math.floor((x - 78) / 48.8), 0, 4));
+  if (k === 'hippos' && down) hippoChomp(w, role, x, y);
+  if (k === 'sword') {
+    if (down) { w[role].hold = true; w[role].charge = 0; }
+    else if (w[role].hold) swordStrike(w, role);
+  }
+  if (k === 'grid' && down) {
+    const n = w.n, size = Math.min(320, 210), ox = (A_W - size) / 2, oy = (A_H - size) / 2, s = size / n;
+    const cx = Math.floor((x - ox) / s), cy = Math.floor((y - oy) / s);
+    if (cx >= 0 && cy >= 0 && cx < n && cy < n) gridMove(w, role, cy * n + cx);
+  }
+  if (k === 'race' || k === 'barrier' || k === 'sumo') return;
+}
+function worldKey(w, code, down) {
+  if (!w || w.over) return;
+  const k = (code || '').toLowerCase();
+  w.keys[k] = down;
+  if (k === 'w' || k === 'arrowup') w.keys.up = down;
+  if (k === 's' || k === 'arrowdown') w.keys.down = down;
+  if (down && w.g.kind === 'sword') {
+    if (k === ' ' || k === 'space' || k === 'f') { w.a.hold = true; w.a.charge = 0; }
+    if (k === 'p') { w.a.hold = true; w.a.charge = .8; }
+  }
+  if (!down && w.g.kind === 'sword' && (k === ' ' || k === 'space' || k === 'f' || k === 'p')) swordStrike(w, 'a');
+  if (w.g.kind === 'penalty' && down && /^[1-5]$/.test(k)) penaltyShoot(w, Number(k) - 1);
+  if (w.g.kind === 'snakes' && down) {
+    const map = { w: [0, -1], arrowup: [0, -1], s: [0, 1], arrowdown: [0, 1], a: [-1, 0], arrowleft: [-1, 0], d: [1, 0], arrowright: [1, 0] };
+    if (map[k]) snakeTurn(w, 'a', map[k][0], map[k][1]);
+  }
+}
+
+/* ------------------------------------------------------------------ HUD */
+function aScoreLabel(w, a, b) {
+  return '<span class="ah"><b>' + esc(a || 'You') + '</b> ' + w.score.a + '</span><span class="ah-mid">—</span>' +
+    '<span class="ah"><b>' + esc(b || 'Bot') + '</b> ' + w.score.b + '</span>';
+}
+function worldHud(w) {
+  const names = w.mode === 'local' ? ['Player 1', 'Player 2'] : ['You', 'Bot'];
+  switch (w.g.kind) {
+    case 'paddle': return aScoreLabel(w, names[0], names[1]) + '<span class="ah-note">first to 5 ✦</span>';
+    case 'sumo': return aScoreLabel(w, names[0], names[1]) + '<span class="ah-note">first to 3 pushes</span>';
+    case 'snakes': return '<span class="ah"><b>🐍 Snakes</b> ' + Math.floor(w.t) + 's</span><span class="ah-note">stay off the lines</span>';
+    case 'aim': return w.golf
+      ? '<span class="ah"><b>Strokes</b> ' + w.shots + '</span><span class="ah-note">par 3 · pull back to aim</span>'
+      : aScoreLabel(w, names[0], names[1]) + '<span class="ah-note">' + (w.turn === 'a' ? 'your shot ✦' : 'their shot') + '</span>';
+    case 'penalty': return '<span class="ah"><b>Goals</b> ' + w.score.a + '/5</span><span class="ah-note">shot ' + Math.min(5, w.round + 1) + ' of 5</span>';
+    case 'race': return '<span class="ah"><b>Lap</b> ' + (Math.min(3, w.a.lap + 1)) + '/3</span><span class="ah-note">' + Math.floor(w.t) + 's on track</span>';
+    case 'sword': return aScoreLabel(w, names[0], names[1]) + '<span class="ah-note">first to 3 touches</span>';
+    case 'hippos': return aScoreLabel(w, names[0], names[1]) + '<span class="ah-note">' + Math.max(0, Math.ceil(w.time)) + 's left</span>';
+    case 'barrier': return '<span class="ah"><b>♥</b> ' + w.lives.a + '</span><span class="ah-mid">vs</span><span class="ah"><b>♥</b> ' + w.lives.b + '</span><span class="ah-note">' + Math.floor(w.t) + 's</span>';
+    case 'grid': return '<span class="ah"><b>' + (w.over ? (w.winner === 'draw' ? 'A draw ♡' : (w.winner === 'a' ? names[0] + ' won!' : names[1] + ' won!')) : (w.turn === 'a' ? names[0] + '\u2019s turn ✦' : names[1] + '\u2019s turn')) + '</b></span>' +
+      '<span class="ah-note">' + w.need + ' in a row</span>';
+    default: return '';
+  }
+}
+function worldActions(w) {
+  if (w.g.kind === 'penalty' && !w.over) {
+    return '<span class="aa-label">Shoot →</span>' + ['↖', '←', '↑', '→', '↗'].map((x, i) =>
+      '<button type="button" class="btn small" data-lane="' + i + '"' + (w.phase !== 'aim' ? ' disabled' : '') + '>' + x + '</button>').join('');
+  }
+  if (w.g.kind === 'sword' && !w.over) return '<button type="button" class="btn small" data-act="strike">🗡 Strike</button>';
+  return '';
+}
+function worldScore(w) {
+  return '<span>Round <b>' + Math.round(w.t) + 's</b></span><span>Mode <b>' +
+    (w.mode === 'local' ? 'same phone' : w.mode === 'remote' ? 'our challenge' : 'vs bot') + '</b></span>' +
+    '<span>' + (connected() ? '💞 on the same frequency' : '📻 playing solo') + '</span>';
+}
+
+/* -------------------------------------------------------------- stage UI */
+function stageHtml() {
+  return '<div class="dg-stage-head"><button class="btn ghost small" data-act="back" type="button">← Games</button>' +
+    '<h3 id="arcadeTitle"></h3><span class="tag" id="arcadeTag"></span></div>' +
+    '<p class="dg-how" id="arcadeHow"></p>' +
+    '<div class="arcade-modes" role="group" aria-label="How to play">' +
+    '<button type="button" class="chip" data-mode="bot">🤖 vs Bot</button>' +
+    '<button type="button" class="chip" data-mode="local">📱 Two on one phone</button>' +
+    '<button type="button" class="chip" data-mode="remote">💞 Challenge my person</button></div>' +
+    '<div class="arcade-hud" id="arcadeHud"></div>' +
+    '<div class="arcade-wrap"><canvas id="arcadeCanvas" width="' + A_W + '" height="' + A_H + '" aria-label="Game board" role="img"></canvas></div>' +
+    '<div class="arcade-actions" id="arcadeActions"></div>' +
+    '<div class="btn-row" style="justify-content:center"><button class="btn ghost small" data-act="back2" type="button">← All games</button>' +
+    '<button class="btn primary small" data-act="restart" type="button">↻ Play again</button>' +
+    '<button class="btn small" data-act="fav" type="button" id="arcadeFav">♡ Favourite</button></div>' +
+    '<div class="dg-score" id="arcadeScore"></div>';
 }
 function renderStage() {
-  const c = GC.cur, st = $('#gameStage'); if (!c || !st) return;
-  const g = c.g, draft = $('#dgAnswer') ? $('#dgAnswer').value : '';
-  st.innerHTML = '<div class="dg-stage-head"><button class="btn ghost small" data-act="back" type="button">← Games</button>' +
-    '<h3>' + g.emoji + ' ' + esc(g.title) + '</h3><span class="tag">' + esc(g.catName) + '</span></div>' +
-    '<p class="dg-how">' + esc(g.how) + '</p><p class="hint">Round ' + (c.round + 1) + ' · same on both phones ♡</p>' +
-    '<div class="dg-panel">' + gamePanel() + '</div>' +
-    '<div class="btn-row" style="justify-content:center"><button class="btn ghost small" data-act="back2" type="button">← All games</button>' +
-    '<button class="btn primary small" data-act="next" type="button">' + (g.type === 'spin' ? '✦ Spin again' : g.type === 'grid' ? '↻ New board' : '→ Next round') + '</button>' +
-    '<button class="btn small" data-act="fav" type="button">' + (S.fav.includes(g.id) ? '♥ Favourited' : '♡ Favourite') + '</button></div>' +
-    '<div class="dg-score" style="margin-top:8px"><span>Round <b>' + (c.round + 1) + '</b></span><span>Points <b>' + c.score + '</b></span>' +
-    '<span>' + (connected() ? '💞 synced' : '📻 playing solo') + '</span></div>';
-  const ans = $('#dgAnswer'); if (ans && draft) ans.value = draft;
-  if ((g.type === 'timer' || g.type === 'challenge') && !c.timerId && c.time > 0) startGameTimer();
+  const st = $('#gameStage'); if (!st) return;
+  if (!AC.cur) { st.classList.add('hidden'); return; }
+  if (!$('#arcadeCanvas', st)) { st.innerHTML = stageHtml(); AC.ctx = null; AC.hudHtml = ''; AC.actionsHtml = ''; }
+  st.classList.remove('hidden');
+  updateStage();
 }
-function gameMove(v) {
-  const c = GC.cur; if (!c) return;
-  c.mine = v; send('game', { a: 'move', id: c.g.id, round: c.round, v });
-  sfx('tick'); if (c.theirs != null) { hearts(6); sfx('win'); }
-  renderStage();
+function updateStage() {
+  if (!AC.cur) return;
+  const w = AC.cur.w, g = w.g;
+  const title = $('#arcadeTitle'); if (!title) return;
+  title.textContent = g.emoji + ' ' + g.title;
+  $('#arcadeTag').textContent = (A_CATS.find(c => c.key === g.cat) || {}).name || 'Duel';
+  $('#arcadeHow').textContent = g.how;
+  $$('#gameStage [data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === w.mode));
+  const hud = worldHud(w);
+  if (hud !== AC.hudHtml) { $('#arcadeHud').innerHTML = hud; AC.hudHtml = hud; }
+  const acts = worldActions(w);
+  if (acts !== AC.actionsHtml) { $('#arcadeActions').innerHTML = acts; AC.actionsHtml = acts; }
+  $('#arcadeScore').innerHTML = worldScore(w);
+  const f = $('#arcadeFav');
+  if (f) f.textContent = S.fav.includes(g.id) ? '♥ Favourited' : '♡ Favourite';
 }
-function gameNext(remote, target) {
-  const c = GC.cur; if (!c) return;
-  stopGameTimer();
-  c.round = target != null ? Number(target) : c.round + 1;
-  c.mine = null; c.theirs = null; c.revealed = false; c.quizPick = null; c.time = 0;
-  if (c.g.type === 'grid') { c.ticks = []; c.rTicks = []; }
-  if (!remote) send('game', { a: 'next', id: c.g.id, round: c.round });
-  renderStage(); sfx('switch');
-  if (c.g.type === 'timer' || c.g.type === 'challenge') startGameTimer();
+function renderCup() {
+  const box = $('#cupBoard'); if (!box) return;
+  const totals = (S.cup && S.cup.totals) || {};
+  const names = Object.keys(totals).sort((a, b) => totals[b] - totals[a]);
+  box.innerHTML = '<span class="cup-title">🏆 The Challenge Cup</span>' +
+    (names.length ? names.map((n, i) => '<span class="cup-chip' + (i === 0 ? ' lead' : '') + '">' +
+      (i === 0 ? '👑 ' : '') + esc(n) + ' <b>' + totals[n] + '</b></span>').join('') : '<span class="cup-empty">Play a challenge together to start our cup ♡</span>') +
+    '<span class="cup-rounds">' + (S.cup ? S.cup.plays || 0 : 0) + ' rounds</span>';
 }
-function submitAnswer() {
-  const i = $('#dgAnswer'); if (!i) return;
-  const v = i.value.trim().slice(0, 120);
-  if (!v) { toast('Write a little answer first ♡'); return; }
-  gameMove(v);
-}
-function onGameClick(e) {
-  const c = GC.cur; if (!c) return;
-  const b = e.target.closest('[data-act],[data-choice],[data-quiz],[data-rate],[data-cell]'); if (!b) return;
-  if (b.dataset.choice != null) return gameMove(b.dataset.choice);
-  if (b.dataset.quiz != null && c.quizPick == null) {
-    const p = String(item()).split('::'), correct = Number(p[2]), choice = Number(b.dataset.quiz);
-    c.quizPick = choice;
-    if (choice === correct) { c.score++; S.scores[c.g.id] = (S.scores[c.g.id] || 0) + 1; save(); sfx('win'); hearts(5); }
-    else sfx('error');
-    send('game', { a: 'move', id: c.g.id, round: c.round, v: p[1].split('|')[choice] });
-    return renderStage();
-  }
-  if (b.dataset.rate != null) return gameMove(String(b.dataset.rate));
-  if (b.dataset.cell != null) {
-    const i = Number(b.dataset.cell), at = c.ticks.indexOf(i);
-    if (at >= 0) c.ticks.splice(at, 1); else c.ticks.push(i);
-    send('game', { a: 'tick', id: c.g.id, round: c.round, v: i, on: at < 0 });
-    sfx('tick');
-    if (new Set(c.ticks.concat(c.rTicks)).size >= 5) { hearts(10); sfx('win'); toast('🗳 Five squares together — that deserves a hug ♡'); }
-    return renderStage();
-  }
-  switch (b.dataset.act) {
-    case 'back': case 'back2': closeGame(); break;
-    case 'next': gameNext(false); break;
-    case 'fav': {
-      const at = S.fav.indexOf(c.g.id);
-      if (at >= 0) S.fav.splice(at, 1); else S.fav.push(c.g.id);
-      save(); renderStage(); renderGameGrid(); sfx(at >= 0 ? 'tick' : 'heart'); break;
-    }
-    case 'answer': submitAnswer(); break;
-    case 'reveal': c.revealed = true; sfx('gift'); renderStage(); break;
-    case 'knew': c.score++; S.scores[c.g.id] = (S.scores[c.g.id] || 0) + 1; save(); gameMove('knew'); sfx('win'); break;
-    case 'done': gameMove('done'); hearts(6); break;
-    case 'board': go('draw'); send('game', { a: 'move', id: c.g.id, round: c.round, v: 'drawing' }); toast('✎ Whiteboard opened — draw “' + item() + '”'); break;
-  }
-}
-on('game', d => {
-  if (!d || !d.a) return;
-  if (d.a === 'close') { GC.partner = null; renderGameGrid(); return; }
-  if (d.a === 'play') {
-    GC.partner = d.id;
-    if (!GC.cur || GC.cur.g.id !== d.id) { const g = gameById(d.id); toast('🎮 Your person started ' + (g ? g.title : 'a game') + ' — join them!'); sfx('receive'); }
-    renderGameGrid(); return;
-  }
-  const c = GC.cur; if (!c || c.g.id !== d.id) return;
-  if (d.a === 'next' && Number(d.round) > c.round) { gameNext(true, Number(d.round)); return; }
-  if ((d.a === 'move' || d.a === 'tick') && Number(d.round) !== c.round) return;
-  if (d.a === 'move') {
-    c.theirs = d.v;
-    if (d.v === 'knew' || d.v === 'done' || d.v === 'drawing') sfx('receive');
-    if (c.mine != null || c.quizPick != null) { hearts(5); sfx('win'); }
-    renderStage(); return;
-  }
-  if (d.a === 'tick') {
-    const i = Number(d.v), at = c.rTicks.indexOf(i);
-    if (d.on && at < 0) c.rTicks.push(i);
-    if (!d.on && at >= 0) c.rTicks.splice(at, 1);
-    sfx('tick'); renderStage();
-  }
-});
 function renderGameGrid() {
   const box = $('#gameGrid'); if (!box) return;
   const chips = $('#gameCats');
-  chips.innerHTML = '<button type="button" class="chip' + (GC.cat === 'all' ? ' on' : '') + '" data-gamecat="all">✦ All ' + GAMES.length + '</button>' +
-    CATS.map(c => '<button type="button" class="chip' + (GC.cat === c.key ? ' on' : '') + '" data-gamecat="' + c.key + '">' + c.emoji + ' ' + esc(c.name) + '</button>').join('');
-  const list = GAMES.filter(g => (GC.cat === 'all' || g.cat === GC.cat) && (!GC.fav || S.fav.includes(g.id)) &&
-    (!GC.q || (g.title + ' ' + g.catName).toLowerCase().includes(GC.q)));
+  chips.innerHTML = '<button type="button" class="chip' + (AC.cat === 'all' ? ' on' : '') + '" data-gamecat="all">✦ All ' + ARCADE.length + '</button>' +
+    A_CATS.map(c => '<button type="button" class="chip' + (AC.cat === c.key ? ' on' : '') + '" data-gamecat="' + c.key + '">' + c.emoji + ' ' + esc(c.name) + '</button>').join('');
+  const list = ARCADE.filter(g => (AC.cat === 'all' || g.cat === AC.cat) && (!AC.fav || S.fav.includes(g.id)) &&
+    (!AC.q || (g.title + ' ' + g.cat).toLowerCase().includes(AC.q)));
   $('#gameShowing').innerHTML = '<b>' + list.length + '</b> games · <b>' + Object.keys(S.played).length + '</b> played · <b>' + S.fav.length + '</b> ♥';
   box.innerHTML = list.length ? list.map(g =>
     '<button type="button" class="dg-tile" data-game="' + g.id + '">' +
     '<span class="dg-fav' + (S.fav.includes(g.id) ? ' on' : '') + '" data-gamefav="' + g.id + '" aria-label="Favourite">' + (S.fav.includes(g.id) ? '♥' : '♡') + '</span>' +
     '<span class="dg-emoji">' + g.emoji + '</span><span class="dg-name">' + esc(g.title) + '</span>' +
-    '<span class="dg-cat">' + esc(g.catName) + '</span><span class="dg-play">▶ Play together</span>' +
+    '<span class="dg-cat">' + esc((A_CATS.find(c => c.key === g.cat) || {}).name || '') + '</span>' +
+    '<span class="dg-play">▶ ' + (g.kind === 'route' ? 'Open board' : 'Play together') + '</span>' +
     (S.played[g.id] ? '<span class="dg-times">' + S.played[g.id] + '×</span>' : '') + '</button>').join('')
     : '<p class="empty">No games match that yet ♡</p>';
-  const p = $('#gamePartner');
-  if (GC.partner && GC.partner !== (GC.cur ? GC.cur.g.id : '')) {
-    const g = gameById(GC.partner);
-    p.classList.remove('hidden');
-    p.innerHTML = '💞 Your person is playing <b>' + esc(g ? g.title : 'a game') + '</b> — <button type="button" id="gameJoin" class="btn ghost small">Join</button>';
-    $('#gameJoin', p).addEventListener('click', () => { if (g) openGame(g); });
-  } else p.classList.add('hidden');
-  $('#gameFavs').classList.toggle('on', GC.fav);
-  if (GC.cur) renderStage();
+  renderCup();
+  const p = AC.challenge || AC.partner, banner = $('#gamePartner');
+  const different = p && (!AC.cur || AC.cur.g.id !== p.id || AC.cur.seed !== p.seed);
+  if (different) {
+    const g = gameByIdA(p.id);
+    banner.classList.remove('hidden');
+    banner.innerHTML = (AC.challenge ? '💞 <b>' + esc(p.from || 'Your person') + '</b> challenges you to <b>' + esc(g ? g.title : 'a game') + '</b>' :
+      '💞 Your person is on <b>' + esc(g ? g.title : 'a game') + '</b>') + ' — <button type="button" id="gameJoin" class="btn ghost small">Join the same scene</button>';
+  } else banner.classList.add('hidden');
+  $('#gameFavs').classList.toggle('on', AC.fav);
+  if (AC.cur) updateStage();
 }
-RENDER.games = () => { renderGameGrid(); $('#gameCount').textContent = GAMES.length + ' games'; };
+RENDER.games = () => {
+  renderGameGrid(); $('#gameCount').textContent = ARCADE.length + ' games';
+  if (AC.cur) { updateStage(); if (!AC.raf && !AC.cur.w.over) startArcade(); }
+};
+
+/* ------------------------------------------------------------ game loop */
+function stopArcade() {
+  if (AC.raf) { try { if (window.cancelAnimationFrame) cancelAnimationFrame(AC.raf); else clearTimeout(AC.raf); } catch (e) {} }
+  AC.raf = 0;
+}
+function startArcade() {
+  stopArcade();
+  if (!AC.cur) return;
+  AC.cur.last = 0;
+  const tick = ts => {
+    if (!AC.cur) { AC.raf = 0; return; }
+    const dt = clampA((ts - (AC.cur.last || ts)) / 1000, 0, .05);
+    AC.cur.last = ts;
+    worldStep(AC.cur.w, dt);
+    paintWorld(AC.cur.w);
+    updateStage();
+    const pane = $('.pane.on');
+    if (AC.cur.w.over || (pane && pane.dataset.pane !== 'games')) { AC.raf = 0; return; }
+    AC.raf = window.requestAnimationFrame ? requestAnimationFrame(tick) : setTimeout(() => tick(Date.now()), 33);
+  };
+  AC.raf = window.requestAnimationFrame ? requestAnimationFrame(tick) : setTimeout(() => tick(Date.now()), 33);
+}
+function openGame(g, opts) {
+  if (!g) return;
+  if (g.kind === 'route') { if (typeof bgPick === 'function') bgPick(g.cfg.board, false); go('board'); sfx('game'); return; }
+  const seed = opts && opts.seed != null ? (opts.seed >>> 0) : ((Date.now() ^ hash(g.id + '|' + (S.name || 'us'))) >>> 0);
+  const mode = (opts && opts.mode) || AC.mode || 'bot';
+  AC.mode = mode;
+  AC.cur = { g: g, seed: seed, mode: mode, w: newWorld(g, seed, mode), last: 0 };
+  AC.results[seed] = AC.results[seed] || {};
+  renderStage(); startArcade();
+  send('arcade', { a: mode === 'remote' ? 'challenge' : 'play', id: g.id, seed: seed, from: S.name || 'You' });
+  sfx('game'); haptic(12);
+  try { $('#gameStage').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+  renderGameGrid();
+}
+function restartArcade(keepSeed) {
+  if (!AC.cur) return;
+  const c = AC.cur;
+  const seed = keepSeed ? c.seed : ((c.seed + 7919 + Math.floor(Math.random() * 1000)) >>> 0);
+  c.seed = seed; c.w = newWorld(c.g, seed, AC.mode); c.last = 0;
+  AC.ctx = null; AC.hudHtml = ''; AC.actionsHtml = '';
+  AC.results[seed] = AC.results[seed] || {};
+  if (AC.mode === 'remote') send('arcade', { a: 'challenge', id: c.g.id, seed: seed, from: S.name || 'You' });
+  updateStage(); startArcade(); sfx('switch');
+}
+function setMode(m) {
+  if (!['bot', 'local', 'remote'].includes(m)) return;
+  AC.mode = m;
+  if (AC.cur) { AC.cur.mode = m; AC.cur.w.mode = m; }
+  if (m === 'remote' && AC.cur) send('arcade', { a: 'challenge', id: AC.cur.g.id, seed: AC.cur.seed, from: S.name || 'You' });
+  restartArcade(true); sfx('tick');
+}
+function closeGame() {
+  stopArcade(); AC.cur = null; AC.ctx = null;
+  $('#gameStage').classList.add('hidden');
+  send('arcade', { a: 'close' });
+  renderGameGrid();
+}
+
+/* ------------------------------------------------------- challenge + cup */
+function finishRemote(w) {
+  const res = { a: 'result', id: w.g.id, seed: w.seed, name: S.name || 'You', points: performance(w), win: w.winner };
+  AC.results[w.seed] = Object.assign({}, AC.results[w.seed], { mine: res });
+  send('arcade', res);
+  maybeCup(w.seed);
+}
+function maybeCup(seed) {
+  const r = AC.results[seed];
+  if (!r || !r.mine || !r.theirs || (S.cup.done || []).includes(String(seed))) return;
+  const m = r.mine, t = r.theirs;
+  const win = m.points > t.points ? m.name : (t.points > m.points ? t.name : '');
+  const totals = Object.assign({}, S.cup.totals);
+  totals[m.name] = totals[m.name] || 0; totals[t.name] = totals[t.name] || 0;
+  if (win) totals[win] += 2;
+  else { totals[m.name] += 1; totals[t.name] += 1; }
+  S.cup = { totals: totals, done: (S.cup.done || []).concat([String(seed)]).slice(-60),
+    plays: (S.cup.plays || 0) + 1, updated: Math.max(Date.now(), (S.cup.updated || 0) + 1) };
+  save();
+  send('arcade', { a: 'cup', cup: S.cup });
+  hearts(10); sfx('heart');
+  toast(win ? '🏆 ' + win + ' takes the round (+2 cup points)' : '♡ A tied round — one point each');
+  renderGameGrid();
+}
+on('arcade', d => {
+  if (!d || !d.a) return;
+  if (d.a === 'play' || d.a === 'challenge') {
+    AC.partner = { id: d.id, seed: d.seed, from: d.from };
+    if (d.a === 'challenge') {
+      AC.challenge = AC.partner;
+      const g = gameByIdA(d.id);
+      toast('💞 ' + (d.from || 'Your person') + ' challenges you to ' + (g ? g.title : 'a game') + '!');
+      sfx('receive');
+    }
+    renderGameGrid(); return;
+  }
+  if (d.a === 'close') { AC.partner = null; AC.challenge = null; renderGameGrid(); return; }
+  if (d.a === 'result') {
+    const seed = d.seed;
+    AC.results[seed] = Object.assign({}, AC.results[seed], { theirs: { name: d.name, points: d.points, win: d.win, id: d.id } });
+    maybeCup(seed); return;
+  }
+  if (d.a === 'cup' && d.cup && typeof d.cup === 'object' && (d.cup.updated || 0) > (S.cup.updated || 0)) {
+    S.cup = d.cup; save(); renderAll();
+  }
+});
+
+/* --------------------------------------------------------------- wiring */
+function canvasXY(e) {
+  const c = $('#arcadeCanvas'); if (!c) return { x: 0, y: 0 };
+  const r = c.getBoundingClientRect ? c.getBoundingClientRect() : { left: 0, top: 0, width: A_W, height: A_H };
+  const sx = (r.width || A_W) / A_W, sy = (r.height || A_H) / A_H;
+  return { x: clampA(((e.clientX || 0) - (r.left || 0)) / (sx || 1), 0, A_W),
+    y: clampA(((e.clientY || 0) - (r.top || 0)) / (sy || 1), 0, A_H) };
+}
+function pointerRole(w, x) { return w.mode === 'local' && x >= A_W / 2 ? 'b' : 'a'; }
 function wireGames() {
-  $('#gameSearch').addEventListener('input', e => { GC.q = e.target.value.trim().toLowerCase(); renderGameGrid(); });
+  $('#gameSearch').addEventListener('input', e => { AC.q = e.target.value.trim().toLowerCase(); renderGameGrid(); });
   $('#gameCats').addEventListener('click', e => {
     const b = e.target.closest('[data-gamecat]'); if (!b) return;
-    GC.cat = b.dataset.gamecat; renderGameGrid(); sfx('tick');
+    AC.cat = b.dataset.gamecat; renderGameGrid(); sfx('tick');
   });
-  $('#gameRandom').addEventListener('click', () => { openGame(GAMES[Math.floor(Math.random() * GAMES.length)]); sfx('whoosh'); });
-  $('#gameFavs').addEventListener('click', () => { GC.fav = !GC.fav; renderGameGrid(); sfx('tick'); });
+  $('#gameRandom').addEventListener('click', () => { openGame(ARCADE[Math.floor(Math.random() * ARCADE.length)]); sfx('whoosh'); });
+  $('#gameFavs').addEventListener('click', () => { AC.fav = !AC.fav; renderGameGrid(); sfx('tick'); });
+  $('#gamesHub').addEventListener('click', e => {
+    const j = e.target.closest('#gameJoin');
+    if (j && (AC.challenge || AC.partner)) {
+      const p = AC.challenge || AC.partner, g = gameByIdA(p.id);
+      if (g) openGame(g, { seed: p.seed, mode: 'remote' });
+    }
+  });
   $('#gameGrid').addEventListener('click', e => {
     const f = e.target.closest('[data-gamefav]');
     if (f) {
@@ -3167,11 +3998,54 @@ function wireGames() {
       if (at >= 0) S.fav.splice(at, 1); else S.fav.push(id);
       save(); renderGameGrid(); sfx(at >= 0 ? 'tick' : 'heart'); return;
     }
-    const t = e.target.closest('[data-game]'); if (t) openGame(gameById(t.dataset.game));
+    const t = e.target.closest('[data-game]'); if (t) openGame(gameByIdA(t.dataset.game));
   });
-  $('#gameStage').addEventListener('click', onGameClick);
-  $('#gameStage').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'dgAnswer') { e.preventDefault(); submitAnswer(); } });
+  $('#gameStage').addEventListener('click', e => {
+    const mode = e.target.closest('[data-mode]'); if (mode) { setMode(mode.dataset.mode); return; }
+    const lane = e.target.closest('[data-lane]');
+    if (lane && AC.cur) { penaltyShoot(AC.cur.w, Number(lane.dataset.lane)); return; }
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    switch (b.dataset.act) {
+      case 'back': case 'back2': closeGame(); break;
+      case 'restart': restartArcade(false); break;
+      case 'strike': if (AC.cur) swordStrike(AC.cur.w, 'a'); break;
+      case 'fav': {
+        if (!AC.cur) break;
+        const id = AC.cur.g.id, at = S.fav.indexOf(id);
+        if (at >= 0) S.fav.splice(at, 1); else S.fav.push(id);
+        save(); updateStage(); renderGameGrid(); sfx(at >= 0 ? 'tick' : 'heart'); break;
+      }
+    }
+  });
+  ['pointerdown', 'pointermove', 'pointerup'].forEach(type => {
+    $('#gameStage').addEventListener(type, e => {
+      if (!AC.cur || e.target.id !== 'arcadeCanvas') return;
+      if (e.cancelable) e.preventDefault();
+      const pos = canvasXY(e), w = AC.cur.w;
+      if (type === 'pointermove') {
+        const role = pointerRole(w, pos.x);
+        w.ptr[role].x = pos.x; w.ptr[role].y = pos.y;
+        if (w.g.kind === 'aim' && w.aiming) w.aim = { x: pos.x, y: pos.y };
+        if (w.g.kind === 'paddle' && (role === 'a' || w.mode === 'local')) w[role].target = pos.y;
+        return;
+      }
+      worldPointer(w, pointerRole(w, pos.x), pos.x, pos.y, type === 'pointerdown');
+    });
+  });
+  document.addEventListener('keydown', e => {
+    if (!AC.cur || !$('#room') || $('#room').classList.contains('hidden')) return;
+    const tag = (document.activeElement || {}).tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    const code = e.key === ' ' ? ' ' : e.key;
+    worldKey(AC.cur.w, code, true);
+    if ([' ', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key) && e.cancelable) e.preventDefault();
+  });
+  document.addEventListener('keyup', e => {
+    if (!AC.cur) return;
+    worldKey(AC.cur.w, e.key === ' ' ? ' ' : e.key, false);
+  });
 }
+
 
 /* ---------------------------------------------------------- 16. five board games */
 const BOARD_GAMES = [['ttt', '❌', 'Tic-Tac-Toe'], ['memory', '🧠', 'Memory Match'], ['connect', '🔵', 'Connect Four'], ['ludo', '🎲', 'Ludo'], ['chess', '♟', 'Casual Chess']];
@@ -4369,7 +5243,10 @@ function boot() {
   if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {} }
   const hashKey = (location.hash || '').match(/key=([^&]+)/);
   if (hashKey) { try { $('#keyInput').value = decodeURIComponent(hashKey[1]).slice(0, 40); } catch (e) {} }
-  window.VaanilaApp = { state: () => S, go, games: GAMES, catalog, send, snapshot, connected, renderAll, receive: handleRemote };
+  window.VaanilaApp = { state: () => S, go, games: ARCADE, catalog, send, snapshot, connected, renderAll,
+    receive: handleRemote, arcade: () => AC, world: () => AC.cur ? AC.cur.w : null,
+    stepArcade: (dt) => { if (AC.cur) { worldStep(AC.cur.w, dt || .016); paintWorld(AC.cur.w); updateStage(); } },
+    pointerArcade: (role, x, y, down) => { if (AC.cur) worldPointer(AC.cur.w, role || 'a', x, y, !!down); } };
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

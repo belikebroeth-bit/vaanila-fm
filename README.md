@@ -5,8 +5,8 @@
 > notebook. Inspired by the Tamil film *Irandu Vaanam* (2026).
 
 Enter the **same secret key** on both phones and everything you do lands on the
-same page: live voice, chat, 120 couple games, gifts, wishes, letters, a shared
-whiteboard and daily rituals. There is no account, no public room and no server
+same page: live voice, chat, 15 playable two-player duels, gifts, wishes,
+letters, a shared whiteboard and daily rituals. There is no account, no public room and no server
 that hears your conversation.
 
 ![A station for two](https://img.shields.io/badge/Vaanila_FM-A_station_for_two-BD4E5B?style=for-the-badge)
@@ -64,7 +64,7 @@ no legacy overrides:
 | Group | What's there |
 | --- | --- |
 | **Tonight** | Voice call with mute + partner volume, hold-to-hug, knock, chat with stickers / photos / voice notes / typing indicator, shared music player and three generated soundscapes |
-| **Play** | Shared whiteboard with five pens, **120 games**, five board games, photo-a-day & Hall of Frames, watch-together |
+| **Play** | Shared whiteboard with five pens, **The Challenge** (15 playable duels), five board games, photo-a-day & Hall of Frames, watch-together |
 | **Gifts** | 1,200-item gift store with love coins, wrapped gifts & unwrapping, daily surprise box, real-store wishlist, collection shelf |
 | **Keepsakes** | Miss-you mailbox notes, sealed letters, memory jar, memory poster & QR invite |
 | **Us** | Our story, day counter & countdowns, little pet (feed / play / levels), gentle reminders, settings |
@@ -144,26 +144,40 @@ Hold-to-hug (12s cap) · knock on the door · photo-a-day with a streak ·
 watch together · our story · countdowns / monthiversary · our little pet ·
 gentle reminders · daily surprise box · real-store wishlist.
 
-## 🎮 120 games, actually playable together
+## 🎮 The Challenge — 15 playable duels
 
-The **100+ games** station holds 120 named couple games across 12 categories:
-Warm-up, Deep talk, This or That, Tiny dares, Word play, Guess & reveal,
-Quiz night, Doodle games, Spin & pick, Rate it, Checklist games and Against
-the clock. Search, category chips, ♥ favourites, play counts, points and a
-**Surprise me** picker are all included.
+The old question-and-prompt catalogue is gone. In its place, the
+**Play / games** station holds real, playable little duels in the spirit of
+the *2 Player games : the Challenge* collection, rebuilt in our own notebook
+graphics, our pen colours and our existing sound effects (tap / tick / win /
+error / whoosh / knock / heart). No copied art, no ads, no downloads.
 
-Eleven round engines drive them: question rounds, secret either/or reveals,
-30s/60s dares, typed answers revealed together, clue reveals, four-option
-quizzes with scoring, drawing prompts that jump to the shared whiteboard, a
-spinner, 1–10 ratings, 12-square bingo boards that tick in sync, and timed
-challenges. Round content is deterministic from `key + game + round`, so both
-phones always see the same prompt. Picks, answers, ratings, ticks, next-round
-and join requests travel as `game` messages over the peer link.
+- **Tabletop**: Ping Pong, Air Hockey, Pool, Mini Golf
+- **Duels**: Spinner War, Sumo, Snakes, Sword Duels, Barrier, Hungry Hippos
+- **Sport & speed**: Penalty Kicks, Racing Cars
+- **Classics**: Tic Tac Toe, 5 in a Row, Casual Chess (opens the board station)
 
-The five board games (Tic-Tac-Toe, Memory Match, Connect Four, Ludo, casual
-chess) use a shared turn-based state snapshot. Chess is deliberately casual:
-piece movement follows the usual rules, but check, checkmate and castling are
-not enforced.
+Each is a little canvas game with physics and touch, mouse and keyboard
+controls: paddle bounces, elastic collisions, trails and crash detection,
+pull-back shots with friction and pockets, a diving keeper, oval lap tracking,
+charge-and-clash timing, tap-to-chomp marbles, falling bars and paper grids
+with a blocking AI. Scores, favourites, play counts and love coins are kept on
+this device; the board games station still holds Tic-Tac-Toe, Memory Match,
+Connect Four, Ludo and casual chess with turn-by-turn state snapshots.
+
+Three ways to play, chosen above the board:
+
+- **🤖 vs Bot** — an AI opponent with seeded behaviour, playable any time.
+- **📱 Two on one phone** — two touch zones on the same screen, like the
+  original collection.
+- **💞 Challenge my person** — both phones get the *same seeded scene*, each
+  plays their own round, and the results are exchanged as `arcade` messages.
+  The winner takes two points in **🏆 The Challenge Cup** (one each for a tie);
+  the cup and both names sync to both phones and survive a reconnect via the
+  snapshot. A join banner lets the other phone jump into the same scene.
+
+Chess is deliberately casual: piece movement follows the usual rules, but
+check, checkmate and castling are not enforced.
 
 ## ♥ Real-store Wishlist — honest by design
 
@@ -203,7 +217,8 @@ layered patches:
    falls back to a random id and connects to the host, with automatic retries,
    presence pings, snapshot resync and a WebRTC voice call.
 6. **Features & games** — independent modules with a `RENDER[pane]` registry,
-   deterministic decks, and full state broadcast for board games.
+   a seeded canvas minigame engine, cup/challenge messages, and full state
+   broadcast for board games.
 
 Everything shared is an append-only item with an id and timestamp; the two
 phones converge by merging ids, so a dropped message is repaired by the next
@@ -238,13 +253,15 @@ changes. `manifest.webmanifest` makes it installable on a phone.
 ## ✅ Checks
 
 The rebuilt app was validated with `node --check` on every inlined script,
-css-tree parsing of the single stylesheet, a 168-check core jsdom harness
+css-tree parsing of the single stylesheet, a 157-check core jsdom harness
 covering every station and interaction, a 79-check accounts/profile/chat
 harness, a 47-check music/chat-DP/wallpaper/stories harness, a 34-check
-leave-chat/back-button harness (real history stack in jsdom) and a 33-check
-two-device sync simulation on a fake PeerJS cloud (including music scenes,
-play/pause, volume, stories, notes, profile, posts, themes and message
-edits/deletes), duplicate-id / nested-button audits and a live HTTP check. No
+leave-chat/back-button harness (real history stack in jsdom), a 47-check
+Challenge-minigames harness (catalogue, all 11 engines played to a finish,
+controls, modes, cup sync) and a 34-check two-device sync simulation on a fake
+PeerJS cloud (including challenge scenes, the cup, music scenes, play/pause,
+volume, stories, notes, profile, posts, themes and message edits/deletes),
+duplicate-id / nested-button audits and a live HTTP check. No
 real-device voice call or real-browser media test is included in those checks.
 
 ## Files
