@@ -758,6 +758,171 @@ body.simple .hero-scribble,body.simple .rail-foot::before,body.simple .dg-panel:
 body.simple .card,body.simple .card-head h2,body.simple .card-head h3{box-shadow:none;background:var(--card)}
 body.simple .hero-art{transform:none;box-shadow:none}
 
+
+/* ============================================================
+   18 · ACCOUNTS, PROFILE & CHAT SYSTEM
+   ============================================================ */
+
+/* account entry */
+.entry-modes{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px}
+.entry-modes .chip.on{box-shadow:2px 2px 0 rgba(43,57,71,.16)}
+.account-fields{padding:13px;background:var(--card-2);border:1.7px dashed var(--line);border-radius:var(--r-sm);margin-bottom:12px}
+.account-fields .form-row{margin-top:8px}
+.account-fields .hint{font-size:10.5px}
+
+/* chat toolbar, pinned + reply bars */
+.chat-toolbar{display:flex;gap:7px;align-items:center;margin-bottom:9px}
+.chat-toolbar .field{flex:1;min-width:120px}
+.pinned-bar,.reply-bar{
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:7px 10px;margin-bottom:8px;font-size:11.5px;
+  background:var(--hi);border:1.6px dashed var(--ink);border-radius:10px;font-family:var(--hand);
+}
+.reply-bar{background:var(--card-2);border-left:4px solid var(--accent)}
+.pinned-bar b,.reply-bar b{font-weight:700}
+.pinned-bar .btn,.reply-bar .btn{margin-left:auto}
+
+/* message extras */
+.msg{position:relative;touch-action:pan-y;user-select:none;transition:transform .18s var(--ease),opacity .18s}
+.msg.dragging{opacity:.86;box-shadow:4px 6px 0 rgba(43,57,71,.18)}
+.msg-reply{
+  display:block;padding:5px 8px;margin-bottom:5px;border-left:3px solid var(--accent);
+  background:rgba(43,57,71,.05);border-radius:6px;font-size:11px;color:var(--ink-2);text-align:left;line-height:1.35;
+}
+.msg-reply b{display:block;font-family:var(--mono);font-size:9px;color:var(--accent)}
+.msg-reactions{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
+.msg-react{
+  min-height:22px;padding:2px 7px;border:1.4px solid var(--line);border-radius:99px;background:var(--card);
+  font-size:11px;line-height:1;color:var(--ink);
+}
+.msg-react:hover{border-color:var(--ink);transform:translateY(-1px)}
+.msg-more{
+  border:0;background:transparent;color:var(--ink-3);font-size:15px;line-height:1;padding:0 2px 0 6px;vertical-align:-1px;
+}
+.msg-more:hover{color:var(--accent)}
+.msg-deleted{font-family:var(--script);font-size:15px;opacity:.7;font-style:italic}
+.msg.pinned{border-style:dashed;border-color:var(--accent)}
+.msg .time{display:flex;align-items:center;justify-content:flex-end;gap:2px}
+
+/* chat themes: variables live on #chatCard */
+#chatCard{
+  background:var(--chat-bg,#fbf7ee);color:var(--chat-ink,#2b3947);
+  border-color:color-mix(in srgb,var(--chat-ink,#2b3947) 30%,transparent);
+}
+#chatCard .hint,#chatCard .label,#chatCard .who,#chatCard .time{color:color-mix(in srgb,var(--chat-ink,#2b3947) 72%,var(--chat-bg,#fbf7ee))}
+#chatCard .card-head h2{background:linear-gradient(transparent 76%,color-mix(in srgb,var(--chat-accent,#bd4e5b) 25%,transparent) 76%)}
+#chatCard .chat-log{
+  background-color:var(--chat-bg,#fbf7ee);
+  background-image:var(--chat-wall,none);
+  background-size:cover;background-position:center;
+}
+#chatCard[data-pattern="ruled"] .chat-log:not([style*="background-image"]){background-image:repeating-linear-gradient(to bottom,transparent 0 33px,color-mix(in srgb,var(--chat-ink,#2b3947) 7%,transparent) 33px 34px)}
+#chatCard[data-pattern="dots"] .chat-log{background-image:radial-gradient(color-mix(in srgb,var(--chat-ink,#2b3947) 12%,transparent) 1px,transparent 1px);background-size:18px 18px}
+#chatCard[data-pattern="grid"] .chat-log{background-image:linear-gradient(color-mix(in srgb,var(--chat-ink,#2b3947) 7%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--chat-ink,#2b3947) 7%,transparent) 1px,transparent 1px);background-size:22px 22px}
+#chatCard[data-pattern="plain"] .chat-log{background-image:none}
+#chatCard .msg{background:var(--chat-bubble,#fffdf6);color:var(--chat-ink,#2b3947);border-color:color-mix(in srgb,var(--chat-ink,#2b3947) 26%,transparent)}
+#chatCard .msg.mine{background:var(--chat-me,#f9e9e4);border-color:var(--chat-accent,#bd4e5b)}
+#chatCard .msg .who,#chatCard .msg .time{color:color-mix(in srgb,var(--chat-ink,#2b3947) 68%,var(--chat-bubble,#fffdf6))}
+#chatCard .msg-reply{background:color-mix(in srgb,var(--chat-ink,#2b3947) 7%,transparent);border-left-color:var(--chat-accent,#bd4e5b)}
+#chatCard .msg-reply b{color:var(--chat-accent,#bd4e5b)}
+#chatCard .msg-react{background:color-mix(in srgb,var(--chat-bubble,#fffdf6) 82%,var(--chat-accent,#bd4e5b));color:var(--chat-ink,#2b3947)}
+#chatCard[data-font="hand"] .msg{font-family:var(--hand)}
+#chatCard[data-font="sans"] .msg{font-family:var(--sans)}
+#chatCard[data-font="mono"] .msg{font-family:var(--mono)}
+#chatCard[data-density="tight"] .chat-log{gap:5px}
+#chatCard[data-density="tight"] .msg{padding:6px 9px;font-size:12px}
+#chatCard .field{background:color-mix(in srgb,var(--chat-bg,#fbf7ee) 82%,#fff);color:var(--chat-ink,#2b3947);border-color:color-mix(in srgb,var(--chat-ink,#2b3947) 35%,transparent)}
+#chatCard .btn.primary{background:var(--chat-accent,#bd4e5b)}
+#chatCard .btn.ghost{color:var(--chat-ink,#2b3947);border-color:color-mix(in srgb,var(--chat-ink,#2b3947) 40%,transparent)}
+
+/* theme studio */
+.theme-swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.theme-swatches input[type="color"]{width:100%;height:38px;padding:2px;border:1.8px solid var(--ink);border-radius:9px;background:var(--card);cursor:pointer}
+.theme-preview{
+  min-height:230px;padding:16px 14px;border:2px solid var(--line);border-radius:var(--r-sm);
+  display:flex;flex-direction:column;justify-content:flex-end;gap:9px;box-shadow:var(--sketch-sm);
+}
+.tp-row{display:flex}
+.tp-row.mine{justify-content:flex-end}
+.tp-bubble{max-width:74%;padding:8px 12px;border:1.7px solid rgba(43,57,71,.24);border-radius:14px;font-family:var(--hand);font-size:13px}
+.tp-bubble.mine{border-radius:14px 14px 5px 14px}
+.tp-react{font-size:11px;background:rgba(43,57,71,.08);padding:2px 6px;border-radius:99px}
+.tp-input{margin-top:6px;padding:8px 11px;border:1.7px dashed rgba(43,57,71,.3);border-radius:10px;font-size:11.5px;opacity:.8;display:flex;justify-content:space-between}
+
+/* Instagram-like profile */
+.ig-head{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;padding:4px 2px 12px}
+.ig-dp{
+  width:98px;height:98px;flex:0 0 98px;border-radius:50%;display:grid;place-items:center;overflow:hidden;
+  background:linear-gradient(140deg,var(--accent),var(--hi) 55%,var(--accent-3));
+  padding:4px;box-shadow:3px 4px 0 rgba(43,57,71,.14);
+}
+.ig-dp img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:3px solid var(--card)}
+.ig-dp span{width:100%;height:100%;display:grid;place-items:center;background:var(--card);border-radius:50%;font-family:var(--hand);font-size:36px;color:var(--accent)}
+.ig-id{flex:1;min-width:200px}
+.ig-id h2{font-family:var(--sans);font-size:20px;font-weight:600;letter-spacing:-.02em;margin-bottom:2px}
+.ig-names{font-family:var(--hand);font-size:16px;color:var(--accent);margin-bottom:5px}
+.ig-bio{font-size:12.5px;line-height:1.55;color:var(--ink-2);max-width:48ch}
+.ig-meta{font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;color:var(--ink-3);margin-top:5px;text-transform:uppercase}
+.ig-stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px}
+.ig-stats div{display:flex;flex-direction:column;line-height:1.2}
+.ig-stats b{font-family:var(--hand);font-size:20px;color:var(--ink)}
+.ig-stats span{font-family:var(--mono);font-size:8.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3)}
+.ig-highlights{display:flex;gap:13px;overflow-x:auto;scrollbar-width:none;padding:12px 2px 14px;border-bottom:1.6px dashed var(--line)}
+.ig-highlights::-webkit-scrollbar{display:none}
+.ig-hl{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:5px;border:0;background:none}
+.ig-hl span{
+  width:58px;height:58px;display:grid;place-items:center;border-radius:50%;font-size:23px;
+  border:2px dashed var(--line);background:var(--card-2);transition:.2s var(--ease);
+}
+.ig-hl.on span,.ig-hl:hover span{border:2.4px solid var(--accent);background:var(--hi);transform:scale(1.05)}
+.ig-hl small{font-family:var(--mono);font-size:8.5px;letter-spacing:.05em;color:var(--ink-2);text-transform:uppercase}
+.ig-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;margin:10px 0;border-bottom:1.6px solid var(--line)}
+.ig-tab{border:0;background:none;padding:9px 0;font-size:15px;color:var(--ink-3);border-bottom:2.5px solid transparent}
+.ig-tab.on{color:var(--accent);border-bottom-color:var(--accent)}
+.ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:10px}
+.ig-tile{
+  position:relative;aspect-ratio:1;overflow:hidden;border:1.6px solid var(--line);border-radius:6px;
+  background:var(--card-2);display:grid;place-items:center;padding:0;transition:.2s var(--ease);
+}
+.ig-tile:hover{transform:scale(1.02);border-color:var(--accent);z-index:2}
+.ig-tile img{width:100%;height:100%;object-fit:cover}
+.ig-thumb-ico{font-size:31px;opacity:.85}
+.ig-thumb-kind{position:absolute;bottom:6px;left:6px;font-family:var(--mono);font-size:7.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.ig-overlay{
+  position:absolute;inset:0;display:grid;place-items:center;opacity:0;background:rgba(43,57,71,.55);
+  color:#fffdf6;font-family:var(--hand);font-size:14px;transition:.2s;
+}
+.ig-tile:hover .ig-overlay{opacity:1}
+.ig-play{position:absolute;top:6px;right:7px;font-size:12px;color:var(--accent);background:var(--card);border-radius:99px;padding:2px 6px}
+.ig-view{
+  min-height:180px;display:grid;place-items:center;background:var(--card-2);border:1.7px solid var(--line);
+  border-radius:var(--r-sm);overflow:hidden;
+}
+.ig-view img{max-width:100%;max-height:340px;object-fit:contain}
+.ig-view iframe{width:100%;aspect-ratio:16/9;border:0}
+.ig-view .ig-thumb-ico{font-size:48px}
+.ig-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1.6px dashed var(--line-soft);font-size:11.5px}
+.ig-row span{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.ig-row b{font-family:var(--hand);font-size:13px;font-weight:700;text-align:right;word-break:break-word}
+
+@media(min-width:1024px){
+  .ig-grid{gap:8px}
+  .ig-dp{width:112px;height:112px;flex-basis:112px}
+}
+@media(max-width:640px){
+  .ig-head{gap:12px}
+  .ig-dp{width:76px;height:76px;flex-basis:76px}
+  .ig-dp span{font-size:28px}
+  .ig-id h2{font-size:17px}
+  .ig-stats{gap:12px}
+  .ig-stats b{font-size:17px}
+  .ig-hl span{width:50px;height:50px;font-size:20px}
+  .ig-grid{gap:3px}
+  .chat-toolbar .field{min-width:90px}
+  #chatCard .msg{font-size:12px}
+}
+body.simple .ig-dp{box-shadow:none;padding:2px}
+body.simple .ig-overlay,body.simple .ig-play{display:none}
+
 </style>
 </head>
 <body data-pen="blush">
@@ -823,6 +988,21 @@ body.simple .hero-art{transform:none;box-shadow:none}
           <span class="tape" aria-hidden="true"></span>
           <h2>Tune in together</h2>
           <p class="lede">One secret key, two phones. Give the same key to your person and everything below becomes ours.</p>
+          <div class="entry-modes" id="entryModes">
+            <button type="button" class="chip on" data-entry="guest">🎧 Guest</button>
+            <button type="button" class="chip" data-entry="create">♡ Create account</button>
+            <button type="button" class="chip" data-entry="signin">↩ My account</button>
+          </div>
+          <div id="accountFields" class="hidden account-fields">
+            <div id="savedAccountsRow"></div>
+            <div class="form-row">
+              <div><label class="label" for="handleInput">Our handle</label><input class="field" id="handleInput" maxlength="24" placeholder="@justus" autocomplete="off"></div>
+              <div><label class="label" for="coupleNameInput">Our little name</label><input class="field" id="coupleNameInput" maxlength="32" placeholder="Two hearts"></div>
+            </div>
+            <div class="btn-row"><button class="btn ghost small" id="accountDpBtn" type="button">🖼 Add a display picture</button><span class="hint" id="accountDpHint">Optional — saved on this device</span></div>
+            <input type="file" id="accountDpInput" accept="image/*" class="hidden">
+          </div>
+          <hr class="rule">
           <div class="form-row">
             <div><label class="label" for="nameInput">Your name</label><input class="field" id="nameInput" maxlength="24" placeholder="e.g. Kavya" autocomplete="name"></div>
             <div><label class="label" for="keyInput">Our secret key</label><input class="field" id="keyInput" maxlength="40" placeholder="e.g. our-song-1998" autocomplete="off"></div>
@@ -897,9 +1077,16 @@ body.simple .hero-art{transform:none;box-shadow:none}
 
         <!-- CHAT -->
         <section class="pane" data-pane="chat"><div class="pane-grid">
-          <div class="card wide">
+          <div class="card wide" id="chatCard">
             <div class="card-head"><h2>💬 Our chat</h2><span class="tag" id="chatTag">just us</span></div>
+            <div class="chat-toolbar">
+              <input class="field" id="chatSearch" type="search" placeholder="🔍 Find a message…" autocomplete="off">
+              <button class="btn ghost small" id="chatClear" type="button">🧹</button>
+              <button class="btn ghost small" id="chatThemesGo" type="button">🎨</button>
+            </div>
+            <div class="pinned-bar hidden" id="pinnedBar"></div>
             <div class="chat-log" id="chatLog"><p class="empty">No notes yet — say the first hello ♡</p></div>
+            <div class="reply-bar hidden" id="replyBar"></div>
             <div class="typing" id="typing"></div>
             <div class="compose">
               <input class="field" id="chatInput" maxlength="600" placeholder="Write something…" autocomplete="off">
@@ -914,6 +1101,78 @@ body.simple .hero-art{transform:none;box-shadow:none}
             <input type="file" id="photoInput" accept="image/*" class="hidden">
             <div class="sticker-row hidden" id="stickerRow"></div>
             <p class="hint" id="recHint" style="margin-top:6px"></p>
+            <p class="hint" style="margin-top:8px">✎ Drag a message sideways to reply · tap ⋯ for react, edit, pin or delete.</p>
+          </div>
+          <div class="card" id="chatThemeQuick">
+            <div class="card-head"><h2>🎨 Chat themes</h2><span class="tag" id="themeQuickTag">Notebook</span></div>
+            <p class="hint">The wallpaper, bubbles and pen of our chat. Both phones can share the same one.</p>
+            <div class="chips" id="themeQuickPresets"></div>
+            <div class="btn-row"><button class="btn" id="themeStudioBtn" type="button">✎ Customise our chat</button></div>
+          </div>
+        </div></section>
+
+        <!-- CHAT THEME STUDIO -->
+        <section class="pane" data-pane="themes"><div class="pane-grid">
+          <div class="card">
+            <div class="card-head"><h2>🎨 Our chat theme</h2><span class="tag" id="themeStudioTag">Notebook</span></div>
+            <p class="hint">Pick a ready-made wallpaper or make our own. Shared with your person over the private link.</p>
+            <div class="chips" id="themePresets"></div>
+            <hr class="rule">
+            <div class="theme-swatches">
+              <div><label class="label" for="thBg">Wallpaper</label><input type="color" id="thBg" value="#fbf7ee"></div>
+              <div><label class="label" for="thBubble">Their bubbles</label><input type="color" id="thBubble" value="#fffdf6"></div>
+              <div><label class="label" for="thMe">My bubbles</label><input type="color" id="thMe" value="#f9e9e4"></div>
+              <div><label class="label" for="thAccent">Accent</label><input type="color" id="thAccent" value="#bd4e5b"></div>
+            </div>
+            <div class="form-row" style="margin-top:10px">
+              <div><label class="label" for="thFont">Handwriting</label><select class="field" id="thFont"><option value="hand">Our notebook pen</option><option value="sans">Clean &amp; readable</option><option value="mono">Typewriter</option></select></div>
+              <div><label class="label" for="thPattern">Paper</label><select class="field" id="thPattern"><option value="ruled">Ruled</option><option value="dots">Dotted</option><option value="grid">Grid</option><option value="plain">Plain</option></select></div>
+            </div>
+            <div class="form-row" style="margin-top:10px">
+              <div><label class="label" for="thDensity">Spacing</label><select class="field" id="thDensity"><option value="cosy">Cosy</option><option value="tight">Tight</option></select></div>
+              <div><label class="label" for="thWall">Our wallpaper picture</label><button class="btn ghost small" id="thWallBtn" type="button">🖼 Choose a picture</button><input type="file" id="thWallInput" accept="image/*" class="hidden"></div>
+            </div>
+            <div class="btn-row"><button class="btn primary" id="themeSave" type="button">✎ Save &amp; share theme</button><button class="btn ghost" id="themeReset" type="button">↻ Notebook</button></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>👀 Live preview</h2></div>
+            <div class="theme-preview" id="themePreview"></div>
+            <p class="hint" style="margin-top:10px" id="themeHint"></p>
+          </div>
+        </div></section>
+
+        <!-- PROFILE -->
+        <section class="pane" data-pane="profile"><div class="pane-grid">
+          <div class="card wide" id="profileCard">
+            <div class="ig-head">
+              <div class="ig-dp" id="igDp"><span>♡</span></div>
+              <div class="ig-id">
+                <h2 id="igHandle">@ourstation</h2>
+                <p class="ig-names" id="igNames">You ♥ Your person</p>
+                <p class="ig-bio" id="igBio"></p>
+                <p class="ig-meta" id="igMeta"></p>
+                <div class="ig-stats" id="igStats"></div>
+              </div>
+            </div>
+            <div class="btn-row" id="igActions"></div>
+            <div class="ig-highlights" id="igHighlights"></div>
+            <div class="ig-tabs" id="igTabs"></div>
+            <div class="ig-grid" id="igGrid"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>✎ New post</h2><span class="tag">ours</span></div>
+            <div class="chips" id="postKind"></div>
+            <label class="label" for="postCaption">Caption</label><textarea class="field" id="postCaption" maxlength="300" placeholder="A little moment…"></textarea>
+            <label class="label" for="postUrl" style="margin-top:8px">Photo, video or link</label>
+            <input class="field" id="postUrl" placeholder="https://… (YouTube, X, Instagram reel, song)">
+            <div class="btn-row"><button class="btn ghost small" id="postPhotoBtn" type="button">📷 Upload photo</button><input type="file" id="postPhotoInput" accept="image/*" class="hidden"><button class="btn primary" id="postPublish" type="button">✦ Post to us</button></div>
+            <p class="hint" id="postMsg" style="margin-top:8px"></p>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>♡ Our account details</h2><span class="tag" id="accountModeTag">guest</span></div>
+            <div id="accountDetails"></div>
+            <hr class="rule">
+            <p class="hint">Accounts and display pictures are stored on this device and shared with your person over the private peer link. There is no server, password or public profile.</p>
           </div>
         </div></section>
 
@@ -1238,7 +1497,7 @@ function rng(seed) { let a = seed >>> 0; return () => { a += 0x6D2B79F5; let t =
 const pick = (arr, r) => arr[Math.floor((r || Math.random)() * arr.length) % arr.length];
 
 /* ---------------------------------------------------------- 2. state */
-const LISTS = ['chat', 'frames', 'gifts', 'giftLog', 'wishes', 'letters', 'jar', 'story', 'countdowns', 'reminders'];
+const LISTS = ['chat', 'frames', 'gifts', 'giftLog', 'wishes', 'letters', 'jar', 'story', 'countdowns', 'reminders', 'posts'];
 const PREFS_KEY = 'vfm2:prefs';
 function defaults() {
   const d = {
@@ -1248,7 +1507,12 @@ function defaults() {
     photo: { streak: 0, lastDay: '' }, surprise: { day: '', idx: -1 },
     pet: { type: 'dog', hunger: 70, happy: 70, xp: 0, ts: 0 },
     music: { url: '', embed: '', title: '' }, watch: { url: '', embed: '' }, scape: '',
-    boardGame: '', gameRound: 0, removed: []
+    boardGame: '', gameRound: 0, removed: [],
+    account: { mode: 'guest', handle: '', dp: '', created: '' },
+    couple: { dp: '', bio: '', city: '', anniversary: '', ourSong: '', status: 'Together ♡', coupleName: '' },
+    chatTheme: { preset: 'paper', bubble: '#fffdf6', me: '#f9e9e4', bg: '#fbf7ee', accent: '#bd4e5b',
+      ink: '#2b3947', pattern: 'ruled', font: 'hand', density: 'cosy', wallpaper: '' },
+    hiddenLocal: []
   };
   LISTS.forEach(k => { d[k] = []; });
   return d;
@@ -1267,6 +1531,10 @@ function loadState() {
   }
   for (const k of LISTS) { if (!Array.isArray(S[k])) S[k] = []; }
   if (!Array.isArray(S.removed)) S.removed = [];
+  if (!Array.isArray(S.hiddenLocal)) S.hiddenLocal = [];
+  if (!S.account || typeof S.account !== 'object') S.account = defaults().account;
+  if (!S.couple || typeof S.couple !== 'object') S.couple = defaults().couple;
+  if (!S.chatTheme || typeof S.chatTheme !== 'object') S.chatTheme = defaults().chatTheme;
   if (!S.pet || typeof S.pet !== 'object') S.pet = d.pet;
   if (!S.photo || typeof S.photo !== 'object') S.photo = d.photo;
   if (!S.surprise || typeof S.surprise !== 'object') S.surprise = d.surprise;
@@ -1316,7 +1584,8 @@ function updateItem(list, id, patch) {
 function snapshot() {
   const lists = {}; LISTS.forEach(k => { lists[k] = S[k].slice(-200); });
   return { lists, pen: S.pen, pet: S.pet, music: S.music, watch: S.watch, scape: S.scape, name: S.name,
-    boardGame: S.boardGame, startDay: S.startDay, removed: S.removed || [] };
+    boardGame: S.boardGame, startDay: S.startDay, removed: S.removed || [],
+    account: S.account, couple: S.couple, chatTheme: S.chatTheme };
 }
 function applySnapshot(s) {
   if (!s || typeof s !== 'object') return;
@@ -1326,6 +1595,10 @@ function applySnapshot(s) {
     LISTS.forEach(k => { if (Array.isArray(s.lists[k])) s.lists[k].forEach(it => mergeItem(k, it)); });
   }
   ['pet', 'music', 'watch'].forEach(k => { if (s[k] && typeof s[k] === 'object') S[k] = s[k]; });
+  if (s.couple && typeof s.couple === 'object' && (s.couple.updated || 0) >= (S.couple.updated || 0)) S.couple = s.couple;
+  if (s.chatTheme && typeof s.chatTheme === 'object' && (s.chatTheme.updated || 0) >= (S.chatTheme.updated || 0)) S.chatTheme = s.chatTheme;
+  if (s.account && typeof s.account === 'object') setPartnerAccount(s.account);
+  if (S.chatTheme) applyChatTheme();
   if (typeof s.scape === 'string') S.scape = s.scape;
   if (typeof s.startDay === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s.startDay)) S.startDay = s.startDay;
   if (typeof s.pen === 'string' && PENS.includes(s.pen)) setPen(s.pen, false);
@@ -1394,11 +1667,11 @@ function applyPrefs() {
 }
 
 const NAV = [
-  { title: 'Tonight', items: [['talk', '🎙', 'Voice & hugs'], ['chat', '💬', 'Our chat'], ['music', '♫', 'Music together']] },
+  { title: 'Tonight', items: [['talk', '🎙', 'Voice & hugs'], ['chat', '💬', 'Our chat'], ['themes', '🎨', 'Chat themes'], ['music', '♫', 'Music together']] },
   { title: 'Play', items: [['draw', '✎', 'Draw together'], ['games', '🎮', '100+ games'], ['board', '🎲', 'Five board games'], ['frames', '🖼', 'Photo-a-day & frames'], ['watch', '🍿', 'Watch together']] },
   { title: 'Gifts', items: [['gifts', '🎁', 'Gift store'], ['surprise', '✦', 'Daily surprise'], ['wish', '♥', 'Wishlist'], ['shelf', '🗃', 'Collection shelf']] },
   { title: 'Keepsakes', items: [['notes', '💌', 'Miss-you notes'], ['letters', '✉', 'Letters & jar'], ['poster', '🖼', 'Poster & invite']] },
-  { title: 'Us', items: [['story', '📖', 'Our story'], ['counts', '⏳', 'Countdowns'], ['pet', '🐶', 'Our little pet'], ['reminders', '⏰', 'Gentle reminders'], ['settings', '⚙', 'Settings']] }
+  { title: 'Us', items: [['profile', '♧', 'Our profile'], ['story', '📖', 'Our story'], ['counts', '⏳', 'Countdowns'], ['pet', '🐶', 'Our little pet'], ['reminders', '⏰', 'Gentle reminders'], ['settings', '⚙', 'Settings']] }
 ];
 const DOCK = [['home', '♡', 'Home'], ['talk', '🎙', 'Voice'], ['chat', '💬', 'Chat'], ['games', '🎮', 'Play'], ['more', '☰', 'More']];
 const NAMES = NAV.reduce((o, g) => { g.items.forEach(i => { o[i[0]] = i[2]; }); return o; }, {});
@@ -1663,6 +1936,7 @@ function joinRoom() {
   const key = $('#keyInput').value.trim().toLowerCase().replace(/\s+/g, '-').slice(0, 40);
   if (!name) { $('#lobbyMsg').textContent = 'Write your name first ♡'; $('#nameInput').focus(); return; }
   if (key.length < 4) { $('#lobbyMsg').textContent = 'Our key needs at least 4 characters ♡'; $('#keyInput').focus(); return; }
+  if (!accountEnter()) return;
   S.name = name; S.key = key;
   loadState(); S.name = name; S.key = key; applyPrefs(); save(); dailyCoin();
   buildShell(); go('home'); bootPeer(); renderAll();
@@ -1886,15 +2160,7 @@ on('knock', () => { toast('🚪 A little knock — thinking of you ♡'); sfx('r
 /* ---------------------------------------------------------- 9. chat */
 const STICKERS = ['♡','♥','✦','☺','😂','🥰','😴','🌙','☕','🍵','🎵','📻','🌧','🐶','🌸','✎','💌','🫶','✨','🍿'];
 let pendingPhoto = null, typingTimer = null, recorder = null, recChunks = [], recStart = 0;
-function chatHtml(m) {
-  const mine = m.from === S.name;
-  let body = esc(m.text || '');
-  if (m.kind === 'sticker') body = '<span style="font-size:34px">' + esc(m.text) + '</span>';
-  if (m.kind === 'photo' && /^data:image\//.test(m.text || '')) body = '<img alt="A photo from us" src="' + esc(m.text) + '">';
-  if (m.kind === 'voice' && /^data:audio\//.test(m.text || '')) body = '<audio controls src="' + esc(m.text) + '"></audio>';
-  return '<div class="msg' + (mine ? ' mine' : '') + '"><span class="who">' + esc(m.from || 'Your person') + '</span>' + body +
-    '<span class="time">' + esc(fmtDay(m.ts)) + '</span></div>';
-}
+function chatHtml(m) { return chatHtmlV2(m); }
 RENDER.chat = () => {
   const box = $('#chatLog'); if (!box) return;
   box.innerHTML = S.chat.length ? S.chat.slice(-200).map(chatHtml).join('') : '<p class="empty">No notes yet — say the first hello ♡</p>';
@@ -1903,7 +2169,7 @@ RENDER.chat = () => {
   $('#stickerRow').innerHTML = STICKERS.map(s => '<button type="button" class="sticker" data-sticker="' + esc(s) + '">' + s + '</button>').join('');
 };
 function sendChat(fields) {
-  addItem('chat', Object.assign({ kind: 'text', text: '' }, fields));
+  addItem('chat', Object.assign({ kind: 'text', text: '' }, fields, chatReplyFields()));
   sfx('send'); $('#attachPreview').innerHTML = ''; pendingPhoto = null;
 }
 function wireChat() {
@@ -2715,6 +2981,547 @@ function wireBoardGames() {
 }
 
 
+/* ---------------------------------------------------------- 24. accounts & our profile */
+let partnerAccount = null, entryMode = 'guest', pendingAccountDp = '', pendingPostPhoto = '';
+let igTab = 'posts', igHighlight = '', postKindSel = 'photo';
+const ACCOUNTS_KEY = 'vfm2:accounts';
+const HIGHLIGHTS = [['✦', 'Firsts'], ['🚌', 'Trips'], ['♫', 'Songs'], ['🌙', 'Us'], ['☕', 'Everyday']];
+const POST_KINDS = [['photo', '📷 Photo'], ['text', '✎ Note'], ['youtube', '▶ YouTube'], ['reel', '🎞 Reel'], ['x', '𝕏 X post'], ['song', '♫ Song']];
+const KIND_LABEL = { photo: 'Photo', text: 'Note', youtube: 'YouTube', reel: 'Insta reel', x: 'X post', song: 'Our song', link: 'Link', video: 'Video' };
+
+function readAccounts() { return readJSON(ACCOUNTS_KEY, {}) || {}; }
+function writeAccounts(map) { try { localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(map)); } catch (e) {} }
+function setPartnerAccount(a) { if (a && typeof a === 'object') { partnerAccount = a; if (typeof RENDER.profile === 'function') RENDER.profile(); } }
+function guestAccount(name) { return { mode: 'guest', handle: 'guest', dp: '', name: name || 'You', created: today() }; }
+function normalHandle(v) { return String(v || '').trim().replace(/^@+/, '').toLowerCase().replace(/[^a-z0-9._]/g, '').slice(0, 24); }
+
+function accountEnter() {
+  const msg = $('#lobbyMsg');
+  if (entryMode === 'guest') {
+    S.account = guestAccount($('#nameInput').value.trim());
+    save(); return true;
+  }
+  const map = readAccounts();
+  if (entryMode === 'create') {
+    const handle = normalHandle($('#handleInput').value);
+    if (handle.length < 3) { msg.textContent = 'Our handle needs at least 3 letters or numbers ♡'; $('#handleInput').focus(); return false; }
+    if (map[handle]) { msg.textContent = 'That handle exists on this device — use “My account” instead ♡'; return false; }
+    const name = $('#nameInput').value.trim() || 'You';
+    const acc = { mode: 'account', handle, dp: pendingAccountDp, name, created: today() };
+    map[handle] = acc; writeAccounts(map);
+    S.account = acc;
+    const cn = $('#coupleNameInput').value.trim().slice(0, 32);
+    if (cn) { S.couple.coupleName = cn; }
+    save(); return true;
+  }
+  const sel = $('#savedAccountSelect');
+  const handle = sel ? sel.value : '';
+  if (!handle || !map[handle]) { msg.textContent = 'No saved account here yet — create one first ♡'; return false; }
+  S.account = map[handle];
+  if (!$('#nameInput').value.trim() && S.account.name) $('#nameInput').value = S.account.name;
+  save(); return true;
+}
+function switchAccount(handle) {
+  const map = readAccounts();
+  S.account = handle === 'guest' ? guestAccount(S.name) : (map[handle] || guestAccount(S.name));
+  save(); send('state', snapshot()); renderAll();
+  toast(S.account.mode === 'guest' ? '🎧 Continuing as guest' : '♡ Signed in as @' + S.account.handle);
+  sfx('switch');
+}
+function updateAccount(patch) {
+  Object.assign(S.account, patch);
+  if (S.account.mode === 'account') { const map = readAccounts(); map[S.account.handle] = S.account; writeAccounts(map); }
+  save(); send('state', snapshot()); renderAll();
+}
+function shareCouple(patch) {
+  S.couple = Object.assign({}, S.couple, patch, { updated: Date.now() });
+  save(); send('couple', S.couple); send('state', snapshot()); renderAll();
+}
+function linkKind(url) {
+  const u = String(url || '').toLowerCase();
+  if (/youtube\.|youtu\.be|vimeo\.com/.test(u)) return 'youtube';
+  if (/instagram\.com\/(reel|p|tv)|instagram\.com\/reels/.test(u)) return 'reel';
+  if (/x\.com|twitter\.com/.test(u)) return 'x';
+  if (/spotify\.|soundcloud\.|gaana\.|jiosaavn\.|music\.apple|youtu/.test(u)) return 'song';
+  return 'link';
+}
+function postEmbed(p) {
+  if (!p) return '';
+  const m = embedFor(p.url || '', 'watch');
+  if (m) return '<iframe src="' + esc(m) + '" title="Our video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+  return '';
+}
+function postThumb(p) {
+  if (p.media && /^data:image\//.test(p.media)) return '<img src="' + esc(p.media) + '" alt="' + esc(p.caption || 'Our post') + '">';
+  const ico = { photo: '📷', text: '✎', youtube: '▶', reel: '🎞', x: '𝕏', song: '♫', link: '🔗', video: '▶' }[p.kind] || '✦';
+  return '<span class="ig-thumb-ico">' + ico + '</span><span class="ig-thumb-kind">' + esc(KIND_LABEL[p.kind] || 'Post') + '</span>';
+}
+function postsFor(tab) {
+  let list = S.posts.slice().reverse();
+  if (tab === 'saved') list = list.filter(p => (p.savedBy || []).includes(S.name));
+  else if (tab === 'videos') list = list.filter(p => ['youtube', 'reel', 'video'].includes(p.kind));
+  else if (tab === 'songs') list = list.filter(p => p.kind === 'song');
+  else if (tab === 'links') list = list.filter(p => ['x', 'link', 'song'].includes(p.kind));
+  else if (tab === 'posts') list = list.filter(p => ['photo', 'text'].includes(p.kind));
+  if (igHighlight) list = list.filter(p => p.tag === igHighlight);
+  return list;
+}
+function renderIgHead() {
+  const dp = S.couple.dp || S.account.dp || '';
+  const names = S.couple.coupleName || (S.name + ' ♥ ' + ((partnerAccount && (partnerAccount.name || partnerAccount.handle)) || 'Your person'));
+  $('#igDp').innerHTML = dp ? '<img src="' + esc(dp) + '" alt="Our display picture">' : '<span>♡</span>';
+  $('#igHandle').textContent = '@' + (S.account.mode === 'account' ? S.account.handle : 'our-little-station');
+  $('#igNames').textContent = names;
+  $('#igBio').textContent = S.couple.bio || 'Two hearts, one frequency. A little notebook just for us ✎';
+  $('#igMeta').textContent = [S.couple.city, S.couple.status, S.couple.anniversary ? 'since ' + S.couple.anniversary : ''].filter(Boolean).join(' · ');
+  $('#igStats').innerHTML = [
+    [S.posts.length, 'posts'], [S.posts.filter(p => p.kind === 'song').length, 'our songs'],
+    [S.posts.filter(p => ['youtube', 'reel', 'x', 'link'].includes(p.kind)).length, 'links'],
+    [daysBetween(S.startDay, today()) + 1, 'days ♡']
+  ].map(x => '<div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>').join('');
+  $('#accountModeTag').textContent = S.account.mode === 'account' ? '@' + S.account.handle : 'guest';
+  $('#igActions').innerHTML = [
+    '<button class="btn small" data-ig="edit">✎ Edit profile</button>',
+    '<button class="btn small" data-ig="share">▦ Share profile</button>',
+    '<button class="btn small" data-ig="switch">⇄ Switch account</button>',
+    '<button class="btn small primary" data-ig="compose">✦ New post</button>'
+  ].join('');
+  $('#igHighlights').innerHTML = HIGHLIGHTS.map(h =>
+    '<button type="button" class="ig-hl' + (igHighlight === h[1] ? ' on' : '') + '" data-highlight="' + esc(h[1]) + '"><span>' + h[0] + '</span><small>' + esc(h[1]) + '</small></button>').join('');
+  $('#igTabs').innerHTML = [['posts', '▦'], ['videos', '▶'], ['songs', '♫'], ['links', '🔗'], ['saved', '♡']].map(t =>
+    '<button type="button" class="ig-tab' + (igTab === t[0] ? ' on' : '') + '" data-igtab="' + t[0] + '">' + t[1] + '</button>').join('');
+}
+function renderIgGrid() {
+  const list = postsFor(igTab);
+  $('#igGrid').innerHTML = list.length ? list.map(p =>
+    '<button type="button" class="ig-tile" data-post="' + esc(p.id) + '">' + postThumb(p) +
+    '<span class="ig-overlay">♥ ' + ((p.likes || []).length) + ' &nbsp; 💬 ' + ((p.comments || []).length) + '</span>' +
+    (p.kind === 'youtube' || p.kind === 'reel' ? '<span class="ig-play">▶</span>' : '') + '</button>').join('')
+    : '<p class="empty">Nothing here yet — post a little moment ✎</p>';
+}
+function renderAccountDetails() {
+  const a = S.account, c = S.couple;
+  const rows = [
+    ['Handle', '@' + (a.mode === 'account' ? a.handle : 'guest')], ['Entry', a.mode === 'account' ? 'Our account' : 'Guest'],
+    ['Created', a.created || today()], ['Our little name', c.coupleName || '—'],
+    ['City', c.city || '—'], ['Anniversary', c.anniversary || '—'], ['Our song', c.ourSong || '—'],
+    ['Status', c.status || '—'],
+    ['Partner', partnerAccount ? '@' + (partnerAccount.handle || 'guest') + (partnerAccount.name ? ' · ' + partnerAccount.name : '') : 'not tuned in yet']
+  ];
+  $('#accountDetails').innerHTML = rows.map(r => '<div class="ig-row"><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></div>').join('');
+  $('#postKind').innerHTML = POST_KINDS.map(k => '<button type="button" class="chip' + (postKindSel === k[0] ? ' on' : '') + '" data-postkind="' + k[0] + '">' + k[1] + '</button>').join('');
+}
+RENDER.profile = () => { renderIgHead(); renderIgGrid(); renderAccountDetails(); };
+
+function openPost(id) {
+  const p = S.posts.find(x => x && x.id === id); if (!p) return;
+  const mine = p.from === S.name;
+  const embed = postEmbed(p);
+  const html = '<h3>' + esc(KIND_LABEL[p.kind] || 'Post') + '</h3>' +
+    '<div class="ig-view">' + (p.media && /^data:image\//.test(p.media) ? '<img src="' + esc(p.media) + '" alt="Our post">' : (embed || '<div class="ig-thumb-ico">' + (p.kind === 'x' ? '𝕏' : '♫') + '</div>')) + '</div>' +
+    '<p class="note" style="display:block;margin:10px 0">' + esc(p.caption || '') + '</p>' +
+    '<p class="hint">' + esc(p.from) + ' · ' + esc(fmtDay(p.ts)) + (p.tag ? ' · ' + esc(p.tag) : '') + '</p>' +
+    (p.url ? '<div class="btn-row"><a class="btn small" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">Open link ↗</a></div>' : '') +
+    '<div class="btn-row"><button class="btn small" data-pact="like">♥ ' + ((p.likes || []).length) + '</button>' +
+    '<button class="btn small" data-pact="save">' + ((p.savedBy || []).includes(S.name) ? '♡ Saved' : '♡ Save') + '</button>' +
+    (mine ? '<button class="btn ghost small" data-pact="delete">Delete</button>' : '') + '</div>' +
+    '<hr class="rule"><div id="postComments">' + (p.comments || []).map(c =>
+      '<div class="letter">' + esc(c.from) + ': ' + esc(c.text) + '</div>').join('') + '</div>' +
+    '<div class="compose"><input class="field" id="postComment" maxlength="180" placeholder="Add a comment…"><button class="btn small" data-pact="comment">Say ♡</button></div>';
+  openModal(html, (box, close) => {
+    box.addEventListener('click', e => {
+      const b = e.target.closest('[data-pact]'); if (!b) return;
+      const cur = S.posts.find(x => x && x.id === id); if (!cur) return;
+      if (b.dataset.pact === 'like') {
+        const likes = (cur.likes || []).slice(), at = likes.indexOf(S.name);
+        if (at >= 0) likes.splice(at, 1); else likes.push(S.name);
+        updateItem('posts', id, { likes }); sfx('heart');
+      } else if (b.dataset.pact === 'save') {
+        const savedBy = (cur.savedBy || []).slice(), at = savedBy.indexOf(S.name);
+        if (at >= 0) savedBy.splice(at, 1); else savedBy.push(S.name);
+        updateItem('posts', id, { savedBy }); sfx('tick');
+      } else if (b.dataset.pact === 'comment') {
+        const v = $('#postComment', box).value.trim().slice(0, 180); if (!v) return;
+        updateItem('posts', id, { comments: (cur.comments || []).concat([{ from: S.name, text: v, ts: Date.now() }]) }); sfx('note');
+      } else if (b.dataset.pact === 'delete') { close(); removeItem('posts', id); sfx('tick'); toast('Post removed'); return; }
+      openPost(id);
+    });
+  });
+}
+function editProfile() {
+  const a = S.account, c = S.couple;
+  openModal('<h3>✎ Edit our profile</h3>' +
+    '<div class="form-row"><div><label class="label" for="epHandle">Handle</label><input class="field" id="epHandle" maxlength="24" value="' + esc(a.handle) + '"></div>' +
+    '<div><label class="label" for="epNames">Our little name</label><input class="field" id="epNames" maxlength="32" value="' + esc(c.coupleName || '') + '"></div></div>' +
+    '<label class="label" for="epBio" style="margin-top:8px">Bio</label><textarea class="field" id="epBio" maxlength="160">' + esc(c.bio || '') + '</textarea>' +
+    '<div class="form-row" style="margin-top:8px"><div><label class="label" for="epCity">City</label><input class="field" id="epCity" maxlength="40" value="' + esc(c.city || '') + '"></div>' +
+    '<div><label class="label" for="epAnniv">Anniversary</label><input class="field" id="epAnniv" type="date" value="' + esc(c.anniversary || '') + '"></div></div>' +
+    '<div class="form-row" style="margin-top:8px"><div><label class="label" for="epSong">Our song</label><input class="field" id="epSong" maxlength="80" value="' + esc(c.ourSong || '') + '"></div>' +
+    '<div><label class="label" for="epStatus">Status</label><input class="field" id="epStatus" maxlength="40" value="' + esc(c.status || '') + '"></div></div>' +
+    '<div class="btn-row"><button class="btn ghost small" id="epCoupleDp">🖼 Our picture (us)</button><button class="btn ghost small" id="epMyDp">🖼 My picture</button><input type="file" id="epDpInput" accept="image/*" class="hidden"></div>' +
+    '<div class="btn-row"><button class="btn primary" id="epSave">♡ Save profile</button><button class="btn ghost" data-close>Not now</button></div>', (box, close) => {
+      let dpTarget = 'couple', dpValue = '';
+      const file = $('#epDpInput', box);
+      const pick = t => { dpTarget = t; file.click(); };
+      $('#epCoupleDp', box).addEventListener('click', () => pick('couple'));
+      $('#epMyDp', box).addEventListener('click', () => pick('account'));
+      file.addEventListener('change', e => {
+        const f = e.target.files && e.target.files[0]; if (!f) return;
+        compressImage(f, 320, d => { if (d) { dpValue = d; toast('🖼 Picture ready — save to keep it'); } });
+        e.target.value = '';
+      });
+      $('#epSave', box).addEventListener('click', () => {
+        const handle = normalHandle($('#epHandle', box).value);
+        if (S.account.mode === 'account' && handle.length >= 3) S.account.handle = handle;
+        shareCouple({ coupleName: $('#epNames', box).value.trim().slice(0, 32), bio: $('#epBio', box).value.trim().slice(0, 160),
+          city: $('#epCity', box).value.trim().slice(0, 40), anniversary: $('#epAnniv', box).value,
+          ourSong: $('#epSong', box).value.trim().slice(0, 80), status: $('#epStatus', box).value.trim().slice(0, 40) });
+        if (dpValue) {
+          if (dpTarget === 'couple') shareCouple({ dp: dpValue });
+          else updateAccount({ dp: dpValue });
+        }
+        save(); send('state', snapshot()); renderAll(); close(); sfx('heart'); toast('✎ Our profile is saved');
+      });
+    });
+}
+function accountSwitcher() {
+  const map = readAccounts(), keys = Object.keys(map);
+  openModal('<h3>⇄ Our account</h3><p class="hint">Accounts live on this device and are shared with your person over the private link — no server or password.</p>' +
+    '<div class="btn-row" style="justify-content:flex-start">' + keys.map(k =>
+      '<button class="btn small" data-switch="' + esc(k) + '">@' + esc(k) + '</button>').join('') +
+    '<button class="btn ghost small" data-switch="guest">🎧 Guest</button></div>' +
+    (keys.length ? '<p class="hint" style="margin-top:10px">To create another account, leave the station and choose “Create account”.</p>' : '') +
+    '<div class="btn-row"><button class="btn primary" data-close>Done ♡</button></div>', (box, close) => {
+      box.addEventListener('click', e => { const b = e.target.closest('[data-switch]'); if (!b) return; switchAccount(b.dataset.switch); close(); });
+    });
+}
+function wireProfile() {
+  $('#entryModes').addEventListener('click', e => {
+    const b = e.target.closest('[data-entry]'); if (!b) return;
+    entryMode = b.dataset.entry;
+    $$('#entryModes .chip').forEach(x => x.classList.toggle('on', x === b));
+    $('#accountFields').classList.toggle('hidden', entryMode === 'guest');
+    renderSavedAccounts(); sfx('tick');
+  });
+  $('#accountDpBtn').addEventListener('click', () => $('#accountDpInput').click());
+  $('#accountDpInput').addEventListener('change', e => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    compressImage(f, 240, d => { pendingAccountDp = d || ''; $('#accountDpHint').textContent = d ? '🖼 Picture ready' : 'Could not read that picture'; });
+    e.target.value = '';
+  });
+  $('#igActions').addEventListener('click', e => {
+    const b = e.target.closest('[data-ig]'); if (!b) return;
+    const a = b.dataset.ig;
+    if (a === 'edit') editProfile();
+    else if (a === 'share') showQR();
+    else if (a === 'switch') accountSwitcher();
+    else if (a === 'compose') { $('#postCaption').focus(); toast('✎ Write us a little post'); }
+  });
+  $('#igHighlights').addEventListener('click', e => {
+    const b = e.target.closest('[data-highlight]'); if (!b) return;
+    igHighlight = igHighlight === b.dataset.highlight ? '' : b.dataset.highlight;
+    igTab = 'posts'; RENDER.profile(); sfx('tick');
+  });
+  $('#igTabs').addEventListener('click', e => {
+    const b = e.target.closest('[data-igtab]'); if (!b) return;
+    igTab = b.dataset.igtab; igHighlight = ''; RENDER.profile(); sfx('tick');
+  });
+  $('#igGrid').addEventListener('click', e => { const b = e.target.closest('[data-post]'); if (b) openPost(b.dataset.post); });
+  $('#postKind').addEventListener('click', e => {
+    const b = e.target.closest('[data-postkind]'); if (!b) return;
+    postKindSel = b.dataset.postkind; renderAccountDetails(); sfx('tick');
+  });
+  $('#postPhotoBtn').addEventListener('click', () => $('#postPhotoInput').click());
+  $('#postPhotoInput').addEventListener('change', e => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    compressImage(f, 700, d => { pendingPostPhoto = d || ''; $('#postMsg').textContent = d ? '📷 Photo ready — add a caption and post' : 'Could not read that picture'; });
+    e.target.value = '';
+  });
+  $('#postPublish').addEventListener('click', () => {
+    const caption = $('#postCaption').value.trim().slice(0, 300), url = $('#postUrl').value.trim().slice(0, 500);
+    let kind = postKindSel;
+    if (!pendingPostPhoto && url && !/^https:\/\//i.test(url)) { $('#postMsg').textContent = 'Use a full https:// link ♡'; return; }
+    if (url && !pendingPostPhoto && postKindSel !== 'text') {
+      const auto = linkKind(url);
+      if (auto !== 'link' || postKindSel === 'photo') kind = auto === 'link' ? postKindSel : auto;
+    }
+    if (!pendingPostPhoto && !url && !caption) { $('#postMsg').textContent = 'Write a caption or add a photo/link first ✎'; return; }
+    addItem('posts', { kind, url, media: pendingPostPhoto, caption, tag: igHighlight || 'Everyday',
+      likes: [], comments: [], savedBy: [] });
+    $('#postCaption').value = ''; $('#postUrl').value = ''; pendingPostPhoto = '';
+    $('#postMsg').textContent = '✦ Posted to our profile'; sfx('gift'); hearts(5); toast('✦ A new post for us');
+    renderAll();
+  });
+}
+function renderSavedAccounts() {
+  const box = $('#savedAccountsRow'); if (!box) return;
+  const map = readAccounts(), keys = Object.keys(map);
+  if (entryMode === 'signin') {
+    box.innerHTML = keys.length
+      ? '<label class="label" for="savedAccountSelect">Saved on this device</label><select class="field" id="savedAccountSelect">' +
+        keys.map(k => '<option value="' + esc(k) + '">@' + esc(k) + (map[k].name ? ' · ' + esc(map[k].name) : '') + '</option>').join('') + '</select>'
+      : '<p class="hint">No accounts here yet — choose “Create account” instead ♡</p>';
+  } else if (entryMode === 'create') {
+    box.innerHTML = '<p class="hint">A handle and a display picture, kept on this device and shared with your person.</p>';
+  } else box.innerHTML = '';
+}
+on('profile', d => { if (d && typeof d === 'object') { setPartnerAccount(d); toast('♡ ' + esc(d.handle || 'Your person') + ' shared their profile'); } });
+on('couple', d => { if (d && typeof d === 'object' && (d.updated || 0) >= (S.couple.updated || 0)) { S.couple = d; save(); renderAll(); } });
+
+
+/* ---------------------------------------------------------- 25. chat, upgraded */
+const THEME_PRESETS = {
+  paper: { label: 'Notebook', preset: 'paper', bubble: '#fffdf6', me: '#f9e9e4', bg: '#fbf7ee', accent: '#bd4e5b', ink: '#2b3947', pattern: 'ruled', font: 'hand', density: 'cosy', wallpaper: '' },
+  midnight: { label: 'Midnight', preset: 'midnight', bubble: '#2e3a48', me: '#4a5f72', bg: '#202a36', accent: '#f6e3a0', ink: '#f7f3e8', pattern: 'dots', font: 'sans', density: 'cosy', wallpaper: '' },
+  rose: { label: 'Rose', preset: 'rose', bubble: '#fff7f4', me: '#f8d9d9', bg: '#fbeae7', accent: '#b3465c', ink: '#422f36', pattern: 'grid', font: 'hand', density: 'cosy', wallpaper: '' },
+  sage: { label: 'Sage', preset: 'sage', bubble: '#f7faf2', me: '#dcebd9', bg: '#eef3e7', accent: '#3f776e', ink: '#28382f', pattern: 'ruled', font: 'sans', density: 'tight', wallpaper: '' },
+  ink: { label: 'Fountain pen', preset: 'ink', bubble: '#f3f1e8', me: '#dfe6ee', bg: '#e9edf2', accent: '#40577f', ink: '#23303f', pattern: 'plain', font: 'mono', density: 'tight', wallpaper: '' }
+};
+const QUICK_REACT = ['♥', '😂', '🥰', '👍', '😮', '😢', '✦', '☕'];
+let chatQuery = '', pendingReply = null, dragState = null, themeDraft = null;
+
+function themeCss(t) {
+  return { '--chat-bg': t.bg || '#fbf7ee', '--chat-bubble': t.bubble || '#fffdf6', '--chat-me': t.me || '#f9e9e4',
+    '--chat-accent': t.accent || '#bd4e5b', '--chat-ink': t.ink || '#2b3947' };
+}
+function applyChatTheme() {
+  const t = S.chatTheme || THEME_PRESETS.paper;
+  const card = $('#chatCard');
+  if (card) {
+    Object.keys(themeCss(t)).forEach(k => card.style.setProperty(k, themeCss(t)[k]));
+    card.dataset.pattern = t.pattern || 'ruled';
+    card.dataset.font = t.font || 'hand';
+    card.dataset.density = t.density || 'cosy';
+    if (t.wallpaper) card.style.setProperty('--chat-wall', 'url("' + t.wallpaper + '")'); else card.style.removeProperty('--chat-wall');
+  }
+  const label = (t.preset === 'custom' ? 'Custom' : (THEME_PRESETS[t.preset] || THEME_PRESETS.paper).label);
+  ['#themeQuickTag', '#themeStudioTag'].forEach(s => { const e = $(s); if (e) e.textContent = label; });
+  ['#themePresets', '#themeQuickPresets'].forEach(s => {
+    const box = $(s); if (!box) return;
+    box.innerHTML = Object.keys(THEME_PRESETS).map(k =>
+      '<button type="button" class="chip' + (t.preset === k ? ' on' : '') + '" data-theme="' + k + '">' + (k === 'paper' ? '✎ ' : k === 'midnight' ? '🌙 ' : k === 'rose' ? '🌸 ' : k === 'sage' ? '🌿 ' : '🖊 ') + THEME_PRESETS[k].label + '</button>').join('');
+  });
+  [['#thBg', t.bg], ['#thBubble', t.bubble], ['#thMe', t.me], ['#thAccent', t.accent],
+   ['#thFont', t.font], ['#thPattern', t.pattern], ['#thDensity', t.density]].forEach(x => {
+    const e = $(x[0]); if (e && e.value !== x[1] && !themeDraft) e.value = x[1] || '';
+  });
+  const hint = $('#themeHint');
+  if (hint) hint.textContent = t.preset === 'custom' ? 'Our own wallpaper ✦ — shared with your person.' : 'A ready-made notebook mood. Change anything above to make it ours.';
+  renderThemePreview(t);
+}
+function renderThemePreview(t) {
+  const box = $('#themePreview'); if (!box) return;
+  const c = themeCss(t);
+  box.style.cssText = 'background:' + c['--chat-bg'] + ';color:' + c['--chat-ink'];
+  box.innerHTML = '<div class="tp-row"><div class="tp-bubble">' + 'Hi, my person ♡' + '</div></div>' +
+    '<div class="tp-row mine"><div class="tp-bubble mine" style="background:' + c['--chat-me'] + '">Always on the same frequency ✎</div></div>' +
+    '<div class="tp-row"><div class="tp-bubble">' + '<span class="tp-react">♥ 2</span>' + '</div></div>' +
+    '<div class="tp-input">Write something… <span style="color:' + c['--chat-accent'] + '">♡</span></div>';
+  const bubbles = $$('.tp-bubble:not(.mine)', box); bubbles.forEach(b => { b.style.background = c['--chat-bubble']; });
+}
+function setChatTheme(patch, broadcast) {
+  S.chatTheme = Object.assign({}, S.chatTheme, patch || {}, { updated: Date.now() });
+  themeDraft = null; save(); applyChatTheme(); renderChatV2();
+  if (broadcast !== false) send('chattheme', S.chatTheme);
+}
+on('chattheme', d => {
+  if (!d || typeof d !== 'object' || (d.updated || 0) < (S.chatTheme.updated || 0)) return;
+  S.chatTheme = d; themeDraft = null; save(); applyChatTheme(); renderChatV2();
+  toast('🎨 Our chat theme changed'); sfx('receive');
+});
+
+/* --- message rendering --- */
+function chatHtmlV2(m) {
+  if (!m) return '';
+  if (S.hiddenLocal && S.hiddenLocal.indexOf(m.id) >= 0) return '';
+  const mine = m.from === S.name;
+  let body;
+  if (m.deleted) body = '<span class="msg-deleted">🚫 This message was deleted</span>';
+  else if (m.kind === 'sticker') body = '<span style="font-size:34px">' + esc(m.text) + '</span>';
+  else if (m.kind === 'photo' && /^data:image\//.test(m.text || '')) body = '<img alt="A photo from us" src="' + esc(m.text) + '">';
+  else if (m.kind === 'voice' && /^data:audio\//.test(m.text || '')) body = '<audio controls src="' + esc(m.text) + '"></audio>';
+  else body = esc(m.text || '');
+  const reply = m.replyTo ? '<div class="msg-reply"><b>' + esc(m.replyTo.from || 'Your person') + '</b>' + esc((m.replyTo.text || '').slice(0, 90) || '↳ a message') + '</div>' : '';
+  const reactions = m.reactions && typeof m.reactions === 'object' ? Object.keys(m.reactions).filter(k => (m.reactions[k] || []).length).map(k =>
+    '<button type="button" class="msg-react" data-react-quick="' + esc(k) + '">' + esc(k) + ' ' + m.reactions[k].length + '</button>').join('') : '';
+  return '<div class="msg' + (mine ? ' mine' : '') + (m.pinned ? ' pinned' : '') + '" data-mid="' + esc(m.id) + '">' +
+    '<span class="who">' + esc(m.from || 'Your person') + (m.pinned ? ' · 📌 pinned' : '') + '</span>' + reply + body +
+    (reactions ? '<div class="msg-reactions">' + reactions + '</div>' : '') +
+    '<span class="time">' + (m.edited ? 'edited · ' : '') + esc(fmtDay(m.ts)) +
+    (mine && connected() ? ' · ✓✓' : '') + '<button type="button" class="msg-more" data-mact="' + esc(m.id) + '" aria-label="Message options">⋯</button></span></div>';
+}
+function renderPinned() {
+  const bar = $('#pinnedBar'); if (!bar) return;
+  const p = S.chat.slice().reverse().find(m => m && m.pinned && !m.deleted && !(S.hiddenLocal || []).includes(m.id));
+  if (!p) { bar.classList.add('hidden'); bar.innerHTML = ''; return; }
+  bar.classList.remove('hidden');
+  bar.innerHTML = '📌 <b>' + esc(p.from) + ':</b> ' + esc((p.text || '').slice(0, 90) || 'a pinned moment') +
+    ' <button type="button" class="btn ghost small" data-unpin="' + esc(p.id) + '">Unpin</button>';
+}
+function renderReplyBar() {
+  const bar = $('#replyBar'); if (!bar) return;
+  if (!pendingReply) { bar.classList.add('hidden'); bar.innerHTML = ''; return; }
+  bar.classList.remove('hidden');
+  bar.innerHTML = '↳ Replying to <b>' + esc(pendingReply.from) + ':</b> ' + esc((pendingReply.text || '').slice(0, 80)) +
+    ' <button type="button" class="btn ghost small" id="replyCancel">✕</button>';
+}
+function renderChatV2() {
+  const box = $('#chatLog'); if (!box) return;
+  const q = chatQuery.toLowerCase();
+  const list = S.chat.filter(m => m && !(S.hiddenLocal || []).includes(m.id) && (!q || String(m.text || '').toLowerCase().includes(q)));
+  box.innerHTML = list.length ? list.slice(-200).map(chatHtmlV2).join('')
+    : '<p class="empty">' + (q ? 'No messages match that ✎' : 'No notes yet — say the first hello ♡') + '</p>';
+  box.scrollTop = box.scrollHeight;
+  $('#chatTag').textContent = S.chat.length + ' notes';
+  $('#stickerRow').innerHTML = STICKERS.map(s => '<button type="button" class="sticker" data-sticker="' + esc(s) + '">' + s + '</button>').join('');
+  renderPinned(); renderReplyBar();
+}
+RENDER.chat = renderChatV2;
+RENDER.themes = () => applyChatTheme();
+function chatReplyFields() {
+  const r = pendingReply ? { replyTo: { id: pendingReply.id, from: pendingReply.from, text: pendingReply.text } } : {};
+  pendingReply = null; renderReplyBar();
+  return r;
+}
+function setReply(id) {
+  const m = S.chat.find(x => x && x.id === id); if (!m) return;
+  pendingReply = { id: m.id, from: m.from || 'Your person', text: String(m.text || '').slice(0, 120) };
+  renderReplyBar(); sfx('tick'); toast('↳ Replying to ' + (m.from || 'your person'));
+  const i = $('#chatInput'); if (i) i.focus();
+}
+function hideLocal(id) {
+  S.hiddenLocal = (S.hiddenLocal || []).concat([id]).slice(-500);
+  save(); renderChatV2(); toast('Deleted for you ♡'); sfx('tick');
+}
+function reactTo(id, emoji) {
+  const m = S.chat.find(x => x && x.id === id); if (!m || m.deleted) return;
+  const reactions = Object.assign({}, m.reactions || {});
+  const arr = (reactions[emoji] || []).slice(), at = arr.indexOf(S.name);
+  if (at >= 0) arr.splice(at, 1); else arr.push(S.name);
+  reactions[emoji] = arr;
+  updateItem('chat', id, { reactions }); sfx('heart');
+}
+function openMessageActions(id) {
+  const m = S.chat.find(x => x && x.id === id); if (!m) return;
+  const mine = m.from === S.name;
+  openModal('<h3>✉ Message</h3><p class="note" style="display:block">' + esc(String(m.text || '').slice(0, 160) || (m.kind === 'photo' ? 'A photo' : 'A message')) + '</p>' +
+    '<div class="chips" id="reactRow">' + QUICK_REACT.map(e => '<button type="button" class="chip" data-react="' + esc(e) + '">' + e + '</button>').join('') + '</div>' +
+    '<div class="btn-row" style="justify-content:flex-start">' +
+    '<button class="btn small" data-msgact="reply">↳ Reply</button>' +
+    '<button class="btn small" data-msgact="copy">⧉ Copy</button>' +
+    (mine && !m.deleted ? '<button class="btn small" data-msgact="edit">✎ Edit</button>' : '') +
+    '<button class="btn small" data-msgact="pin">' + (m.pinned ? '📌 Unpin' : '📌 Pin') + '</button>' +
+    '<button class="btn ghost small" data-msgact="info">ⓘ Info</button></div><hr class="rule">' +
+    '<div class="btn-row" style="justify-content:flex-start"><button class="btn ghost small" data-msgact="delme">Delete for me</button>' +
+    '<button class="btn small" style="color:var(--danger)" data-msgact="delevery">Delete for everyone</button></div>' +
+    '<div class="btn-row"><button class="btn primary" data-close>Done ♡</button></div>', (box, close) => {
+      box.addEventListener('click', e => {
+        const r = e.target.closest('[data-react]');
+        if (r) { reactTo(id, r.dataset.react); close(); return; }
+        const b = e.target.closest('[data-msgact]'); if (!b) return;
+        const a = b.dataset.msgact;
+        if (a === 'reply') { close(); setReply(id); return; }
+        if (a === 'copy') { try { navigator.clipboard.writeText(String(m.text || '')); toast('⧉ Copied'); } catch (err) { toast(String(m.text || '').slice(0, 80)); } close(); return; }
+        if (a === 'pin') { updateItem('chat', id, { pinned: !m.pinned }); sfx('tick'); close(); toast(m.pinned ? 'Unpinned' : '📌 Pinned for us'); return; }
+        if (a === 'info') { toast((m.from || '') + ' · ' + fmtDay(m.ts) + (m.edited ? ' · edited' : '')); return; }
+        if (a === 'delme') { close(); hideLocal(id); return; }
+        if (a === 'delevery') {
+          close();
+          confirmBox('Delete this message for everyone?', () => {
+            updateItem('chat', id, { deleted: true, text: '', reactions: {}, replyTo: null });
+            toast('Deleted for everyone'); sfx('whoosh');
+          });
+          return;
+        }
+        if (a === 'edit') {
+          close();
+          openModal('<h3>✎ Edit message</h3><textarea class="field" id="editInput" maxlength="600">' + esc(m.text || '') + '</textarea>' +
+            '<div class="btn-row"><button class="btn ghost" data-close>Not now</button><button class="btn primary" id="editSave">Save ♡</button></div>', (b2, c2) => {
+              $('#editSave', b2).addEventListener('click', () => {
+                const v = $('#editInput', b2).value.trim().slice(0, 600); if (!v) return;
+                updateItem('chat', id, { text: v, edited: true }); c2(); sfx('tick'); toast('✎ Message edited');
+              });
+            });
+        }
+      });
+    });
+}
+function wireChatExtras() {
+  applyChatTheme();
+  $('#chatSearch').addEventListener('input', e => { chatQuery = e.target.value.trim(); renderChatV2(); });
+  $('#chatClear').addEventListener('click', () => confirmBox('Clear this chat for you only? Your person keeps their copy.', () => {
+    S.hiddenLocal = S.chat.map(m => m.id).slice(-500); save(); renderChatV2(); toast('🧹 Chat cleared for you');
+  }));
+  $('#chatThemesGo').addEventListener('click', () => go('themes'));
+  $('#themeStudioBtn').addEventListener('click', () => go('themes'));
+  $('#pinnedBar').addEventListener('click', e => {
+    const b = e.target.closest('[data-unpin]'); if (!b) return;
+    updateItem('chat', b.dataset.unpin, { pinned: false }); sfx('tick');
+  });
+  $('#replyBar').addEventListener('click', e => { if (e.target.closest('#replyCancel')) { pendingReply = null; renderReplyBar(); } });
+  $('#chatLog').addEventListener('click', e => {
+    const act = e.target.closest('[data-mact]'); if (act) { openMessageActions(act.dataset.mact); return; }
+    const r = e.target.closest('[data-react-quick]'); if (r) {
+      const msg = r.closest('.msg'); if (msg) reactTo(msg.dataset.mid, r.dataset.reactQuick);
+    }
+  });
+  $('#chatLog').addEventListener('dblclick', e => {
+    const msg = e.target.closest('.msg'); if (msg && !e.target.closest('[data-mact]')) reactTo(msg.dataset.mid, '♥');
+  });
+  /* drag a message sideways to reply */
+  $('#chatLog').addEventListener('pointerdown', e => {
+    const el = e.target.closest('.msg');
+    if (!el || e.target.closest('[data-mact],[data-react-quick],a,audio,img,button')) return;
+    dragState = { id: el.dataset.mid, x: e.clientX, el };
+  });
+  document.addEventListener('pointermove', e => {
+    if (!dragState) return;
+    const dx = e.clientX - dragState.x;
+    dragState.el.style.transform = 'translateX(' + clamp(dx, -90, 90) + 'px)';
+    dragState.el.classList.toggle('dragging', Math.abs(dx) > 24);
+  });
+  document.addEventListener('pointerup', e => {
+    if (!dragState) return;
+    const dx = e.clientX - dragState.x, d = dragState; dragState = null;
+    d.el.style.transform = ''; d.el.classList.remove('dragging');
+    if (Math.abs(dx) > 55) setReply(d.id);
+  });
+  ['#themePresets', '#themeQuickPresets'].forEach(s => {
+    const box = $(s); if (!box) return;
+    box.addEventListener('click', e => {
+      const b = e.target.closest('[data-theme]'); if (!b) return;
+      setChatTheme(Object.assign({}, THEME_PRESETS[b.dataset.theme], { wallpaper: '' }));
+      sfx('switch'); toast('🎨 ' + THEME_PRESETS[b.dataset.theme].label + ' chat');
+    });
+  });
+  const draft = () => {
+    themeDraft = {
+      preset: 'custom', bg: $('#thBg').value, bubble: $('#thBubble').value, me: $('#thMe').value,
+      accent: $('#thAccent').value, ink: '#2b3947', font: $('#thFont').value,
+      pattern: $('#thPattern').value, density: $('#thDensity').value, wallpaper: S.chatTheme.wallpaper || ''
+    };
+    return themeDraft;
+  };
+  ['#thBg', '#thBubble', '#thMe', '#thAccent', '#thFont', '#thPattern', '#thDensity'].forEach(s => {
+    const el = $(s); if (!el) return;
+    el.addEventListener('input', () => { applyChatThemePreviewOnly(draft()); });
+    el.addEventListener('change', () => { setChatTheme(draft(), false); });
+  });
+  $('#themeSave').addEventListener('click', () => { setChatTheme(draft()); sfx('heart'); toast('✎ Our custom theme is shared'); });
+  $('#themeReset').addEventListener('click', () => { setChatTheme(Object.assign({}, THEME_PRESETS.paper, { wallpaper: '' })); toast('✎ Back to our notebook'); });
+  $('#thWallBtn').addEventListener('click', () => $('#thWallInput').click());
+  $('#thWallInput').addEventListener('change', e => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    compressImage(f, 900, d => { if (d) { setChatTheme({ preset: 'custom', wallpaper: d }); toast('🖼 Our wallpaper is set'); } });
+    e.target.value = '';
+  });
+}
+function applyChatThemePreviewOnly(t) {
+  const prev = S.chatTheme; S.chatTheme = Object.assign({}, prev, t);
+  themeDraft = t; applyChatTheme(); themeDraft = t; S.chatTheme = prev;
+}
+
+
 /* ---------------------------------------------------------- 17. miss-you mailbox */
 const API = () => (window.VAANILA_API_BASE || '').replace(/\/$/, '');
 async function mailboxId() {
@@ -2999,6 +3806,7 @@ function boot() {
   loadState(); applyPrefs(); buildShell();
   wireGlobal(); wireTalk(); wireChat(); wireMusic(); wireBoard(); wireFrames(); wireGifts(); wireSurprise();
   wireWish(); wireGames(); wireBoardGames(); wireNotes(); wireKeepsakes(); wireCounts(); wirePet(); wireReminders(); wireExtras();
+  wireProfile(); wireChatExtras(); renderSavedAccounts();
   $('#nameInput').value = S.name || ''; $('#keyInput').value = S.key || '';
   goLobby(); renderAll(); updatePresence();
   setInterval(() => { checkReminders(); dailyCoin(); }, 30000);

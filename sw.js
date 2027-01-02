@@ -4,9 +4,9 @@
    internet to connect with your person. */
 'use strict';
 
-const CACHE = 'vaanila-fm-craft';
+const CACHE = 'vaanila-fm-social';
 // Still a single self-contained index.html (styles, scripts and art inlined);
-// bumped so the design-craft shell reaches installed home-screen copies.
+// bumped so the accounts / profile / chat shell reaches installed home-screen copies.
 const SHELL = [
   './',
   'index.html',
