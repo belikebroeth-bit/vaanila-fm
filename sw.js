@@ -4,15 +4,11 @@
    internet to connect with your person. */
 'use strict';
 
-const CACHE = 'vaanila-fm-v12';
+const CACHE = 'vaanila-fm-v19';
+// v19 is a single self-contained index.html (styles, scripts and art inlined).
 const SHELL = [
   './',
   'index.html',
-  'css/styles.css',
-  'js/config.js',
-  'js/app.js',
-  'vendor/peerjs.min.js',
-  'img/painted-sky.jpg',
   'manifest.webmanifest',
   'icon-192.png',
   'icon-512.png'
