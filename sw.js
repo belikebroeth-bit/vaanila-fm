@@ -4,9 +4,9 @@
    internet to connect with your person. */
 'use strict';
 
-const CACHE = 'vaanila-fm-the-challenge';
+const CACHE = 'vaanila-fm-leave-station';
 // Still a single self-contained index.html (styles, scripts and art inlined);
-// bumped so The Challenge minigames reach installed copies.
+// bumped so the station leave guard reaches installed copies.
 const SHELL = [
   './',
   'index.html',

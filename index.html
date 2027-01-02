@@ -1092,20 +1092,20 @@ body.simple .dock{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 
 
 /* ============================================================
-   21 · LEAVE-CHAT CONFIRMATION
+   21 · LEAVE-STATION CONFIRMATION
    ============================================================ */
-.leave-chat-box{text-align:center}
-.leave-chat-ico{
+.leave-station-box{text-align:center}
+.leave-station-ico{
   width:64px;height:64px;margin:2px auto 12px;display:grid;place-items:center;font-size:29px;
   border:2px dashed var(--line);border-radius:50%;background:var(--card-2);
   box-shadow:3px 3px 0 rgba(43,57,71,.1);transform:rotate(-6deg);
 }
-.leave-chat-box h3{font-family:var(--hand);font-size:27px;margin-bottom:4px}
-.leave-chat-box .hint{margin:0 auto 16px;max-width:38ch;line-height:1.5}
-.leave-chat-box .btn-row{justify-content:center}
-.leave-chat-box #mStay{border-color:var(--accent);color:var(--accent)}
-.leave-chat-box #mLeaveYes:focus-visible,.leave-chat-box #mStay:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-@media(max-width:360px){.leave-chat-box .btn-row{flex-direction:column}}
+.leave-station-box h3{font-family:var(--hand);font-size:27px;margin-bottom:4px}
+.leave-station-box .hint{margin:0 auto 16px;max-width:38ch;line-height:1.5}
+.leave-station-box .btn-row{justify-content:center}
+.leave-station-box #mStay{border-color:var(--accent);color:var(--accent)}
+.leave-station-box #mLeaveYes:focus-visible,.leave-station-box #mStay:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media(max-width:360px){.leave-station-box .btn-row{flex-direction:column}}
 
 
 /* ============================================================
@@ -1911,22 +1911,18 @@ const confirmBox = (msg, onYes) => openModal('<h3>' + esc(msg) + '</h3><div clas
   $('#mYes', box).addEventListener('click', () => { close(); onYes(); });
 });
 
-/* ------------------------------------- 3b. leave-chat confirmation + back guard */
-/* Leaving our chat should be a choice, not an accidental thumb tap. Both an
-   in-app tab switch and the phone/browser back button go through this sheet. */
+/* ---------------------------------- 3b. leave-station confirmation + back guard */
+/* Moving between panes is frictionless. Only a back tap that would leave the
+   whole station (or the explicit Leave button) asks for confirmation. */
 let histQuiet = false;       // true while we are replaying a history entry
-let chatBackOK = false;      // true once a back-triggered leave is confirmed
-function inChatNow() {
-  const room = $('#room');
-  return curPane === 'chat' && !!S.key && !!room && !room.classList.contains('hidden');
-}
-function leaveChatBox(onYes, fine) {
+function inRoom() { const r = $('#room'); return !!S.key && !!r && !r.classList.contains('hidden'); }
+function leaveStationBox(onYes, fine) {
   return openModal(
-    '<div class="leave-chat-box" role="dialog" aria-modal="true" aria-labelledby="leaveChatTitle"><div class="leave-chat-ico">💬</div>' +
-    '<h3 id="leaveChatTitle">Leave our chat?</h3>' +
-    '<p class="hint">' + esc(fine || 'Are you sure you want to leave the chat? Your messages stay right here.') + '</p>' +
-    '<div class="btn-row"><button type="button" class="btn ghost" data-close id="mStay">Stay in chat ♡</button>' +
-    '<button type="button" class="btn primary" id="mLeaveYes">Leave chat</button></div></div>',
+    '<div class="leave-station-box" role="dialog" aria-modal="true" aria-labelledby="leaveStationTitle"><div class="leave-station-ico">📻</div>' +
+    '<h3 id="leaveStationTitle">Leave our station?</h3>' +
+    '<p class="hint">' + esc(fine || 'Are you sure you want to leave the station? Your notebook stays on this device.') + '</p>' +
+    '<div class="btn-row"><button type="button" class="btn ghost" data-close id="mStay">Stay on air ♡</button>' +
+    '<button type="button" class="btn primary" id="mLeaveYes">Leave station</button></div></div>',
     (box, close) => {
       const yes = $('#mLeaveYes', box);
       if (yes) yes.addEventListener('click', () => { close(); onYes(); });
@@ -1945,25 +1941,20 @@ function backToPane(target) {
   try { if (target === 'lobby') goLobby(); else go(target, true, true); }
   finally { histQuiet = false; }
 }
+function leaveStation() { peerClose(); goLobby(); sfx('switch'); replacePane('lobby'); }
 function wireBackGuard() {
   replacePane('lobby');
   window.addEventListener('popstate', e => {
+    /* Android-style: back closes an open sheet before it moves anywhere. */
+    const root = $('#modalRoot');
+    if (root && root.firstElementChild) { closeModal(); pushPane(curPane); return; }
     const target = (e.state && e.state.vfmPane) || 'lobby';
-    if (chatBackOK) { chatBackOK = false; backToPane(target); return; }
-    if (inChatNow() && target !== 'chat') {
-      const root = $('#modalRoot');
-      if (root && root.firstElementChild) { closeModal(); pushPane('chat'); return; }
-      /* Put the chat entry back so the stack matches what the user sees. */
-      pushPane('chat');
-      leaveChatBox(() => {
-        chatBackOK = true;
-        const done = () => { if (!chatBackOK) return; chatBackOK = false; backToPane(target); };
-        try { history.back(); } catch (err) { done(); return; }
-        setTimeout(done, 200); // fallback when the platform never fires popstate
-      }, 'An accidental back tap? Are you sure you want to leave the chat like that? Your messages stay right here.');
-      return;
-    }
-    backToPane(target);
+    if (target !== 'lobby') { backToPane(target); return; } // normal back between stations
+    if (!inRoom()) { goLobby(); return; }
+    /* Put the current pane back so the stack matches what the user sees. */
+    pushPane(curPane);
+    leaveStationBox(leaveStation,
+      'An accidental back tap? Are you sure you want to leave the station like that? Your notebook and messages stay right here.');
   });
 }
 
@@ -2008,13 +1999,9 @@ function closeSheet() { $('#sheet').classList.add('hidden'); $('#sheetBack').cla
 function openSheet() { $('#sheet').classList.remove('hidden'); $('#sheetBack').classList.remove('hidden'); sfx('switch'); }
 const RENDER = {};
 let curPane = 'home';
-function go(pane, quiet, force) {
+function go(pane, quiet) {
   if (!NAMES[pane] && pane !== 'home') return;
   if (!S.key) { toast('Write our secret key first ♡'); return; }
-  if (!force && pane !== 'chat' && inChatNow()) {
-    leaveChatBox(() => go(pane, quiet, true));
-    return;
-  }
   closeSheet();
   const changed = curPane !== pane;
   curPane = pane;
@@ -2269,12 +2256,7 @@ function joinRoom() {
   sfx('tune'); toast('📻 Tuned in to ' + key);
 }
 function leaveRoom() {
-  const leave = () => { peerClose(); goLobby(); sfx('switch'); };
-  if (inChatNow()) {
-    leaveChatBox(leave, 'Are you sure you want to leave the chat like that? Your notebook and messages stay on this device.');
-    return;
-  }
-  confirmBox('Leave this station? Your notebook stays on this device.', leave);
+  leaveStationBox(leaveStation, 'Are you sure you want to leave the station? Your notebook and messages stay on this device.');
 }
 
 
