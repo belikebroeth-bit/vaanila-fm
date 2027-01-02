@@ -4,9 +4,9 @@
    internet to connect with your person. */
 'use strict';
 
-const CACHE = 'vaanila-fm-seamless-music';
+const CACHE = 'vaanila-fm-shared-clock';
 // Still a single self-contained index.html (styles, scripts and art inlined);
-// bumped so full-screen play reaches installed copies.
+// bumped so the shared playback clock reaches installed copies.
 const SHELL = [
   './',
   'index.html',
@@ -37,6 +37,20 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;       // fonts etc: normal network
   if (url.pathname.indexOf('/api/') === 0) return;         // mailbox API: always network
+  // App-shell navigations are network-first: a merged fix must reach an
+  // installed phone on the next open, not stay behind a stale cached page.
+  if (req.mode === 'navigate' || /\/(index\.html)?$/.test(url.pathname)) {
+    event.respondWith(
+      fetch(req).then((res) => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE).then((cache) => cache.put(req, copy)).catch(() => {});
+        }
+        return res;
+      }).catch(() => caches.match(req).then((hit) => hit || caches.match('index.html')))
+    );
+    return;
+  }
   event.respondWith(
     caches.match(req).then((hit) => {
       const network = fetch(req).then((res) => {

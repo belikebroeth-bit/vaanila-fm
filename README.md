@@ -135,10 +135,20 @@ link (spellings fixed — it's "Vimeo"). The same scene opens on both phones:
   remote commands and soundscapes never recreate the embed. A shared playback
   clock (`pos` + `at`) travels with every control message, so both phones
   resume at the same moment.
-- YouTube (`enablejsapi`), Vimeo, SoundCloud and HTML5 audio are driven through
-  their embedded player APIs; Spotify through its official iFrame API
+- YouTube now attaches its **official IFrame Player API** to the existing
+  iframe (no reload) with `onReady` / `onStateChange`, so pressing play/pause
+  *inside* the player brings the other phone along too. Vimeo, SoundCloud and
+  HTML5 audio use their embedded player APIs; Spotify its official iFrame API
   (`createController` + `playback_update`). Autoplay rules still ask for a tap
   on each phone, and Spotify plays a preview unless you're signed in.
+- Every remote command converts the sender's wall clock into this phone's wall
+  clock on arrival (`pos` + elapsed since `at`, then a fresh local `at`), so
+  differing device clocks or a late message can't put the two phones at
+  different minutes. Command stamps are monotonic, and full-state snapshots can
+  no longer undo a local pause — only a genuinely newer **scene** is adopted.
+- The service worker is **network-first for navigations**, so a merged fix
+  reaches an installed phone on the next open instead of sitting behind a stale
+  cached page. The Music card is tagged `shared clock v2` to confirm the build.
 - **⇄ Sync our scene** aligns the same link, play state and position on both
   phones so you're watching/listening to the same moment.
 - X and Instagram social embeds expose no playback-control API from outside
@@ -275,7 +285,9 @@ Challenge-minigames harness (catalogue, all 11 engines played to a finish,
 controls, modes, cup sync), a 27-check full-screen play-surface harness
 (entry, exit, back, Escape, fullscreen API), a 49-check seamless-playback harness
 (stable player, paused minute, YouTube/Vimeo/SoundCloud/audio/Spotify commands,
-shared clock and honest social-embed fallback), and a 34-check two-device sync simulation on a fake
+shared clock and honest social-embed fallback), a 40-check shared-clock harness
+(official YT player, clock translation, monotonic stamps, snapshot safety,
+in-player pause broadcast, service-worker freshness), and a 34-check two-device sync simulation on a fake
 PeerJS cloud (including challenge scenes, the cup, music scenes, play/pause,
 volume, stories, notes, profile, posts, themes and message edits/deletes),
 duplicate-id / nested-button audits and a live HTTP check. No
