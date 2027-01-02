@@ -61,6 +61,44 @@ instead of neon. Built for **phone and desktop** alike.
   more room for the whiteboard, games and gift shelves. Reduced-motion is
   respected everywhere.
 
+## 🌿 Little things for two
+
+Ten small rituals, built into the floral UI. They all ride the **same private
+peer link** (or the existing miss-you mailbox when your person is away), and
+their little state lives on the two phones — no new account, no new server.
+
+| Where | What |
+| --- | --- |
+| Talk | 🤗 **Hold-to-Hug** — press and hold the heart; your person's phone pulses a heartbeat while you hold, and releasing delivers the hug with its duration. 🚪 **Knock Knock** — a soft tap-tap that arrives as a gentle card on their next open. |
+| Play | 📸 **Photo-a-Day** — one shared daily prompt, a shared streak and photos that drop into the Hall of Frames. 🍿 **Watch Together** — a new *Watch* segment: paste a YouTube link and Play / Pause / Sync travel to the other phone. |
+| Us | 📖 **Our Story** — an auto-milestone timeline (Day 1, monthiversary, first letter, first gift, first hug…) plus your own photo & text entries. ⏳ **Countdowns** — automatic every-30-days monthiversary and your own dates. 🐶 **Our Little Pet** — adopt a puppy, kitten, bunny or plant; feed and play with love coins; it grows with your care. 💌 **Gentle Reminders** — a timed note that arrives as a soft card when due, plus a mailbox nudge if your person is away. |
+| Gifts | 🎁 **Daily Surprise Box** — one free mystery gift a day, the same surprise on both phones, +100 love coins. ♥ **Wishlist** — heart store gifts so your person gets a hint; gifts sent that way arrive labelled *from your wishlist*. |
+
+The sound engine, haptics, pressed-flower palette, four shared gardens,
+responsive phone/tablet/desktop layouts, simple mode and reduced-motion
+support all apply to the new panels too.
+
+### ♥ Wishlist — real shopping, real gifting
+
+The new **Wishlist** segment in Gifts accepts **real product links** from any
+store: Amazon, Flipkart, Shopify and WooCommerce-powered shops, or any other
+`https://` product page. Each wish shows a store badge, an optional name and
+price, and an **Open in store ↗** button for your person.
+
+1. One of you adds a product link to *My wishlist*.
+2. The other sees it under *Their wishlist*, opens the link and buys it in the
+   real store if they want to.
+3. After opening the link they tap **Mark as gifted ♥**. Both phones then show
+   *gifted & fulfilled*, with a soft "your wish was fulfilled" card (and a note
+   in the miss-you mailbox if the other phone was closed).
+
+> **Honest note about shop integrations:** Vaanila FM is a static, serverless
+> page — external stores do not send it purchase or affiliate callbacks, so it
+> cannot verify a checkout on its own. Fulfilment is confirmed by the giver
+> after they have opened your link; no store account, payment detail or order
+> data is ever read by the app. If you later add store-side webhooks, the
+> `v17-wish` `fulfilled` message is the single hook to drive automatically.
+
 Everything from before is still here:
 
 - **Live voice** between the two devices (WebRTC, peer-to-peer)
