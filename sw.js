@@ -4,9 +4,9 @@
    internet to connect with your person. */
 'use strict';
 
-const CACHE = 'vaanila-fm-games';
+const CACHE = 'vaanila-fm-craft';
 // Still a single self-contained index.html (styles, scripts and art inlined);
-// bumped so the 120-game hub reaches installed home-screen copies.
+// bumped so the design-craft shell reaches installed home-screen copies.
 const SHELL = [
   './',
   'index.html',
