@@ -4,7 +4,7 @@
    internet to connect with your person. */
 'use strict';
 
-const CACHE = 'vaanila-fm-fullscreen-games';
+const CACHE = 'vaanila-fm-seamless-music';
 // Still a single self-contained index.html (styles, scripts and art inlined);
 // bumped so full-screen play reaches installed copies.
 const SHELL = [
