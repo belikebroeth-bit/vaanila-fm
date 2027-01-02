@@ -3,52 +3,52 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Vaanila FM — Two Skies, One Frequency</title>
-<meta name="theme-color" content="#fdf7f3" />
+<title>Vaanila FM — Just us, on air</title>
+<meta name="theme-color" content="#f8f5f0" />
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="apple-touch-icon" href="/icon-180.png" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Vaanila FM" />
-<meta name="description" content="Vaanila FM — a floral-love private radio for two. One secret key, live voice and text, shared gardens, sound effects, games, gifts, letters, daily rituals and a real-store wishlist. Inspired by Irandu Vaanam (2026)." />
+<meta name="description" content="Vaanila FM — a little station for two. One secret key, live voice and text, shared moods, sound effects, games, gifts, letters, daily rituals and a real-store wishlist. Inspired by Irandu Vaanam (2026)." />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📻</text></svg>" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,480..640;1,9..144,480..560&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;600&display=swap" rel="stylesheet" />
 <style>
 
 /* ============================================================
-   VAANILA FM — "NOCTURNE" · immersive aurora-glass design system
-   A living night sky: aurora ribbons, starfield, glass cards,
-   neon accents, motion everywhere, sound on every touch.
+   VAANILA FM — "DUO" · a little station for two
+   Editorial keepsake design: warm paper, ink typography, rose
+   accents, twin-line motif and a real navigation shell.
    All existing app structure / functionality is preserved.
    ============================================================ */
 :root{
-  /* pressed-flower palette */
-  --bg:#fdf7f3; --bg2:#f9eee9;
-  --bloom1:#f0c9d2; --bloom2:#e9d9ec; --bloom3:#dde8d9;
-  --accent:#c46e8a; --accent2:#b28bad; --accent3:#7f9c85;
-  --grad:linear-gradient(135deg,#ad597a 0%,#9d5f82 50%,#8a5b7c 100%);
-  --grad-soft:linear-gradient(135deg,rgba(215,141,164,.19),rgba(181,139,173,.14) 55%,rgba(127,156,133,.13));
-  --glass:rgba(255,255,255,.60); --glass2:rgba(255,255,255,.90);
-  --stroke:rgba(186,136,151,.28); --stroke2:rgba(172,108,130,.46);
-  --text:#4b3240; --dim:#7b6270; --faint:#a08a94;
-  --ink:#4b3240; --ink-soft:#7b6270; --muted:#a08a94;
-  --head:#3e2835; --paper:#fffaf6af6; --card:rgba(255,252,249,.84); --cream:#fdf7f3;
-  --gold:#b58a50; --gold-soft:#c1955f; --coral:#d3806b; --teal:#7f9c85;
-  --ok:#6d9a7c; --danger:#bd5469; --navy:#4b3240; --navy-2:#67435b;
-  --line:rgba(186,136,151,.24); --line-soft:rgba(186,136,151,.13);
-  --serif:'Fraunces',Georgia,serif; --hand:'Caveat',cursive;
-  --sans:'Inter',system-ui,-apple-system,sans-serif; --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  /* duo palette — warm paper, rose ink, gold foil */
+  --bg:#f8f5f0; --bg2:#efe9e1;
+  --bloom1:#f2dedb; --bloom2:#eee3d6; --bloom3:#e0e7e2;
+  --accent:#b1536b; --accent2:#8a6079; --accent3:#5f7f7a;
+  --grad:linear-gradient(135deg,#a84f68 0%,#8d4a68 52%,#6d3f5a 100%);
+  --grad-soft:linear-gradient(135deg,rgba(177,83,107,.12),rgba(165,129,76,.10) 55%,rgba(95,127,122,.10));
+  --glass:#fffdfa; --glass2:#ffffff;
+  --stroke:rgba(60,42,52,.15); --stroke2:rgba(60,42,52,.28);
+  --text:#332632; --dim:#6f5c67; --faint:#9b8a92;
+  --ink:#332632; --ink-soft:#6f5c67; --muted:#9b8a92;
+  --head:#241b26; --paper:#f8f5f0; --card:#fffdfa; --cream:#f8f5f0;
+  --gold:#a5814c; --gold-soft:#8c6838; --coral:#c0655a; --teal:#5f7f7a;
+  --ok:#6d9a7c; --danger:#b34a5e; --navy:#332632; --navy-2:#4d3a48;
+  --line:rgba(60,42,52,.16); --line-soft:rgba(60,42,52,.09);
+  --serif:'Cormorant Garamond',Georgia,serif; --hand:'Caveat',cursive;
+  --sans:'DM Sans',system-ui,-apple-system,sans-serif; --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
   --wobble:22px; --wobble-sm:16px;
-  --shadow:0 14px 40px rgba(94,54,72,.11),inset 0 1px 0 rgba(255,255,255,.92);
-  --glow:0 0 24px rgba(196,110,138,.20);
+  --shadow:0 10px 30px rgba(48,32,42,.08),inset 0 1px 0 rgba(255,255,255,.9);
+  --glow:0 0 24px rgba(177,83,107,.16);
 }
-/* four little gardens, chosen with the 🌸 button and shared with your person */
-body[data-sky="blush"]{--bloom1:#f0c9d2;--bloom2:#f6dfd5;--bloom3:#e7dbe9;--accent:#c46e8a;--accent2:#b28bad;--accent3:#7f9c85;--grad:linear-gradient(135deg,#ad597a,#9d5f82 52%,#8a5b7c)}
-body[data-sky="peony"]{--bloom1:#f4bfca;--bloom2:#f8d9cf;--bloom3:#eed7e4;--accent:#cf6480;--accent2:#d29186;--accent3:#9aa984;--grad:linear-gradient(135deg,#b25571,#a85a72 52%,#8f5a72)}
-body[data-sky="sage"]{--bloom1:#dbe7d7;--bloom2:#e9eee1;--bloom3:#f0dfd9;--accent:#7f9c85;--accent2:#a9a08a;--accent3:#c99a8b;--grad:linear-gradient(135deg,#5e7b66,#6b7566 52%,#8f6a70)}
-body[data-sky="lilac"]{--bloom1:#e4d7ed;--bloom2:#eedce9;--bloom3:#dfe4ee;--accent:#a381ac;--accent2:#8f91b4;--accent3:#c38fa2;--grad:linear-gradient(135deg,#826091,#756696 52%,#9a5c7e)}
+/* four shared moods, chosen with the ♡ button and synced to your person */
+body[data-sky="blush"]{--bloom1:#f2dedb;--bloom2:#eee3d6;--bloom3:#e0e7e2;--accent:#b1536b;--accent2:#8a6079;--accent3:#5f7f7a;--grad:linear-gradient(135deg,#a84f68,#8d4a68 52%,#6d3f5a)}
+body[data-sky="peony"]{--bloom1:#f4dcc9;--bloom2:#f0cdb4;--bloom3:#e5ded0;--accent:#a95746;--accent2:#c08a63;--accent3:#9a8a63;--grad:linear-gradient(135deg,#a9544a,#9a5050 52%,#8f4d54)}
+body[data-sky="sage"]{--bloom1:#dbe6d9;--bloom2:#e9e8dc;--bloom3:#e6dcd4;--accent:#55756f;--accent2:#8a9070;--accent3:#b07f7a;--grad:linear-gradient(135deg,#4f716c,#5a7068 52%,#6b6a50)}
+body[data-sky="lilac"]{--bloom1:#e4dbe8;--bloom2:#ded5e6;--bloom3:#dde2e8;--accent:#7a6b93;--accent2:#6f789b;--accent3:#a46d87;--grad:linear-gradient(135deg,#6b5b86,#5e587c 52%,#4d415f)}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;background:var(--bg)}
 body{
@@ -76,28 +76,10 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
   radial-gradient(900px 620px at 46% 112%,rgba(221,232,217,.5),transparent 68%),
   linear-gradient(178deg,#fdf7f3 0%,#fbf1ec 55%,#fdf7f3 100%)}
 /* faint botanical wallpaper */
-.fx-space::before{content:'';position:absolute;inset:0;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23c99bab' stroke-opacity='.34' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M26 26c8 2 11 9 8 16 7-4 14 0 15 7-6 4-13 3-16-2-3 6-11 8-16 4 1-7 6-11 12-10-3-6-1-12 5-15Z'/%3E%3Ccircle cx='35' cy='39' r='2.4'/%3E%3Cpath d='M118 106c7-2 13 3 13 10-5 5-12 5-16 1-3 5-10 6-14 2 1-7 7-11 13-10'/%3E%3Ccircle cx='124' cy='114' r='2'/%3E%3Cpath d='M100 18q12 8 18 20M14 128q10-10 24-12'/%3E%3Cpath d='M112 30q7 3 9 10M48 96q-8 2-11 9'/%3E%3C/g%3E%3Cg fill='%23c9a373' fill-opacity='.22'%3E%3Ccircle cx='76' cy='62' r='1.6'/%3E%3Ccircle cx='148' cy='52' r='1.4'/%3E%3Ccircle cx='12' cy='76' r='1.5'/%3E%3Ccircle cx='82' cy='140' r='1.3'/%3E%3C/g%3E%3C/svg%3E");background-size:160px 160px}
-.fx-bloom{position:absolute;inset:-18% -10%;filter:blur(52px);opacity:.62}
-.fx-bloom i{position:absolute;display:block;border-radius:50%;animation:bloomDrift 28s ease-in-out infinite alternate}
-.fx-bloom i:nth-child(1){width:58vw;height:50vw;left:-10vw;top:-10vw;background:radial-gradient(circle,var(--bloom1),transparent 68%);animation-duration:30s}
-.fx-bloom i:nth-child(2){width:54vw;height:46vw;right:-12vw;top:0;background:radial-gradient(circle,var(--bloom2),transparent 68%);animation-duration:24s;animation-delay:-7s}
-.fx-bloom i:nth-child(3){width:66vw;height:38vw;left:14vw;bottom:-16vw;background:radial-gradient(circle,var(--bloom3),transparent 70%);animation-duration:34s;animation-delay:-13s}
-.fx-bloom i:nth-child(4){width:34vw;height:34vw;left:42vw;top:32vh;background:radial-gradient(circle,var(--accent2),transparent 70%);opacity:.35;animation-duration:27s;animation-delay:-3s}
 .fx-stars{position:absolute;inset:0;width:100%;height:100%;opacity:.75}
-.fx-petals{position:absolute;inset:0;overflow:hidden}
-.fx-petal{position:absolute;top:-8vh;width:15px;height:15px;border-radius:100% 0 100% 0;background:linear-gradient(135deg,rgba(233,168,186,.55),rgba(245,205,213,.32));box-shadow:inset 0 0 6px rgba(255,255,255,.5);animation:petalFall linear infinite;will-change:transform}
-.fx-petal:nth-child(3n){width:11px;height:11px;background:linear-gradient(135deg,rgba(250,226,206,.65),rgba(240,201,210,.3))}
-.fx-petal:nth-child(4n){width:18px;height:13px;border-radius:50% 50% 50% 0;background:linear-gradient(135deg,rgba(213,192,220,.5),rgba(240,214,226,.3))}
-.fx-vines{position:absolute;inset:0;opacity:.30}
-.fx-vines svg{position:absolute;width:min(28vw,320px);height:auto;color:var(--accent2)}
-.fx-vines svg:first-child{top:0;left:0}
-.fx-vines svg:last-child{bottom:0;right:0;transform:rotate(180deg)}
 .fx-grain{position:absolute;inset:0;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E")}
-.fx-horizon{position:absolute;left:-5%;right:-5%;bottom:-8vh;height:30vh;border-radius:50% 50% 0 0/40% 40% 0 0;background:linear-gradient(180deg,rgba(221,232,217,.22),rgba(240,201,210,.16));border-top:1px solid rgba(186,136,151,.14)}
 .fx-flash{position:fixed;inset:0;z-index:400;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 55%,rgba(240,190,203,.38),transparent 62%);transition:opacity .5s}
 .fx-flash.on{opacity:1;transition:opacity .07s}
-@keyframes bloomDrift{0%{transform:translate3d(-3%,-2%,0) scale(1)}50%{transform:translate3d(4%,3%,0) scale(1.1)}100%{transform:translate3d(-2%,4%,0) scale(.97)}}
-@keyframes petalFall{0%{transform:translate3d(0,-10vh,0) rotate(0);opacity:0}8%{opacity:.9}50%{transform:translate3d(7vw,52vh,0) rotate(200deg)}90%{opacity:.7}100%{transform:translate3d(-4vw,112vh,0) rotate(420deg);opacity:0}}
 @keyframes twinkle{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
 @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes breathe{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.05);opacity:1}}
@@ -806,7 +788,7 @@ body.simple .fx-feel-row,body.simple .fx-hug,body.simple .fx-hug-note{display:no
 }
 
 
-/* desktop jump-to-section: a soft floral spotlight, never a wave */
+/* desktop jump-to-section: a soft rose spotlight, never a wave */
 .fx-spotlight{animation:spotlightGlow 1.4s ease-out}
 @keyframes spotlightGlow{0%{box-shadow:0 0 0 3px rgba(196,110,138,.55),var(--shadow)}100%{box-shadow:0 0 0 0 rgba(196,110,138,0),var(--shadow)}}
 
@@ -834,7 +816,7 @@ body.simple .fx-feel-row,body.simple .fx-hug,body.simple .fx-hug-note{display:no
   .dial-bar::after{top:38px}
   .join-card h2{font-size:30px}
   .field input{font-size:16px;padding:15px 0}
-  /* --- room: everything visible at once, tab bar becomes a sticky garden nav --- */
+  /* --- room: everything visible at once, nav becomes a sticky section rail --- */
   .room-body{max-width:1180px;padding:0 28px 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
   .room-body.hidden{display:none!important}
   #roomBody[data-active-tab] .card[data-tab],#roomBody[data-active-tab] .play-seg[data-tab]{display:block!important}
@@ -930,7 +912,6 @@ body.simple .fx-feel-row,body.simple .fx-hug,body.simple .fx-hug-note{display:no
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
   .fx-reveal{opacity:1;transform:none}
-  .fx-petal{display:none}
 }
 
 /* ============================================================
@@ -985,7 +966,7 @@ body.simple .fx-feel-row,body.simple .fx-hug,body.simple .fx-hug-note{display:no
 
 
 /* ============================================================
-   VAANILA FM — v17 "little things for two" · floral styling
+   VAANILA FM — v17 "little things for two" · DUO styling
    Hold-to-Hug, Knock Knock, Photo-a-Day, Watch Together,
    Our Story, Countdowns, Our Little Pet, Gentle Reminders,
    Daily Surprise Box, Wishlist.
@@ -1002,7 +983,7 @@ body.simple .v17-only{display:none!important}
 .v17-hug-btn.holding{background:var(--grad);color:#fffaf6;transform:scale(1.03);box-shadow:0 0 0 4px rgba(196,110,138,.2),0 10px 26px rgba(148,95,113,.3)}
 .v17-btn small{display:block;font-weight:500;font-size:10px;opacity:.75;margin-top:2px}
 .v17-panel{margin:14px 0;padding:14px;border-radius:16px;border:1px dashed var(--stroke2);background:rgba(255,255,255,.45);position:relative}
-.v17-panel::before{content:'✿';position:absolute;top:-10px;right:12px;font-size:18px;color:var(--accent);opacity:.55}
+.v17-panel::before{content:'♡';position:absolute;top:-10px;right:12px;font-size:18px;color:var(--accent);opacity:.55}
 .v17-panel h3{font-family:var(--serif);font-size:17px;color:var(--head);font-weight:600}
 .v17-card-title{font-family:var(--serif);font-size:21px;color:var(--head);font-weight:600}
 .v17-sub{font-size:11.8px;line-height:1.55;color:var(--dim);margin:6px 0 10px}
@@ -1144,6 +1125,360 @@ body.v17-knocking{animation:v17KnockShake .35s ease-out}
 }
 @media(prefers-reduced-motion:reduce){.v17-soft-card,.v17-pet-avatar,.v17-surprise-box,.v17-hug-heart{animation:none!important}}
 
+
+
+/* ============================================================
+   VAANILA FM — "DUO" · a little station for two (new UI + IA)
+   Editorial keepsake design: warm paper, ink typography, rose
+   accents, twin-line motif, real navigation shell with a couple
+   dashboard. No florals, no aurora, no touch wave.
+   ============================================================ */
+
+/* ---------- 1. ambient: paper, faint signal rings, quiet motes ---------- */
+.fx-space{background:
+  radial-gradient(900px 600px at 6% -10%,rgba(190,117,136,.13),transparent 66%),
+  radial-gradient(820px 640px at 100% 4%,rgba(169,132,84,.11),transparent 66%),
+  radial-gradient(900px 620px at 48% 115%,rgba(95,127,122,.10),transparent 68%),
+  linear-gradient(180deg,#f8f5f0 0%,#f5f0e9 58%,#f8f5f0 100%)!important}
+.fx-space::before{
+  content:''!important;position:absolute!important;inset:0!important;opacity:.34!important;
+  background-image:
+    radial-gradient(circle at 12% 18%,transparent 148px,rgba(93,64,80,.10) 149px,transparent 150px),
+    radial-gradient(circle at 12% 18%,transparent 210px,rgba(93,64,80,.07) 211px,transparent 212px),
+    radial-gradient(circle at 88% 74%,transparent 178px,rgba(93,64,80,.09) 179px,transparent 180px),
+    radial-gradient(circle at 88% 74%,transparent 244px,rgba(93,64,80,.06) 245px,transparent 246px),
+    radial-gradient(rgba(93,64,80,.11) .7px,transparent .8px)!important;
+  background-size:auto,auto,auto,auto,26px 26px!important;
+  animation:none!important}
+.fx-space::after{
+  content:'';position:absolute;left:-10%;right:-10%;top:12%;height:2px;
+  background:linear-gradient(90deg,transparent,rgba(177,83,107,.20) 20%,rgba(177,83,107,.20) 80%,transparent);
+  box-shadow:0 7px 0 rgba(177,83,107,.09);transform:rotate(-3deg);opacity:.8}
+.fx-bloom,.fx-petals,.fx-vines,.fx-horizon{display:none!important}
+.fx-petal{display:none!important}
+.fx-stars{opacity:.48}
+.fx-grain{opacity:.05!important}
+.fx-flash{background:radial-gradient(circle at 50% 55%,rgba(213,150,163,.24),transparent 62%)!important}
+.fx-spotlight{animation:duoSpot 1.3s ease-out!important}
+@keyframes duoSpot{0%{box-shadow:0 0 0 3px rgba(177,83,107,.55),var(--shadow)}100%{box-shadow:0 0 0 0 rgba(177,83,107,0),var(--shadow)}}
+.fx-feature:hover,.fx-themes,.toast{box-shadow:0 14px 36px rgba(48,32,42,.14)!important}
+
+/* ---------- 2. header / sky: solid station bar, no dark photo wash ---------- */
+.sky{background:linear-gradient(180deg,rgba(255,253,250,.96),rgba(250,246,240,.82))!important;
+  border-bottom:1px solid var(--stroke);padding-bottom:0!important;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.sky-photo{opacity:.08!important;filter:grayscale(.7) sepia(.25) blur(38px)!important;mix-blend-mode:multiply!important}
+.doodle-layer{display:none!important}
+.sky::before{background:linear-gradient(180deg,rgba(248,245,240,.6),transparent)!important}
+.sky::after{display:none!important}
+.site-head{max-width:1360px!important;min-height:66px!important;padding:10px 26px!important;
+  border-bottom:0;z-index:80!important}
+.brand{gap:12px}
+.logo-mark{width:38px;height:38px;border:1.5px solid rgba(177,83,107,.55)!important;
+  background:#fffdfa!important;border-radius:12px!important;
+  box-shadow:0 4px 14px rgba(48,32,42,.08)}
+.logo-mark::before{border-color:rgba(177,83,107,.75)!important;border-left-color:transparent!important;border-bottom-color:transparent!important}
+.logo-mark::after{background:var(--accent)!important;box-shadow:0 0 0 4px rgba(177,83,107,.12)!important;width:6px;height:6px}
+.brand .bname{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;
+  color:var(--head)!important;font-family:var(--serif)!important;font-size:25px!important;font-weight:600!important;letter-spacing:.005em!important}
+.brand .bsub{color:var(--faint)!important;letter-spacing:.2em!important;font-size:8px!important}
+.header-pill{border:1px solid var(--stroke)!important;background:#fffdfa!important;color:var(--dim)!important;
+  border-radius:99px;box-shadow:0 3px 12px rgba(48,32,42,.05)}
+.header-pill .dot{background:var(--gold)!important;box-shadow:none!important}
+.header-pill .dot.live{background:var(--ok)!important;box-shadow:0 0 0 4px rgba(109,154,124,.16)!important}
+.fx-dock{gap:6px!important}
+.fx-dock-btn{width:38px;height:38px;border-radius:12px!important;background:#fffdfa!important;
+  border:1px solid var(--stroke)!important;font-size:15px;box-shadow:0 3px 12px rgba(48,32,42,.05);color:var(--head)!important}
+.fx-dock-btn:hover{background:#fff!important;transform:translateY(-2px);box-shadow:0 8px 20px rgba(48,32,42,.12)!important}
+.fx-themes{background:#fffdfa!important;border:1px solid var(--stroke2)!important;border-radius:18px!important;
+  box-shadow:0 20px 50px rgba(48,32,42,.2)!important;top:48px!important;width:224px!important}
+.fx-themes-title{color:var(--faint)!important}
+.fx-theme[data-theme="blush"] i{background:linear-gradient(135deg,#e8c4c9,#b1536b,#6d3f5a)!important}
+.fx-theme[data-theme="peony"] i{background:linear-gradient(135deg,#f0cdb4,#c3705a,#8f4d54)!important}
+.fx-theme[data-theme="sage"] i{background:linear-gradient(135deg,#d8e0d2,#5f7f7a,#7d7457)!important}
+.fx-theme[data-theme="lilac"] i{background:linear-gradient(135deg,#ded3e4,#7a6b93,#4d415f)!important}
+
+/* ---------- 3. typography & core surfaces ---------- */
+body{color:var(--text)!important;background:var(--bg)!important}
+h1,h2,h3{letter-spacing:-.01em}
+.hero-copy h1{font-family:var(--serif)!important;font-weight:600!important;color:var(--head)!important;
+  text-shadow:none!important;line-height:1.02!important}
+.hero-copy h1 em{font-style:italic;color:var(--accent)!important}
+.eyebrow{color:var(--accent)!important;font-weight:600!important}
+.eyebrow::before,.eyebrow::after{background:linear-gradient(90deg,transparent,rgba(177,83,107,.6))!important}
+.lede{color:var(--dim)!important}
+.mono-label{letter-spacing:.2em!important;color:var(--faint)!important}
+.doodle-note,.card-doodle{display:none!important}
+.card,.join-card,.step-row,.fx-feature,.feature-sheet,.pin-card{
+  background:#fffdfa!important;border:1px solid var(--stroke)!important;border-radius:16px!important;
+  box-shadow:var(--shadow)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.card::before,.card::after{display:none!important}
+.card:hover,.join-card:hover{transform:none!important;border-color:var(--stroke2)!important}
+.card-head{border-bottom:1px solid var(--line-soft);padding-bottom:9px}
+.card-head h2,.card-head h3,.join-card h2,.room-freq-big,.step-row h3,.sky-name,.fx-signal-title,.miss-inbox-head h3,.day-line,.gift-send-sheet h3,.feature-sheet h3,.pin-card h3,.music-title,.daily-q,.vault-view-text{color:var(--head)!important}
+.card-head h2::after{display:none!important}
+.card-head .state{color:var(--faint)!important;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase}
+.flabel,.voicetip{color:var(--accent)!important}
+.miss-sub,.sub,.miss-fine,.v17-sub,.v17-note,.v17-empty,.v17-item-sub,.v17-milestone-sub{color:var(--dim)!important}
+.hero-copy h1,.room-freq-big{font-family:var(--serif)}
+.page-body,.room-body{max-width:1180px}
+.dial-bar{background:linear-gradient(180deg,#fffdfa,#f4efe7)!important;border:1px solid var(--stroke)!important;
+  border-radius:14px!important;box-shadow:inset 0 2px 10px rgba(48,32,42,.05)!important}
+.dial-ticks{background:repeating-linear-gradient(90deg,rgba(67,48,60,.30) 0 1px,transparent 1px 15px)!important}
+.dial-needle{background:var(--accent)!important}
+.dial-nums span,.freq-line{color:var(--faint)!important}
+.freq-line #freqPreview{color:var(--accent)!important}
+.btn-tune,.miss-btn,.gift-wrap-send,.poster-btn{background:var(--grad)!important;color:#fffaf6!important;
+  border-radius:12px!important;font-weight:700!important;letter-spacing:.01em!important}
+.btn-tune:hover,.miss-btn:hover{filter:brightness(1.07);transform:translateY(-2px)}
+.field input,.join-card input,.v17-inline input,.v17-inline textarea,.v17-wish-form input{
+  background:#fff!important;border:1px solid var(--stroke)!important;border-radius:12px!important;color:var(--ink)!important}
+.field input{border:0!important;border-bottom:1px solid var(--stroke)!important;border-radius:0!important;background:transparent!important}
+.field input:focus,.join-card input:focus,.v17-inline input:focus{border-color:var(--accent)!important;box-shadow:0 0 0 3px rgba(177,83,107,.1)}
+.steps-grid{gap:12px}
+.step-row{border-radius:14px!important}
+.fx-feature{border-radius:99px!important;color:var(--dim)!important;font-weight:600!important}
+.fx-feature b{font-size:15px}
+.copy-btn,.text-link,.mode-btn,.icon-btn,.quick button,.sound-btn,.gift-cat-chip,.save-frame-btn,.qn-chip,.tab-btn,.gift-seg-btn,.play-seg button{
+  border-radius:10px!important}
+.gift-seg,.play-seg{background:#f1ece5!important;border:1px solid var(--stroke)!important;border-radius:13px!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.gift-seg-btn.active,.play-seg button.active{background:var(--grad)!important;color:#fffaf6!important;box-shadow:none!important}
+.tab-badge{background:var(--accent)!important;color:#fffaf6!important}
+.toast{background:#fffdfa!important;color:var(--head)!important;border:1px solid var(--stroke2)!important;border-radius:12px!important}
+.fx-signal{background:linear-gradient(120deg,#f6eee9,#f7f4ef)!important;border:1px solid var(--stroke)!important;border-radius:16px!important}
+.fx-orb{background:#fffdfa!important;border:1px solid var(--stroke)!important;box-shadow:0 6px 18px rgba(48,32,42,.09)!important}
+.fx-feel,.fx-hug,.v17-btn{background:#fffdfa!important;border:1px solid var(--stroke)!important;color:var(--ink)!important;border-radius:12px!important}
+.v17-btn.primary,.v17-file{background:var(--grad)!important;color:#fffaf6!important;border-color:transparent!important;border-radius:12px!important}
+.v17-file{border-radius:12px!important}
+.v17-hug-btn.holding,.v17-btn.primary:hover{background:var(--grad)!important;color:#fffaf6!important}
+.v17-panel{border:1px solid var(--line)!important;border-radius:16px!important;background:#faf6f1!important}
+.v17-panel::before{content:'♡'!important;color:var(--accent)!important;font-size:20px!important}
+.v17-item,.v17-story-entry,.v17-hint,.v17-surprise{border-radius:14px!important;border:1px solid var(--stroke)!important;background:#fffdfa!important}
+.v17-hint{background:linear-gradient(120deg,#f8eee9,#f4f1ea)!important;border-style:solid!important}
+.v17-surprise{background:linear-gradient(120deg,#f7ece7,#f6f1e8)!important;border-style:solid!important}
+.v17-pet-stage{background:linear-gradient(120deg,#f6eee9,#eff2ec)!important;border-radius:16px!important}
+.v17-soft-card{background:linear-gradient(160deg,#fffdfa,#f8f2eb)!important;border-radius:20px!important}
+.v17-wish-link{border-radius:10px!important}
+.v17-store-badge{color:var(--accent3)!important;border-color:rgba(95,127,122,.5)!important}
+.v17-timeline::before{background:linear-gradient(180deg,var(--accent),rgba(95,127,122,.35))!important}
+.v17-milestone::before{background:var(--accent)!important;border-color:#fffdfa!important}
+.v17-prompt{font-size:22px!important}
+.v17-watch-stage{border-radius:14px!important}
+.gift-tile,.hall-thumb,.gift-shelf-tile{border-radius:12px!important}
+.chat-input-wrap{border-radius:12px!important;border:1px solid var(--stroke)!important}
+.msg .bubble{border-radius:14px!important}
+.send-btn,#voiceNoteBtn{color:var(--accent)!important}
+.gift-send-go,.wa-btn,.ring-action.ok,.ring-action.no,.gift-claim{color:#fffaf6!important}
+.gift-tile-price,.gift-balance-num,.gift-send-price,.poster-day,.hall-viewer-bar span,.ludo-turn-inline,.ludo-turn,.game-turn,.jar-pulled,.gift-box-hint,.gift-reveal-note,.vault-when,#freqPreview,.key-row b{color:#8c6838!important}
+.room-head,.signed-block .who,.signed-block .note{color:var(--dim)!important}
+.btn-leave{border:1px solid var(--stroke)!important;border-radius:10px!important;background:#fffdfa!important;color:var(--head)!important}
+.fx-features-label{color:var(--faint)!important}
+.credits,.room-foot{color:var(--faint)!important}
+.squiggle{color:var(--accent)!important;opacity:.5}
+.feature-modal{background:rgba(36,27,38,.42)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+
+/* ---------- 4. new navigation shell ---------- */
+.duo-rail{position:fixed;left:0;top:0;bottom:0;width:236px;z-index:70;
+  display:flex;flex-direction:column;gap:4px;padding:76px 14px 18px;overflow-y:auto;
+  background:rgba(255,253,250,.94);border-right:1px solid var(--stroke);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.duo-rail-brand{display:flex;align-items:center;gap:9px;padding:2px 10px 16px;border-bottom:1px solid var(--line-soft);margin-bottom:12px}
+.duo-rail-brand span:first-child{font-family:var(--serif);font-size:19px;color:var(--head);font-weight:600}
+.duo-rail-brand small{font-family:var(--mono);font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.duo-group{margin-bottom:14px}
+.duo-group-title{font-family:var(--mono);font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);padding:0 10px 7px}
+.duo-nav-item{width:100%;display:flex;align-items:center;gap:10px;min-height:38px;padding:8px 10px;
+  border-radius:10px;font-size:12.5px;font-weight:600;color:var(--dim);text-align:left;transition:.2s}
+.duo-nav-item .duo-ico{width:20px;text-align:center;font-size:15px;opacity:.85;flex:0 0 auto}
+.duo-nav-item:hover{background:#f4efe8;color:var(--head)}
+.duo-nav-item.active{background:var(--grad);color:#fffaf6;box-shadow:0 6px 16px rgba(125,62,88,.22)}
+.duo-nav-item.active .duo-ico{opacity:1}
+.duo-rail-foot{margin-top:auto;padding:14px 10px 0;border-top:1px solid var(--line-soft);
+  font-family:var(--hand);font-size:16px;color:var(--accent);line-height:1.3}
+.duo-station{display:none;align-items:center;gap:9px;font-family:var(--mono);font-size:9.5px;
+  letter-spacing:.08em;color:var(--dim);border:1px solid var(--stroke);background:#fffdfa;
+  border-radius:99px;padding:7px 12px;white-space:nowrap}
+.duo-station b{color:var(--accent);font-weight:600}
+body.in-room .duo-station{display:inline-flex}
+
+/* bottom dock (phone / tablet) */
+.duo-dock{position:fixed;left:0;right:0;bottom:0;z-index:90;display:flex;align-items:stretch;
+  justify-content:space-around;gap:2px;padding:7px 8px calc(7px + env(safe-area-inset-bottom));
+  background:rgba(255,253,250,.97);border-top:1px solid var(--stroke);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  box-shadow:0 -6px 24px rgba(48,32,42,.07)}
+.duo-dock-btn{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;min-height:50px;border-radius:12px;color:var(--faint);font-size:9.5px;font-weight:700;letter-spacing:.02em;transition:.2s}
+.duo-dock-btn .duo-ico{font-size:19px;line-height:1}
+.duo-dock-btn.active{color:var(--accent);background:rgba(177,83,107,.09)}
+.duo-dock-btn:active{transform:scale(.95)}
+.duo-sheet{position:fixed;inset:0;z-index:220;background:rgba(36,27,38,.4);
+  -webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);
+  display:flex;align-items:flex-end;justify-content:center;animation:popIn .2s ease-out}
+.duo-sheet.hidden{display:none!important}
+.duo-sheet-in{width:min(460px,100%);max-height:82dvh;overflow-y:auto;padding:18px 18px calc(22px + env(safe-area-inset-bottom));
+  border-radius:22px 22px 0 0;background:#fffdfa;border:1px solid var(--stroke);
+  box-shadow:0 -18px 60px rgba(48,32,42,.25)}
+.duo-sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.duo-sheet-head h3{font-family:var(--serif);font-size:22px;color:var(--head);font-weight:600}
+.duo-sheet-x{width:32px;height:32px;border-radius:10px;border:1px solid var(--stroke);background:#fffdfa;color:var(--dim);font-size:16px}
+.duo-sheet .duo-group{margin-bottom:16px}
+.duo-sheet .duo-nav-item{min-height:44px;font-size:13.5px;border:1px solid var(--line-soft);margin-bottom:6px;background:#faf7f2}
+.duo-sheet .duo-nav-item.active{color:#fffaf6}
+
+/* legacy tab bar & segment switchers become part of the new shell */
+.tab-bar{display:none!important}
+body.simple .tab-bar{display:flex!important}
+body.simple .duo-rail,body.simple .duo-dock,body.simple .duo-station{display:none!important}
+.play-seg{position:sticky;top:12px;z-index:26}
+.play-seg button,.gift-seg-btn{font-size:11px;letter-spacing:.02em}
+
+/* ---------- 5. couple dashboard ---------- */
+.duo-home{position:relative;overflow:hidden;margin:0 0 18px;padding:26px 26px 22px;border-radius:20px;
+  border:1px solid var(--stroke);background:
+    radial-gradient(600px 300px at 92% -20%,rgba(177,83,107,.13),transparent 70%),
+    linear-gradient(160deg,#fffdfa,#f8f2eb);box-shadow:var(--shadow)}
+.duo-home::before{content:'';position:absolute;right:-70px;top:-90px;width:260px;height:260px;border-radius:50%;
+  border:1px solid rgba(177,83,107,.18);box-shadow:0 0 0 34px rgba(177,83,107,.045),0 0 0 68px rgba(177,83,107,.03);pointer-events:none}
+.duo-home::after{content:'♡';position:absolute;right:26px;bottom:-16px;font-family:var(--serif);font-size:120px;
+  line-height:1;color:rgba(177,83,107,.06);pointer-events:none}
+.duo-kicker{font-family:var(--mono);font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.duo-title{font-family:var(--serif);font-size:clamp(30px,5vw,44px);font-weight:600;color:var(--head);line-height:1.06;margin-top:8px}
+.duo-title em{color:var(--accent);font-style:italic}
+.duo-lede{font-size:12.5px;color:var(--dim);margin-top:7px;line-height:1.55}
+.duo-pair{display:flex;align-items:center;gap:12px;margin-top:22px;position:relative;z-index:1}
+.duo-person{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:11px 13px;border-radius:14px;
+  background:rgba(255,253,250,.9);border:1px solid var(--stroke)}
+.duo-avatar{width:38px;height:38px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--serif);font-size:19px;font-weight:600;color:#fffaf6;background:var(--grad)}
+.duo-person:nth-of-type(3) .duo-avatar{background:linear-gradient(135deg,#7d8b7f,#5f7f7a)}
+.duo-person b{display:block;font-size:13px;color:var(--head);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px}
+.duo-person small{display:block;font-size:9.5px;color:var(--faint);margin-top:2px}
+.duo-link{width:54px;flex:0 0 auto;color:var(--accent);opacity:.8}
+.duo-link svg{display:block;width:100%;height:20px}
+.duo-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px;position:relative;z-index:1}
+.duo-stat{padding:12px 10px;border-radius:13px;background:rgba(255,253,250,.82);border:1px solid var(--line-soft);text-align:center}
+.duo-stat b{display:block;font-family:var(--serif);font-size:25px;line-height:1;color:var(--head);font-weight:600}
+.duo-stat small{display:block;font-family:var(--mono);font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-top:5px}
+.duo-quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;position:relative;z-index:1}
+.duo-quick button{min-height:38px;padding:8px 14px;border-radius:11px;border:1px solid var(--stroke);
+  background:#fffdfa;color:var(--head);font-size:11.5px;font-weight:700;transition:.2s}
+.duo-quick button:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 8px 18px rgba(48,32,42,.1)}
+.duo-quick button.primary{background:var(--grad);border-color:transparent;color:#fffaf6}
+.duo-now{margin-top:18px;padding-top:14px;border-top:1px solid var(--line-soft);position:relative;z-index:1}
+.duo-now p.duo-prompt{font-family:var(--hand);font-size:21px;color:var(--accent);margin-top:5px;line-height:1.3}
+.duo-now p.duo-question{font-size:11.5px;color:var(--dim);margin-top:6px;line-height:1.5}
+#roomBody[data-active-tab="home"] [data-tab]{display:none!important}
+@media(max-width:1023px){
+  .duo-rail{display:none!important}
+  .duo-home{display:block}
+  #roomBody:not([data-active-tab="home"]) .duo-home{display:none}
+}
+.duo-spot{animation:duoSpot 1.3s ease-out!important}
+
+/* ---------- 6. rebuilt layout: sidebar + focused feed, all breakpoints ---------- */
+.room-body{padding:22px 18px 110px!important}
+.page-body{padding:0 18px 40px!important}
+.room-grid,.together-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px!important;margin-top:0!important}
+.room-body>.card,.room-body>.room-grid,.room-body>.together-grid,.room-body>.duo-home{margin-top:0!important}
+.room-body>.card{margin-bottom:16px}
+.room-body>.together-grid>.play-seg{grid-column:auto;position:sticky;top:12px}
+.room-foot{padding:26px 6px 8px!important}
+body.in-room .toast{bottom:calc(82px + env(safe-area-inset-bottom))!important}
+.fx-features{margin:20px 0 2px}
+#roomBody[data-active-tab="chat"] .chat-panel,#roomBody[data-active-tab="talk"] .voice-panel{height:auto;min-height:0}
+#roomBody[data-active-tab="chat"] .chat-log{height:min(56dvh,440px);min-height:220px}
+#roomBody[data-active-tab="talk"] .voice-panel{overflow:visible}
+
+@media(min-width:700px) and (max-width:1023px){
+  .page-body{max-width:720px;margin:0 auto}
+  .room-body{max-width:760px;margin:0 auto;padding:24px 20px 110px!important}
+  .room-grid,.together-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+  .room-body>.duo-home,.room-body>.card,.together-grid>.play-seg,.v17-watch-card{grid-column:1/-1}
+  .duo-home{padding:32px}
+}
+@media(min-width:1024px){
+  .site-head{padding:10px 30px!important}
+  .duo-rail{display:flex}
+  .duo-dock,.duo-sheet{display:none!important}
+  .sky{margin-left:0}
+  .page-body{max-width:1180px;margin-left:auto;margin-right:auto;padding:0 30px 50px!important}
+  .room-body{max-width:960px!important;margin-left:236px!important;margin-right:auto!important;
+    padding:26px 30px 60px!important;display:block!important}
+  .room-grid,.together-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:20px!important}
+  .room-body>.card{margin-bottom:20px}
+  .together-grid>.play-seg{grid-column:1/-1!important;position:sticky!important;top:12px!important;margin:0!important;z-index:26}
+  .v17-watch-card{grid-column:1/-1}
+  .duo-home{display:block!important;margin-bottom:24px}
+  .voice-panel,.chat-panel{height:auto!important;min-height:0!important}
+  .chat-log{height:340px!important;max-height:340px!important}
+  .tab-bar{display:none!important}
+  body.simple .tab-bar{display:flex!important}
+  .board-wrap{height:min(32dvh,320px)}
+  .hall-grid{grid-template-columns:repeat(4,1fr)}
+  .gift-grid,.gift-shelf{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
+  body.in-room .duo-station{display:inline-flex}
+  body.in-room .toast{bottom:26px!important}
+  .card{padding:22px 24px}
+  .card-head h2{font-size:23px}
+}
+@media(min-width:1440px){
+  .site-head{max-width:1500px!important}
+  .page-body{max-width:1240px}
+  .room-body{max-width:1040px!important}
+  .duo-rail{width:252px}
+  .room-body{margin-left:252px!important}
+  .card{padding:24px 26px}
+}
+@media(max-width:640px){
+  .site-head{padding:8px 14px!important;min-height:60px!important}
+  .brand .bname{font-size:21px!important}
+  .brand .bsub{display:none}
+  .header-pill{max-width:38vw;font-size:8.5px!important;padding:6px 9px!important}
+  .duo-station{display:none!important}
+  .fx-dock-btn{width:34px;height:34px;font-size:13px}
+  .logo-mark{width:34px;height:34px}
+  .room-body{padding:16px 12px 100px!important}
+  .page-body{padding:0 14px 40px!important}
+  .duo-home{padding:20px 18px;border-radius:18px}
+  .duo-title{font-size:32px}
+  .duo-pair{gap:7px}
+  .duo-person{padding:9px 8px;gap:7px}
+  .duo-avatar{width:32px;height:32px;font-size:16px}
+  .duo-person b{font-size:11.5px;max-width:88px}
+  .duo-person small{font-size:8px}
+  .duo-link{width:30px}
+  .duo-stat b{font-size:20px}
+  .duo-stat small{font-size:7px;letter-spacing:.06em}
+  .duo-quick button{flex:1;min-width:44%;font-size:11px;padding:8px 8px}
+  .card{padding:16px 15px}
+  .card-head h2{font-size:20px}
+  .hero-copy h1{font-size:40px}
+  .dial-bar{height:48px!important;margin:16px 10px 0!important}
+  .fx-features{margin:16px 0 2px}
+  .gift-seg-btn,.play-seg button{font-size:10px;padding:9px 4px}
+  .v17-btn{min-width:120px;font-size:12px}
+  .v17-wish-actions .v17-btn,.v17-wish-actions .v17-wish-link{font-size:10px;padding:5px 8px}
+  .room-grid,.together-grid{gap:13px!important}
+}
+@media(max-width:380px){
+  .duo-pair{flex-wrap:wrap}
+  .duo-link{display:none}
+  .duo-stats{gap:6px}
+  .duo-quick button{min-width:46%}
+  .duo-dock-btn{font-size:8.5px}
+  .duo-dock-btn .duo-ico{font-size:17px}
+}
+@media(hover:hover) and (min-width:1024px){
+  .card:hover{border-color:var(--stroke2)!important;box-shadow:0 16px 40px rgba(48,32,42,.1)!important}
+  .duo-nav-item:hover{background:#f4efe8}
+  .duo-quick button:hover{transform:translateY(-2px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .duo-sheet,.duo-spot,.duo-home,.duo-nav-item{animation:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -1212,7 +1547,7 @@ body.v17-knocking{animation:v17KnockShake .35s ease-out}
       <span class="logo-mark" aria-hidden="true"></span>
       <span>
         <span class="bname">Vaanila FM</span>
-        <span class="bsub">வானிலா FM · Irandu Vaanam</span>
+        <span class="bsub">வானிலா FM · for two</span>
       </span>
     </div>
     <span class="header-pill"><span class="dot" id="headerDot"></span><span id="headerStatusText">Off air</span></span>
@@ -1221,8 +1556,8 @@ body.v17-knocking{animation:v17KnockShake .35s ease-out}
   <!-- ================= LOBBY HEAD ================= -->
   <section id="lobbyView">
     <div class="hero-copy">
-      <p class="eyebrow mono-label">Private radio for two</p>
-      <h1>Two skies,<br /><em>one frequency.</em></h1>
+      <p class="eyebrow mono-label">A little station for two</p>
+      <h1>Two hearts,<br /><em>one frequency.</em></h1>
       <span class="doodle-note note-sky" aria-hidden="true">two skies &#10022;</span>
       <span class="doodle-note note-freq" aria-hidden="true">one frequency &#9835;</span>
       <p class="lede">Agree on a key that only the two of you know. When you both tune in with it, your devices meet on a frequency nobody else can find. Speak, or write. Nothing is stored.</p>
@@ -6793,14 +7128,14 @@ window.VAANILA_API_BASE = 'https://vaanila-fm-mailbox.onrender.com';
 </script>
 <script>
 /* ============================================================
-VAANILA FM — "PRESSED FLOWERS" immersive layer (v19)
-   · delicate floral paper garden, botanical wallpaper, drifting petals
+VAANILA FM — "DUO" immersive layer
+   · warm paper station, faint signal rings and quiet motes
    · Web Audio sound effects (no audio files, no network)
-   · shared feelings / heartbeat / four gardens over the existing
+   · shared feelings / heartbeat / four moods over the existing
      peer-to-peer data link (via window.VaanilaFXBridge)
    · motion: soft entrances, pulse HUD, reveal, haptics
    · NO touch ripple / wave animation, by request
-   · desktop: tab bar becomes a jump-to-section garden nav
+   · desktop: grouped station rail jumps to a section
    Pure DOM + Web Audio. Every original feature still works.
    ============================================================ */
 (function () {
@@ -6819,7 +7154,7 @@ VAANILA FM — "PRESSED FLOWERS" immersive layer (v19)
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
   /* ---------------------------------------------------------
-     1. Ambient paper garden: watercolour blooms, pollen, petals, vines
+     1. Ambient station: paper, quiet motes, signal rings
      --------------------------------------------------------- */
   const VINE_SVG = '<svg viewBox="0 0 220 220" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' +
     '<path d="M-4 34C34 40 52 22 62 -4M-4 60C46 72 92 54 104 18M18 118c34-8 52-32 54-62"/>' +
@@ -6831,11 +7166,7 @@ VAANILA FM — "PRESSED FLOWERS" immersive layer (v19)
   space.className = 'fx-space';
   space.setAttribute('aria-hidden', 'true');
   space.innerHTML =
-    '<div class="fx-bloom"><i></i><i></i><i></i><i></i></div>' +
-    '<div class="fx-vines">' + VINE_SVG + VINE_SVG + '</div>' +
     '<canvas class="fx-stars"></canvas>' +
-    '<div class="fx-petals" id="fxPetals"></div>' +
-    '<div class="fx-horizon"></div>' +
     '<div class="fx-grain"></div>' +
     '<div class="fx-flash"></div>';
   // .fx-flash must stay above the app, so append it separately
@@ -6844,28 +7175,13 @@ VAANILA FM — "PRESSED FLOWERS" immersive layer (v19)
   body.insertBefore(space, body.firstChild);
   body.appendChild(flash);
 
-  // drifting petals — very few, very soft ("slight floral")
-  if (!reduceMotion) {
-    const petals = $('#fxPetals', space);
-    const count = window.innerWidth < 700 ? 6 : 11;
-    for (let i = 0; i < count; i++) {
-      const p = document.createElement('i');
-      p.className = 'fx-petal';
-      p.style.left = (Math.random() * 100) + 'vw';
-      p.style.animationDuration = (18 + Math.random() * 16) + 's';
-      p.style.animationDelay = (-Math.random() * 26) + 's';
-      p.style.opacity = String(.35 + Math.random() * .45);
-      petals.appendChild(p);
-    }
-  }
-
   const canvas = $('.fx-stars', space);
   const cctx = canvas.getContext ? canvas.getContext('2d') : null;
   const THEME_COLORS = {
-    blush: [[196, 110, 138], [181, 139, 173], [185, 138, 77]],
-    peony: [[207, 100, 128], [210, 145, 134], [154, 169, 132]],
-    sage: [[127, 156, 133], [169, 160, 138], [201, 154, 139]],
-    lilac: [[163, 129, 172], [143, 145, 180], [195, 144, 162]]
+    blush: [[177, 83, 107], [138, 96, 121], [165, 129, 76]],
+    peony: [[187, 102, 83], [192, 138, 99], [154, 138, 99]],
+    sage: [[95, 127, 122], [138, 144, 112], [176, 127, 122]],
+    lilac: [[122, 107, 147], [111, 120, 155], [164, 109, 135]]
   };
   let stars = [], dpr = 1, sw = 0, sh = 0, sky = 'blush', lastFrame = 0;
   function buildStars() {
@@ -7034,12 +7350,13 @@ VAANILA FM — "PRESSED FLOWERS" immersive layer (v19)
   const pageBody = $('.page-body'), steps = $('.steps');
   if (pageBody && steps) {
     const label = document.createElement('p');
-    label.className = 'fx-features-label'; label.textContent = 'A little garden for two';
+    label.className = 'fx-features-label'; label.textContent = 'Everything in our little station';
     const ribbon = document.createElement('div');
     ribbon.className = 'fx-features';
-    [['🌸', 'Pressed-flower garden'], ['💐', 'Four shared gardens'], ['🔊', 'Sound effects'],
-     ['💓', 'Heartbeat & feelings'], ['🎲', 'Five games'], ['🎁', 'Gift store'],
-     ['💌', 'Sealed letters'], ['🖥️', 'Phone & desktop']].forEach((it, i) => {
+    [['♡', 'A station for two'], ['📻', 'Live voice & chat'],
+   ['🎛', 'Four shared moods'], ['🔊', 'Sound effects'],
+   ['💓', 'Feelings & heartbeat'], ['🎲', 'Five games'],
+   ['🎁', 'Real-store wishlist'], ['🤗', 'Ten little rituals']].forEach((it, i) => {
       const c = document.createElement('span');
       c.className = 'fx-feature';
       c.innerHTML = '<b>' + it[0] + '</b>' + it[1];
@@ -7059,21 +7376,21 @@ VAANILA FM — "PRESSED FLOWERS" immersive layer (v19)
   }
 
   /* ---------------------------------------------------------
-     4. Control dock: sound on/off + four shared gardens
+     4. Control dock: sound on/off + four shared moods
      --------------------------------------------------------- */
   const head = $('.site-head');
   const dock = document.createElement('div');
   dock.className = 'fx-dock';
   dock.innerHTML =
     '<button type="button" class="fx-dock-btn" id="fxSoundBtn" aria-label="Toggle sound effects" aria-pressed="true" title="Sound effects">🔊</button>' +
-    '<button type="button" class="fx-dock-btn" id="fxThemeBtn" aria-label="Change the garden theme" title="Change the garden">🌸</button>' +
+    '<button type="button" class="fx-dock-btn" id="fxThemeBtn" aria-label="Change our mood" title="Change our mood">♡</button>' +
     '<div class="fx-themes hidden" id="fxThemes" role="menu">' +
-      '<p class="fx-themes-title">Pick a garden for two</p>' +
-      '<button type="button" class="fx-theme" data-theme="blush"><i></i><span>Blush<small>rose · cream · sage</small></span></button>' +
-      '<button type="button" class="fx-theme" data-theme="peony"><i></i><span>Peony<small>peony · apricot · leaf</small></span></button>' +
-      '<button type="button" class="fx-theme" data-theme="sage"><i></i><span>Wild sage<small>sage · oat · clay</small></span></button>' +
-      '<button type="button" class="fx-theme" data-theme="lilac"><i></i><span>Lilac dusk<small>lilac · blue · blush</small></span></button>' +
-      '<p class="fx-sound-note">The garden changes on both screens when you are tuned in together.</p>' +
+      '<p class="fx-themes-title">Pick a mood for two</p>' +
+      '<button type="button" class="fx-theme" data-theme="blush"><i></i><span>Rosewood<small>rose · ink · gold</small></span></button>' +
+      '<button type="button" class="fx-theme" data-theme="peony"><i></i><span>Sunset<small>clay · apricot · wine</small></span></button>' +
+      '<button type="button" class="fx-theme" data-theme="sage"><i></i><span>Olive<small>sage · linen · clay</small></span></button>' +
+      '<button type="button" class="fx-theme" data-theme="lilac"><i></i><span>Dusk<small>lilac · blue · plum</small></span></button>' +
+      '<p class="fx-sound-note">The mood changes on both screens when you are tuned in together.</p>' +
     '</div>';
   if (head) head.appendChild(dock);
   const themePop = $('#fxThemes', dock), soundBtn = $('#fxSoundBtn', dock), themeBtn = $('#fxThemeBtn', dock);
@@ -7095,7 +7412,7 @@ VAANILA FM — "PRESSED FLOWERS" immersive layer (v19)
       SFX.tune(); fxFlash(); haptic(18);
       const b = window.VaanilaFXBridge;
       if (b && b.connected()) b.send({ type: 'vfx-theme', theme: theme, from: b.name() });
-      fxToast('Garden set to ' + theme.charAt(0).toUpperCase() + theme.slice(1) + ' 🌸');
+      fxToast('Our mood is ' + theme.charAt(0).toUpperCase() + theme.slice(1) + ' ♡');
     }
   }
   $$('.fx-theme', dock).forEach((b) => b.addEventListener('click', () => { setSky(b.dataset.theme, false); themePop.classList.add('hidden'); }));
@@ -7116,8 +7433,8 @@ VAANILA FM — "PRESSED FLOWERS" immersive layer (v19)
     const head2 = $('.card-head', voicePanel);
     const hud = document.createElement('div');
     hud.className = 'fx-signal';
-    hud.innerHTML = '<div class="fx-orb">🌷</div><div class="fx-signal-meta">' +
-      '<p class="fx-signal-title">Two hearts, one little garden</p>' +
+    hud.innerHTML = '<div class="fx-orb">♡</div><div class="fx-signal-meta">' +
+      '<p class="fx-signal-title">Two hearts, one frequency</p>' +
       '<p class="fx-signal-sub" id="fxSignalSub">Waiting for your person to tune in…</p>' +
       '<div class="fx-signal-bars">' + Array(14).join('<i></i>') + '<i></i></div></div>';
     const feelRow = document.createElement('div');
@@ -7187,7 +7504,7 @@ VAANILA FM — "PRESSED FLOWERS" immersive layer (v19)
     const dot = $('.header-pill .dot'), txt = $('#headerStatusText');
     const live = !!(dot && dot.classList.contains('live'));
     if (orb) orb.classList.toggle('live', live);
-    if (hudSub) hudSub.textContent = live ? 'Connected · your voices share this garden' : (txt ? txt.textContent : 'Waiting for your person to tune in…');
+    if (hudSub) hudSub.textContent = live ? 'Connected · your voices share this frequency' : (txt ? txt.textContent : 'Waiting for your person to tune in…');
   }
 
   /* ---------------------------------------------------------
@@ -7281,7 +7598,7 @@ VAANILA FM — "PRESSED FLOWERS" immersive layer (v19)
   syncHud();
 
   /* ---------------------------------------------------------
-     6b. Desktop: all sections visible, tab bar jumps to a section
+     6b. Desktop: all sections visible, nav jumps to a section
      --------------------------------------------------------- */
   const desktopMQ = window.matchMedia ? window.matchMedia('(min-width:1024px)') : null;
   const isDesktop = () => !!(desktopMQ && desktopMQ.matches);
@@ -7289,7 +7606,7 @@ VAANILA FM — "PRESSED FLOWERS" immersive layer (v19)
     if (!isDesktop()) return;
     const target = $('#roomBody [data-tab="' + name + '"]');
     if (!target) return;
-    const y = target.getBoundingClientRect().top + window.pageYOffset - 74;
+    const y = target.getBoundingClientRect().top + window.pageYOffset - 20;
     try { window.scrollTo({ top: Math.max(0, y), behavior: reduceMotion ? 'auto' : 'smooth' }); }
     catch (e) { window.scrollTo(0, Math.max(0, y)); }
     target.classList.remove('fx-spotlight');
@@ -7319,7 +7636,7 @@ VAANILA FM — "PRESSED FLOWERS" immersive layer (v19)
     else if (data.type === 'vfx-hug') playHug(true);
     else if (data.type === 'vfx-theme' && THEME_COLORS[data.theme]) {
       setSky(data.theme, true); SFX.tune(); fxFlash();
-      fxToast('Your person planted the ' + data.theme + ' garden 🌸');
+      fxToast('Your person set our mood to ' + data.theme + ' ♡');
     } else if (data.type === 'hello' || data.type === 'hello-back') {
       SFX.connect();
     }
@@ -7718,7 +8035,7 @@ VAANILA FM — "PRESSED FLOWERS" immersive layer (v19)
     if (!frame || !frame.url) return;
     // Prefer the app's own Hall of Frames writer: same cyrb53 key, one cache, one render.
     if (bridge && bridge.frames && bridge.frames.add) {
-      try { bridge.frames.add(frame); if (!quiet) { sfx('gift'); hearts(5, '✿'); } return; } catch (e) {}
+      try { bridge.frames.add(frame); if (!quiet) { sfx('gift'); hearts(5, '♡'); } return; } catch (e) {}
     }
     let arr = [];
     try { arr = JSON.parse(localStorage.getItem(HALL_KEY()) || '[]'); if (!Array.isArray(arr)) arr = []; } catch (e) {}
@@ -7741,7 +8058,7 @@ VAANILA FM — "PRESSED FLOWERS" immersive layer (v19)
       const empty = $('#hallEmptyMsg'); if (empty) empty.classList.add('hidden');
       const cnt = $('#hallCount'); if (cnt) cnt.textContent = arr.length + ' framed';
     }
-    if (!quiet) { sfx('gift'); hearts(5, '✿'); }
+    if (!quiet) { sfx('gift'); hearts(5, '♡'); }
   }
   function photoStreak() {
     const set = new Set(S.photo.days || []);
@@ -7975,7 +8292,7 @@ VAANILA FM — "PRESSED FLOWERS" immersive layer (v19)
         b.innerHTML = PETS[k][0] + '<small>' + PETS[k][1] + '</small>';
         b.addEventListener('click', () => {
           S.pet = { type: k, name: PETS[k][1], xp: 0, care: 0, hunger: 70, happy: 70, lastFed: 0, lastPlay: 0, updatedAt: Date.now() };
-          changed(); event('pet'); sfx('gift'); hearts(8, '✿'); toast(PETS[k][0] + ' ' + PETS[k][1] + ' adopted together ♥');
+          changed(); event('pet'); sfx('gift'); hearts(8, '♡'); toast(PETS[k][0] + ' ' + PETS[k][1] + ' adopted together ♥');
         });
         row.appendChild(b);
       });
@@ -8023,7 +8340,7 @@ VAANILA FM — "PRESSED FLOWERS" immersive layer (v19)
     p.care = (p.care || 0) + 1;
     if (kind === 'feed') p.lastFed = Date.now(); else p.lastPlay = Date.now();
     p.updatedAt = Date.now();
-    changed(); sfx(kind === 'feed' ? 'gift' : 'game'); hearts(3, '✿');
+    changed(); sfx(kind === 'feed' ? 'gift' : 'game'); hearts(3, '♡');
     toast((kind === 'feed' ? '🍽 Fed' : '🎾 Played with') + ' ' + (p.name || 'your little one') + ' · level ' + petLevel(p));
   }
 
@@ -8057,7 +8374,7 @@ VAANILA FM — "PRESSED FLOWERS" immersive layer (v19)
     if (!manual && S.reminders.shown[r.id]) return;
     S.reminders.shown[r.id] = 1; save();
     softCard({ icon: '💌', title: 'A gentle reminder', text: '“' + r.text + '” — left with love by ' + (r.by || 'your person') + '.', sound: 'note' });
-    hearts(5, '✿');
+    hearts(5, '♡');
     if (!manual) {
       send({ type: 'v17-reminder-due', id: r.id, from: me() });
       if (!S.reminders.posted[r.id]) { S.reminders.posted[r.id] = 1; save(); postNote('⏰ Gentle reminder: ' + r.text); }
@@ -8101,7 +8418,7 @@ VAANILA FM — "PRESSED FLOWERS" immersive layer (v19)
     if (S.surprise.claimed[d] !== undefined) { toast('Today\'s box is already open ♡'); return; }
     S.surprise.claimed[d] = idx;
     try { if (bridge && bridge.coins && bridge.coins.add) bridge.coins.add(100); } catch (e) {}
-    changed(); event('surprise'); sfx('gift'); hearts(10, '✿');
+    changed(); event('surprise'); sfx('gift'); hearts(10, '♡');
     softCard({ icon: SURPRISE[idx][0], title: SURPRISE[idx][1], text: 'Today\'s surprise for the two of you — the very same one on both phones · +100 love coins 🪙', sound: 'gift', actions: [{ label: 'With love ♡', primary: true }] });
     if (remoteIdx == null) send({ type: 'v17-surprise', day: d, idx: idx, from: me() });
   }
@@ -8196,7 +8513,7 @@ VAANILA FM — "PRESSED FLOWERS" immersive layer (v19)
         b.disabled = !can;
         b.addEventListener('click', () => {
           it.fulfilled = Date.now(); it.fulfilledBy = me();
-          changed(); event('fulfilled'); sfx('win'); hearts(12, '✿');
+          changed(); event('fulfilled'); sfx('win'); hearts(12, '♡');
           send({ type: 'v17-wish', action: 'fulfilled', id: it.id, by: me(), from: me() });
           postNote('🎁 ' + (it.title || 'A wish') + ' — from your wishlist, gifted with love ♥');
           softCard({ icon: '🎁', title: 'Wish fulfilled ♥', text: (it.title || 'A wish') + ' is on its way. Your person will see "gifted & fulfilled" on their wishlist.', sound: 'gift' });
@@ -8272,11 +8589,11 @@ VAANILA FM — "PRESSED FLOWERS" immersive layer (v19)
           if (it && !it.fulfilled) {
             it.fulfilled = Date.now(); it.fulfilledBy = d.by || d.from;
             softCard({ icon: '🎁', title: 'Your wish was fulfilled ♥', text: it.title + ' — ' + (it.fulfilledBy || 'your person') + ' bought it through your link. From your wishlist, with love.', sound: 'win' });
-            hearts(14, '✿'); event('fulfilled');
+            hearts(14, '♡'); event('fulfilled');
           }
         } else if (a === 'store-gift') {
           softCard({ icon: d.emoji || '🎁', title: 'From your wishlist ♡', text: (d.from || 'Your person') + ' sent you ' + (d.name || 'a gift') + ' — the one you hearted in the store.', sound: 'gift' });
-          hearts(10, '✿');
+          hearts(10, '♡');
         }
         changed(false); renderWish();
         break;
@@ -8545,6 +8862,271 @@ VAANILA FM — "PRESSED FLOWERS" immersive layer (v19)
     setInterval(() => { if (ready) { checkReminders(); renderCountdowns(); } }, 15000);
     setInterval(() => { if (ready && connected()) sync(); }, 60000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden && ready) { checkReminders(); checkMailbox(); sync(); renderAll(); } });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+
+</script>
+<script>
+/* ============================================================
+   VAANILA FM — "DUO" shell (new UI + information architecture)
+   A couple dashboard, grouped station navigation and a rail/dock
+   layout shell. It drives the app's existing tab / segment buttons
+   so every feature keeps working exactly as before.
+   ============================================================ */
+(function () {
+  'use strict';
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.prototype.slice.call((r || document).querySelectorAll(s));
+  const body = document.body, roomBody = $('#roomBody');
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const txt = (s, d) => { const e = $(s); return e && e.textContent ? e.textContent.trim() : (d || ''); };
+  const sfx = (k) => { try { const b = window.VaanilaFXBridge; if (b && b.sfx) b.sfx(k); } catch (e) {} };
+
+  /* -------------------------------------------------------------- map of the station */
+  const GROUPS = [
+    { title: 'Tonight', items: [
+      { id: 'talk', ico: '🎙', label: 'Voice', tab: 'talk', target: '.voice-panel' },
+      { id: 'chat', ico: '💬', label: 'Chat', tab: 'chat', target: '.chat-panel' },
+      { id: 'music', ico: '♫', label: 'Music', tab: 'music', target: '.sound-card' }
+    ] },
+    { title: 'Play', items: [
+      { id: 'draw', ico: '✎', label: 'Draw together', tab: 'play', seg: 'draw', target: '#drawCard' },
+      { id: 'games', ico: '🎲', label: 'Games', tab: 'play', seg: 'games', target: '#gamesCard' },
+      { id: 'frames', ico: '🖼', label: 'Photo-a-Day & Frames', tab: 'play', seg: 'frames', target: '#hallCard' },
+      { id: 'watch', ico: '🍿', label: 'Watch Together', tab: 'play', seg: 'watch', target: '#v17WatchCard' }
+    ] },
+    { title: 'Keepsakes', items: [
+      { id: 'gifts', ico: '🎁', label: 'Gifts & Surprise Box', tab: 'gifts', giftseg: 'store', target: '.gifts-card' },
+      { id: 'wish', ico: '♡', label: 'Wishlist', tab: 'gifts', giftseg: 'wishlist', target: '#v17WishPane' },
+      { id: 'notes', ico: '💌', label: 'Miss-you notes', tab: 'notes', target: '.miss-panel' },
+      { id: 'letters', ico: '✉', label: 'Sealed letters & jar', tab: 'us', target: '.vault-card' }
+    ] },
+    { title: 'Us', items: [
+      { id: 'story', ico: '📖', label: 'Our Story', tab: 'us', target: '#v17StoryCard' },
+      { id: 'pet', ico: '🐶', label: 'Our Little Pet', tab: 'us', target: '#v17PetCard' },
+      { id: 'counts', ico: '⏳', label: 'Countdowns', tab: 'us', target: '#v17CountdownCard' },
+      { id: 'reminders', ico: '⏰', label: 'Gentle Reminders', tab: 'us', target: '#v17ReminderCard' },
+      { id: 'together', ico: '☾', label: 'Day counter & poster', tab: 'us', target: '.together-card' }
+    ] }
+  ];
+  const ALL = GROUPS.reduce((a, g) => a.concat(g.items), []);
+  const byId = (id) => ALL.filter((i) => i.id === id)[0];
+  const groupOf = (id) => GROUPS.filter((g) => g.items.some((i) => i.id === id))[0];
+
+  const DOCK = [
+    { id: 'home', ico: '♡', label: 'Home' },
+    { id: 'talk', ico: '🎙', label: 'Voice' },
+    { id: 'chat', ico: '💬', label: 'Chat' },
+    { id: 'play', ico: '🎲', label: 'Play', sheet: 'Play' },
+    { id: 'more', ico: '☰', label: 'More', sheet: 'all' }
+  ];
+
+  let activeId = 'talk', rail = null, dock = null, sheet = null, sheetIn = null, home = null, station = null;
+
+  /* -------------------------------------------------------------- shell construction */
+  function navItem(it) {
+    return '<button type="button" class="duo-nav-item" data-duo-id="' + it.id + '">' +
+      '<span class="duo-ico">' + it.ico + '</span><span>' + esc(it.label) + '</span></button>';
+  }
+  function groupHtml(g) {
+    return '<div class="duo-group"><p class="duo-group-title">' + esc(g.title) + '</p>' +
+      g.items.map(navItem).join('') + '</div>';
+  }
+  function buildRail() {
+    rail = document.createElement('aside');
+    rail.className = 'duo-rail'; rail.id = 'duoRail';
+    rail.setAttribute('aria-label', 'Station navigation');
+    rail.innerHTML = '<div class="duo-rail-brand"><span>Our station</span><small>for two</small></div>' +
+      '<button type="button" class="duo-nav-item" data-duo-id="home"><span class="duo-ico">♡</span><span>Home · our little world</span></button>' +
+      GROUPS.map(groupHtml).join('') +
+      '<div class="duo-rail-foot">two hearts,<br>one frequency ♡</div>';
+    body.appendChild(rail);
+  }
+  function buildDock() {
+    dock = document.createElement('nav');
+    dock.className = 'duo-dock'; dock.id = 'duoDock';
+    dock.setAttribute('aria-label', 'Main navigation');
+    dock.innerHTML = DOCK.map((d) => '<button type="button" class="duo-dock-btn" data-duo-id="' + d.id + '">' +
+      '<span class="duo-ico">' + d.ico + '</span><span>' + esc(d.label) + '</span></button>').join('');
+    body.appendChild(dock);
+  }
+  function buildSheet() {
+    sheet = document.createElement('div');
+    sheet.className = 'duo-sheet hidden'; sheet.id = 'duoSheet';
+    sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-modal', 'true');
+    sheet.innerHTML = '<div class="duo-sheet-in" id="duoSheetIn"><div class="duo-sheet-head">' +
+      '<h3 id="duoSheetTitle">Where to?</h3><button type="button" class="duo-sheet-x" id="duoSheetX" aria-label="Close">✕</button></div>' +
+      '<div id="duoSheetGroups"></div></div>';
+    body.appendChild(sheet);
+    sheetIn = $('#duoSheetIn', sheet);
+    $('#duoSheetX', sheet).addEventListener('click', closeSheet);
+    sheet.addEventListener('click', (e) => { if (e.target === sheet) closeSheet(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheet(); });
+  }
+  function openSheet(which) {
+    if (!sheet) return;
+    const groups = which === 'all' ? GROUPS : GROUPS.filter((g) => g.title === which);
+    $('#duoSheetTitle', sheet).textContent = which === 'all' ? 'Everything for two' : which;
+    $('#duoSheetGroups', sheet).innerHTML = groups.map(groupHtml).join('');
+    sheet.classList.remove('hidden');
+    syncNav();
+    sfx('switch');
+  }
+  function closeSheet() { if (sheet) sheet.classList.add('hidden'); }
+
+  const LINK_SVG = '<svg viewBox="0 0 54 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">' +
+    '<path d="M1 7c9-7 16 7 26 0s17 7 26 0"/><path d="M1 13c9-7 16 7 26 0s17 7 26 0" opacity=".45"/>' +
+    '<circle cx="27" cy="10" r="3" fill="currentColor" stroke="none"/></svg>';
+  function buildHome() {
+    if (!roomBody) return;
+    home = document.createElement('section');
+    home.className = 'duo-home'; home.id = 'duoHome';
+    home.setAttribute('aria-label', 'Our little world');
+    home.innerHTML =
+      '<p class="duo-kicker" id="duoKicker">On air · private frequency</p>' +
+      '<h2 class="duo-title">Just us, <em>on air.</em></h2>' +
+      '<p class="duo-lede" id="duoLede">A little station that only the two of you can find.</p>' +
+      '<div class="duo-pair">' +
+        '<div class="duo-person"><span class="duo-avatar" id="duoAvaA">♡</span><div><b id="duoNameA">You</b><small>sky one</small></div></div>' +
+        '<div class="duo-link" aria-hidden="true">' + LINK_SVG + '</div>' +
+        '<div class="duo-person"><span class="duo-avatar" id="duoAvaB">♡</span><div><b id="duoNameB">Waiting…</b><small>sky two</small></div></div>' +
+      '</div>' +
+      '<div class="duo-stats">' +
+        '<div class="duo-stat"><b id="duoDays">1</b><small>days together</small></div>' +
+        '<div class="duo-stat"><b id="duoCoins">0</b><small>love coins</small></div>' +
+        '<div class="duo-stat"><b id="duoStreak">0</b><small>photo streak</small></div>' +
+      '</div>' +
+      '<div class="duo-quick">' +
+        '<button type="button" class="primary" data-duo-action="hug">🤗 Hold to hug</button>' +
+        '<button type="button" data-duo-action="knock">🚪 Knock knock</button>' +
+        '<button type="button" data-duo-action="surprise">🎁 Surprise box</button>' +
+        '<button type="button" data-duo-action="wish">♡ Wishlist</button>' +
+      '</div>' +
+      '<div class="duo-now"><p class="duo-kicker">Today, for the two of us</p>' +
+        '<p class="duo-prompt" id="duoPrompt">“Take a little photo today”</p>' +
+        '<p class="duo-question" id="duoQuestion"></p></div>';
+    roomBody.insertBefore(home, roomBody.firstChild);
+    home.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-duo-action]'); if (!b) return;
+      quick(b.getAttribute('data-duo-action'));
+    });
+  }
+  function buildStation() {
+    const head = $('.site-head'); if (!head) return;
+    station = document.createElement('span');
+    station.className = 'duo-station'; station.id = 'duoStation';
+    station.innerHTML = '<b id="duoStationFreq">— —</b> MHz <span>·</span> <span id="duoStationDay">day 1</span>';
+    const dockEl = $('.fx-dock', head);
+    if (dockEl) head.insertBefore(station, dockEl); else head.appendChild(station);
+  }
+
+  /* -------------------------------------------------------------- navigation */
+  function syncNav() {
+    $$('.duo-nav-item,.duo-dock-btn').forEach((b) => b.classList.toggle('active', b.dataset.duoId === activeId));
+  }
+  function spotlight(sel) {
+    const el = $(sel); if (!el) return;
+    try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+    el.classList.remove('duo-spot'); void el.offsetWidth; el.classList.add('duo-spot');
+    setTimeout(() => el.classList.remove('duo-spot'), 1400);
+  }
+  function clickTab(tab) { const b = $('.tab-btn[data-goto="' + tab + '"]'); if (b) b.click(); }
+  function clickSeg(seg) { const b = $('#playSeg [data-seg="' + seg + '"]'); if (b) b.click(); }
+  function clickGiftSeg(seg) { const b = $('#giftSeg [data-giftseg="' + seg + '"]'); if (b) b.click(); }
+  function go(item) {
+    if (!item) return;
+    activeId = item.id; syncNav(); closeSheet(); sfx('switch');
+    if (item.tab) clickTab(item.tab);
+    if (item.seg) clickSeg(item.seg);
+    if (item.giftseg) clickGiftSeg(item.giftseg);
+    setTimeout(() => spotlight(item.target), 80);
+  }
+  function goHome() {
+    activeId = 'home'; syncNav(); closeSheet(); sfx('switch');
+    if (roomBody) roomBody.dataset.activeTab = 'home';
+    $$('.tab-btn').forEach((b) => b.classList.remove('active'));
+    refresh();
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+  }
+  function quick(action) {
+    if (action === 'hug') { go(byId('talk')); setTimeout(() => spotlight('#v17HugBtn'), 260); }
+    else if (action === 'knock') { const b = $('#v17KnockBtn'); if (b) { b.click(); sfx('note'); } }
+    else if (action === 'surprise') {
+      go(byId('gifts'));
+      setTimeout(() => { const b = $('#v17SurpriseBtn'); if (b && !b.disabled) b.click(); else spotlight('#v17Surprise'); }, 260);
+    }
+    else if (action === 'wish') go(byId('wish'));
+  }
+  function onNavClick(e) {
+    const b = e.target.closest('[data-duo-id]'); if (!b) return;
+    const id = b.dataset.duoId;
+    if (id === 'home') return goHome();
+    const d = DOCK.filter((x) => x.id === id)[0];
+    if (d && d.sheet) return openSheet(d.sheet);
+    const item = byId(id);
+    if (item) return go(item);
+    // group shortcuts in the dock fall back to their first destination
+    const g = GROUPS.filter((x) => x.title.toLowerCase() === id)[0];
+    if (g) go(g.items[0]);
+  }
+
+  /* -------------------------------------------------------------- dashboard data */
+  function refresh() {
+    if (!home) return;
+    const a = txt('#meName', 'You'), b = txt('#partnerName', 'Waiting…');
+    const days = txt('#dayCount', '1'), coins = txt('#giftBalance', '0'), streak = txt('#v17Streak', '0');
+    const freq = txt('#roomFreq', txt('#freqPreview', '— —'));
+    const set = (id, v) => { const e = $(id); if (e && v) e.textContent = v; };
+    set('#duoNameA', a); set('#duoNameB', b);
+    set('#duoAvaA', (a || '♡').charAt(0).toUpperCase());
+    set('#duoAvaB', (b || '♡').charAt(0).toUpperCase());
+    set('#duoDays', days); set('#duoCoins', coins); set('#duoStreak', streak);
+    set('#duoStationFreq', freq); set('#duoStationDay', 'day ' + days);
+    set('#duoKicker', 'On air · ' + freq + ' MHz · only us');
+    const prompt = txt('#v17Prompt', ''), q = txt('#dailyQText', '');
+    set('#duoPrompt', prompt || '“Take a little photo today”');
+    set('#duoQuestion', q ? 'Today\'s question — ' + q : '');
+    const live = $('#headerDot') && $('#headerDot').classList.contains('live');
+    const h = new Date().getHours();
+    const greet = h < 12 ? 'Good morning' : (h < 17 ? 'Good afternoon' : 'Good evening');
+    const who = a && a !== 'You' ? a : '';
+    set('#duoLede', greet + (who ? ', ' + who : '') + ' ♡ ' +
+      (live ? 'Connected — day ' + days + ' on our frequency. Everything here belongs to just the two of you.'
+            : 'A little station that only the two of you can find. Tune in together to fill it with life.'));
+  }
+
+  /* -------------------------------------------------------------- boot */
+  function boot() {
+    buildRail(); buildDock(); buildSheet(); buildHome(); buildStation();
+    document.addEventListener('click', (e) => { if (e.target.closest('#duoRail,#duoDock,#duoSheet')) onNavClick(e); });
+    // keep our nav in step when the app changes tabs itself
+    if (roomBody && typeof MutationObserver !== 'undefined') {
+      new MutationObserver(() => {
+        const t = roomBody.dataset.activeTab;
+        if (!t || t === activeId) return;
+        if (t === 'home') return;
+        const match = ALL.filter((i) => i.tab === t)[0];
+        if (match) { activeId = match.id; syncNav(); }
+      }).observe(roomBody, { attributes: true, attributeFilter: ['data-active-tab'] });
+    }
+    // entering the room starts on the couple dashboard
+    if (roomBody) {
+      goHome();
+      let wasHidden = roomBody.classList.contains('hidden');
+      if (typeof MutationObserver !== 'undefined') {
+        new MutationObserver(() => {
+          const hiddenNow = roomBody.classList.contains('hidden');
+          if (wasHidden && !hiddenNow) { refresh(); goHome(); }
+          wasHidden = hiddenNow;
+        }).observe(roomBody, { attributes: true, attributeFilter: ['class'] });
+      }
+    }
+    refresh(); syncNav();
+    setInterval(refresh, 15000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+    window.DuoUI = { go: go, home: goHome, refresh: refresh, sheet: openSheet, close: closeSheet, groups: GROUPS, byId: byId };
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
