@@ -4,8 +4,8 @@
    internet to connect with your person. */
 'use strict';
 
-const CACHE = 'vaanila-fm-v19';
-// v19 is a single self-contained index.html (styles, scripts and art inlined).
+const CACHE = 'vaanila-fm-v20';
+// v20 is a single self-contained index.html (styles, scripts and art inlined).
 const SHELL = [
   './',
   'index.html',

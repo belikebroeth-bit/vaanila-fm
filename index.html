@@ -983,6 +983,135 @@ body.simple .fx-feel-row,body.simple .fx-hug,body.simple .fx-hug-note{display:no
 
 /* no touch ripple / wave: taps stay silent visually */
 
+/* ============================================================
+   FRESH REFRESH v20 — light paper header, compact phone, dense desktop
+   ============================================================ */
+/* 1. light header: the night-sky overlay and dark photo were greying the top of the page */
+.sky::before,.sky::after,.sky-photo{display:none!important}
+.sky{background:transparent}
+.brand .bname{background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:var(--head);color:var(--head)}
+.brand .bsub{color:var(--faint)}
+.header-pill{background:var(--glass2);color:var(--head);border-color:var(--stroke)}
+.hero-copy h1{color:var(--head)}
+.lede,.hero-copy .lede{color:var(--dim)}
+
+/* 2. cream cards instead of navy glass */
+.join-card,.card,.step-row,.sky-panel{background:var(--card);border-color:var(--stroke);box-shadow:var(--shadow)}
+.join-card{position:relative}
+.join-card{background:linear-gradient(160deg,rgba(255,252,249,.96),rgba(253,244,246,.92))}
+.join-card h2,.step-row h3,.card-head h2,.card-head h3,.sky-name{color:var(--head)}
+.join-card .sub,.sub,.step-row p{color:var(--dim)}
+.field{background:rgba(255,255,255,.75);border-color:var(--stroke)}
+.field input{color:var(--head)}
+.tab-bar{background:rgba(255,250,246,.94);border-color:var(--stroke);box-shadow:0 10px 30px rgba(94,54,72,.14),inset 0 1px 0 rgba(255,255,255,.9)}
+.tab-btn{color:var(--dim)}
+.tab-btn:hover{color:var(--head);background:rgba(255,255,255,.9)}
+.tab-btn.active{color:#fffaf6}
+.feature-sheet{background:rgba(255,250,246,.98);border-color:var(--stroke)}
+.card:hover{box-shadow:var(--shadow);border-color:var(--stroke2)}
+.fx-feature{background:rgba(255,255,255,.8)}
+.fx-feel{background:rgba(255,255,255,.7)}
+.fx-signal{background:rgba(255,255,255,.6)}
+.room-foot{color:var(--faint)}
+
+/* 3. phone (compact): tighter spacing, smaller hero, more of the room on screen */
+@media(max-width:640px){
+  .site-head{padding:6px 10px;min-height:48px;gap:8px}
+  .logo-mark{width:30px;height:30px}
+  .brand .bname{font-size:16px}
+  .brand .bsub{font-size:6.5px;margin-top:2px}
+  .hero-copy{padding:12px 14px 0}
+  .eyebrow{margin-bottom:6px;gap:8px}
+  .eyebrow::before,.eyebrow::after{width:18px}
+  .hero-copy h1{font-size:30px;line-height:1.08}
+  .hero-copy .lede{font-size:12.5px;line-height:1.5;margin-top:8px;max-width:none}
+  .dial-bar{height:42px;margin:12px 10px 0}
+  .dial-bar::after{top:26px}
+  .dial-ticks{top:8px;height:18px}
+  .page-body,.room-body{padding-left:10px;padding-right:10px}
+  .join-card{padding:14px 13px;margin-top:10px;border-radius:18px}
+  .join-card::after{display:none}
+  .join-card h2{font-size:20px}
+  .join-card h2::after{margin-top:5px;width:44px}
+  .join-card .sub{margin-top:6px;font-size:11.5px;line-height:1.5}
+  .field{padding:0 6px 0 11px;border-radius:12px}
+  .field input{padding:9px 0;font-size:14px}
+  .join-card .field + .field,.join-card .field-group + .field-group{margin-top:8px}
+  .btn-tune{margin-top:12px;padding:12px 14px;font-size:14.5px;border-radius:14px}
+  .join-fine{margin-top:7px;font-size:10px}
+  .steps{margin-top:12px}
+  .steps-grid{gap:7px}
+  .step-row{padding:9px 11px;gap:10px;border-radius:13px}
+  .step-row .roman{font-size:16px;width:22px}
+  .step-row h3{font-size:14px;margin-bottom:1px}
+  .step-row p{font-size:11px;line-height:1.45}
+  .fx-features{margin:10px 0 0;gap:6px}
+  .fx-feature{padding:6px 10px;font-size:10.5px;gap:6px}
+  .fx-feature b{font-size:13px}
+  .card{padding:11px 11px;border-radius:18px}
+  .card-head{margin-bottom:7px}
+  .card-head h2{font-size:17px}
+  .room-grid,.together-grid{gap:8px;margin-top:8px}
+  .room-body{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+  .room-body>.room-foot{padding:12px 6px 6px}
+  .sub,.miss-sub{font-size:11.5px;margin-top:4px;line-height:1.5}
+  .fx-signal{padding:8px;margin-bottom:8px}
+  .chat-panel{padding:10px}
+  .chat-log{gap:8px}
+  .tab-bar{bottom:calc(6px + env(safe-area-inset-bottom));padding:4px;border-radius:18px;width:calc(100vw - 16px)}
+  .tab-btn{min-height:40px;gap:2px}
+  .credits{padding:16px 14px 28px}
+  .fx-dock-btn{width:32px;height:32px;font-size:14px}
+}
+
+/* 4. desktop (dense): more cards per screen, tighter gaps, narrower chat/gift tiles */
+@media(min-width:1024px){
+  .page-body,.room-body{max-width:1120px;gap:14px 18px}
+  .page-body{gap:14px 18px}
+  .room-body{gap:14px}
+  .hero-copy{padding-top:30px}
+  .hero-copy h1{font-size:clamp(40px,4.4vw,56px)}
+  .hero-copy .lede{font-size:13.5px;margin-top:10px}
+  .dial-bar{max-width:580px;height:50px;margin-top:16px}
+  .page-body>.join-card{margin-top:14px;padding:22px 24px}
+  .page-body>.steps{margin-top:14px}
+  .page-body>.fx-features-label{margin-top:8px}
+  .join-card h2{font-size:24px}
+  .join-card .sub{margin-top:6px}
+  .join-card::after{font-size:14px;top:8px;right:12px}
+  .steps-grid{gap:8px}
+  .step-row{padding:10px 14px}
+  .step-row h3{font-size:14.5px}
+  .step-row p{font-size:11.5px;line-height:1.5}
+  .room-grid,.together-grid{gap:14px}
+  .room-body>.room-grid,.room-body>.together-grid{margin-top:0}
+  .card{padding:14px 16px;border-radius:18px}
+  .card-head{margin-bottom:8px}
+  .card-head h2{font-size:18px}
+  .sky-stack{gap:8px}
+  .sky-panel{padding:10px 12px}
+  .sky-name{font-size:18px}
+  .fx-signal{padding:10px 12px;margin-bottom:10px}
+  .fx-orb{width:60px;height:60px}
+  .fx-signal-title{font-size:15px}
+  .fx-feel{padding:8px 4px}
+  .fx-features{margin-top:12px}
+  .board-wrap{height:min(26dvh,240px)}
+  .gift-grid,.gift-shelf{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:7px}
+  .hall-grid{grid-template-columns:repeat(4,1fr);gap:7px}
+  .chat-log{height:300px;max-height:300px;gap:8px}
+  .chat-panel{padding:12px}
+  .tab-btn{min-height:38px}
+  .room-foot{padding:14px 10px 20px}
+  .credits{padding:22px 20px 34px}
+}
+@media(min-width:1440px){
+  .page-body,.room-body{max-width:1240px}
+  .card{padding:16px 18px}
+  .room-grid,.together-grid,.room-body{gap:16px}
+  .page-body{gap:16px 20px}
+}
+
 </style>
 </head>
 <body>
