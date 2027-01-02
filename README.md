@@ -69,6 +69,43 @@ The **Home** dashboard shows days on air, your person, coins, games played,
 photo streak and keepsake count, with one-tap hug, knock, surprise, wishlist
 and game actions.
 
+### ♧ Accounts & our profile
+
+The lobby now offers three ways in: **Guest**, **Create account** and
+**My account**. An account is a local handle (plus an optional display
+picture and a couple name) kept in this browser; it is shared with your person
+over the private peer link so their profile can show yours. There is **no
+server, password, email verification or public account** — see
+"Privacy & limits". Switch between saved accounts and guest any time from the
+profile.
+
+**Our profile** is laid out like a familiar photo-feed profile, but only the
+two of you can see it:
+
+- A circular **display picture for us** (upload a couple photo), my own
+  picture, `@handle`, our couple name, bio, city, anniversary and status.
+- Stats (posts, songs, links, days together), story **highlights** and five
+  tabs: posts, videos, songs, links and saved.
+- A three-column grid of **posts**: photos, little notes, our songs, YouTube
+  videos, X posts and Instagram reels. Links are auto-detected from their URL.
+- Each post opens with its media/embed, caption, likes, comments, save and
+  delete; an "Edit profile" sheet handles every detail, and "Share profile"
+  shows the QR invite.
+
+### 💬 The chat system
+
+- **Delete for me** (local hidden list) and **delete for everyone** (synced
+  tombstone patch), **edit** with an "edited" label, **emoji reactions** with
+  quick-tap chips and double-tap ♥, **replies** via the ⋯ menu or by
+  **dragging a message sideways**.
+- **Chat themes**: five presets (Notebook, Midnight, Rose, Sage, Fountain pen)
+  plus a full custom studio — wallpaper colour, both bubble colours, accent,
+  handwriting, paper pattern (ruled / dotted / grid / plain), spacing and a
+  **custom wallpaper picture**. Themes sync to your person.
+- Extras added along the way: message search, pinned message banner, copy,
+  message info, seen ticks, clear-chat-for-me, typing indicator, stickers,
+  photos and voice notes.
+
 ### Ten little things for two
 
 Hold-to-hug (12s cap) · knock on the door · photo-a-day with a streak ·
@@ -120,14 +157,16 @@ layered patches:
    defaulted/merged schema, append-only shared lists with id-based merging,
    tombstones for deletions, and a `snapshot()` for late joiners.
 2. **Utilities** — Web Audio sound effects and soundscapes, haptics, toasts,
-   hearts, modals.
+   hearts, modals. Shared lists now include `posts`.
 3. **Theme & shell** — four pen colours, grouped rail, dock, sheet, and a
    single `go(pane)` router with one renderer per pane.
 4. **Message bus** — `send(type, payload)` / `handleRemote(message)` with a
-   small typed protocol (`item`, `del`, `pen`, `hug`, `knock`, `chat` typing,
+   small typed protocol (`item`, `del`, `pen`, `hug`, `knock`, `typing`,
    `draw`, `music`, `watch`, `scape`, `gift`, `surprise`, `game`, `board`,
-   `petstate`, `state`, `hello`, `ping`/`pong`). Every handler validates its
-   payload; unknown types are ignored.
+   `petstate`, `profile`, `couple`, `chattheme`, `state`, `hello`,
+   `ping`/`pong`). Every handler validates its payload; unknown types are
+   ignored. Shared objects (`couple`, `chatTheme`) carry an `updated`
+   timestamp so the newer edit wins, never an empty late-join snapshot.
 5. **Peer link** — one PeerJS peer per key (`vfm2-<hash>`); the second phone
    falls back to a random id and connects to the host, with automatic retries,
    presence pings, snapshot resync and a WebRTC voice call.
@@ -137,7 +176,8 @@ layered patches:
 Everything shared is an append-only item with an id and timestamp; the two
 phones converge by merging ids, so a dropped message is repaired by the next
 `hello` snapshot. Local-only data (favourites, play counts, coins, reminders,
-pen preference) stays on that device.
+pen preference, your account and messages hidden "for me") stays on that
+device.
 
 ## 🔒 Privacy & limits
 
@@ -146,8 +186,12 @@ pen preference) stays on that device.
 - Offline **miss-you notes** are stored on the optional mailbox server, keyed
   by a hash of your secret key, and expire after 7 days. Anyone who knows the
   key could read those notes; don't put sensitive information there.
-- The page is a **static site**: there is no login, no database of couples,
-  and no purchase callback. Wishlist fulfilment is giver-confirmed.
+- The page is a **static site**: "accounts" are local profiles in this
+  browser, not authenticated server accounts. There is no login service, no
+  database of couples and no purchase callback; display pictures are stored as
+  small images on your device and sent to your person peer-to-peer. Wishlist
+  fulfilment is giver-confirmed. Posts and links are only visible to the two
+  phones on the same key.
 - Soundscapes, haptics and push notifications depend on browser support and
   permissions; they are optional enhancements, never required to use the app.
 
@@ -162,9 +206,11 @@ changes. `manifest.webmanifest` makes it installable on a phone.
 ## ✅ Checks
 
 The rebuilt app was validated with `node --check` on every inlined script,
-css-tree parsing of the single stylesheet, a 155-check jsdom harness covering
-every station and interaction, a 19-check two-device sync simulation on a fake
-PeerJS cloud, duplicate-id / nested-button audits and a live HTTP check. No
+css-tree parsing of the single stylesheet, a 157-check core jsdom harness
+covering every station and interaction, a 78-check accounts/profile/chat
+harness and a 27-check two-device sync simulation on a fake PeerJS cloud
+(including profile, posts, themes and message edits/deletes), duplicate-id /
+nested-button audits and a live HTTP check. No
 real-device voice call or real-browser media test is included in those checks.
 
 ## Files
