@@ -26,13 +26,33 @@ The first person to join becomes the host sky; the second person joins them.
 
 > இரண்டு வானம், ஒரே அலைவரிசை — *Two skies, one wave.*
 
-## ♡ What's new — the **DUO** UI
+## ✎ Now: a hand-drawn notebook for two
 
-A **complete new UI and information architecture**, built to feel like a
-little station that belongs to just the two of you: warm paper, ink typography,
-rose-copper accents, gold foil, a twin-line "one frequency" motif and a real
-app shell. No florals, no aurora ribbons, no touch wave. First-class on
-**phone and desktop**.
+The UI is now a **doodle / scrapbook skin** — playful, hand-drawn and made for
+couples, without losing the DUO navigation shell underneath.
+
+- **Ruled notebook paper** — faint blue lines, a red margin line, dot grid and
+  a dashed doodle rule across the background.
+- **Ink outlines everywhere** — 1.8px hand-drawn borders, wobbly asymmetric
+  corners, a second dashed inner line, and a small offset "sketch" shadow on
+  cards, tiles, sheets, inputs and the dashboard.
+- **Handwriting & scribbles** — Kalam headings, buttons, nav items and labels;
+  squiggly pen underlines under headings, a doodle arrow under the hero, a
+  hand-drawn heart in the corner of the dashboard and on the station rail.
+- **Scrapbook details** — washi tape strips on the dashboard and soft cards,
+  slightly rotated polaroid name tiles, sticky-note stat cards, highlighter
+  swipes on group titles and the active nav item, dashed rail border.
+- **Four pen colours** — Coral, Sunset, Sage and Violet ink (♡ in the header)
+  still sync to both phones when tuned in together.
+- Still **no touch wave/ripple**, no petals, no aurora, no glass blur; simple
+  mode, reduced motion and the phone/tablet/desktop layouts are preserved, as
+  are all sound effects, animations and haptics.
+
+## ♡ The **DUO** shell (architecture)
+
+A **rebuilt information architecture**, still in place under the doodle
+skin above: a couple dashboard, grouped navigation and a real app shell.
+First-class on **phone and desktop**.
 
 - **Our little world** — a couple dashboard when you tune in: both names joined
   by a twin-wave line, days together, love coins, photo streak, a time-of-day
@@ -45,11 +65,10 @@ app shell. No florals, no aurora ribbons, no touch wave. First-class on
   Sealed letters) and *Us* (Story, Pet, Countdowns, Reminders, Day counter).
   Every destination drives the existing tab/segment controls and scrolls to
   the right section, so no feature was lost.
-- **Editorial keepsake design** — Cormorant Garamond display type with DM Sans
-  UI text, cream `#f8f5f0` paper, solid `#fffdfa` cards with hairline ink
-  borders, 16px corners, quiet shadows, uppercase mono micro-labels and faint
-  signal rings instead of drifting petals or glass blur.
-- **Four shared moods** — Rosewood, Sunset, Olive and Dusk (♡ in the header).
+- **Superseded visual skin** — the original editorial keepsake look
+  (Cormorant Garamond, cream paper, hairline borders) has been replaced by the
+  hand-drawn notebook skin described above; the structure it introduced stays.
+- **Four pen colours** — Coral, Sunset, Sage and Violet ink (♡ in the header).
   They change on **both** screens when you're tuned in together.
 - **Sound effects everywhere** — the procedural Web Audio engine is unchanged:
   dial static, tuning chime, tap, tab switch, message sent/received,
