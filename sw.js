@@ -4,9 +4,9 @@
    internet to connect with your person. */
 'use strict';
 
-const CACHE = 'vaanila-fm-liquid-dock';
+const CACHE = 'vaanila-fm-music-stories';
 // Still a single self-contained index.html (styles, scripts and art inlined);
-// bumped so the liquid-glass dock reaches installed home-screen copies.
+// bumped so the music controls, chat DP and stories reach installed copies.
 const SHELL = [
   './',
   'index.html',
