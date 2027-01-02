@@ -4,9 +4,9 @@
    internet to connect with your person. */
 'use strict';
 
-const CACHE = 'vaanila-fm-shared-clock';
+const CACHE = 'vaanila-fm-doodle-v1';
 // Still a single self-contained index.html (styles, scripts and art inlined);
-// bumped so the shared playback clock reaches installed copies.
+// bumped for the "signal" UI rework so installed phones pick it up.
 const SHELL = [
   './',
   'index.html',
