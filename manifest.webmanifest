@@ -1,12 +1,12 @@
 {
-  "name": "Vaanila FM — two hearts, one frequency",
+  "name": "Vaanila FM — A fresh notebook for two",
   "short_name": "Vaanila FM",
-  "description": "A private little radio for two. One secret key, live voice and text, shared music scenes, duels and board games, gifts, letters and keepsakes — all peer to peer, no server in between.",
+  "description": "A hand-drawn notebook for two. One secret key, live voice and text, a couple dashboard, four shared pen colours, accounts and a couple profile, chat themes, synced music scenes, stories and notes, sound effects, 15 playable two-player duels, gifts, letters, daily rituals and a real-store wishlist.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#fffdf8",
-  "theme_color": "#fffdf8",
+  "background_color": "#fbf7ee",
+  "theme_color": "#fbf7ee",
   "icons": [
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
