@@ -4,9 +4,9 @@
    internet to connect with your person. */
 'use strict';
 
-const CACHE = 'vaanila-fm-music-stories';
+const CACHE = 'vaanila-fm-leave-chat';
 // Still a single self-contained index.html (styles, scripts and art inlined);
-// bumped so the music controls, chat DP and stories reach installed copies.
+// bumped so the leave-chat confirmation reaches installed copies.
 const SHELL = [
   './',
   'index.html',

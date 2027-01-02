@@ -113,6 +113,13 @@ two of you can see it:
 - A **display picture header** at the top of the chat box: your person's DP,
   name and presence, with a **Profile** button that opens a partner-profile
   sheet (handle, bio, city, status, a shortcut to our profile and their stories).
+- **Leaving the chat is a choice**: switching tabs, a dashboard shortcut, the
+  Leave button or the phone/browser **back button** opens a gentle
+  "Are you sure you want to leave the chat?" sheet with **Stay in chat ♡** as
+  the default focus. Escape and the back button dismiss it; only **Leave chat**
+  confirms. An accidental back tap gets its own wording — "An accidental back
+  tap? Are you sure you want to leave the chat like that?" — and the history
+  entry is restored so you stay put until you decide. Messages are never lost.
 - Extras added along the way: message search, pinned message banner, copy,
   message info, seen ticks, clear-chat-for-me, typing indicator, stickers,
   photos and voice notes.
@@ -232,8 +239,9 @@ changes. `manifest.webmanifest` makes it installable on a phone.
 
 The rebuilt app was validated with `node --check` on every inlined script,
 css-tree parsing of the single stylesheet, a 168-check core jsdom harness
-covering every station and interaction, a 78-check accounts/profile/chat
-harness, a 46-check music/chat-DP/wallpaper/stories harness and a 33-check
+covering every station and interaction, a 79-check accounts/profile/chat
+harness, a 47-check music/chat-DP/wallpaper/stories harness, a 34-check
+leave-chat/back-button harness (real history stack in jsdom) and a 33-check
 two-device sync simulation on a fake PeerJS cloud (including music scenes,
 play/pause, volume, stories, notes, profile, posts, themes and message
 edits/deletes), duplicate-id / nested-button audits and a live HTTP check. No

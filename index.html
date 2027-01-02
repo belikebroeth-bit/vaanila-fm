@@ -1090,6 +1090,23 @@ body.simple .dock{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
   .story-media{min-height:210px}
 }
 
+
+/* ============================================================
+   21 · LEAVE-CHAT CONFIRMATION
+   ============================================================ */
+.leave-chat-box{text-align:center}
+.leave-chat-ico{
+  width:64px;height:64px;margin:2px auto 12px;display:grid;place-items:center;font-size:29px;
+  border:2px dashed var(--line);border-radius:50%;background:var(--card-2);
+  box-shadow:3px 3px 0 rgba(43,57,71,.1);transform:rotate(-6deg);
+}
+.leave-chat-box h3{font-family:var(--hand);font-size:27px;margin-bottom:4px}
+.leave-chat-box .hint{margin:0 auto 16px;max-width:38ch;line-height:1.5}
+.leave-chat-box .btn-row{justify-content:center}
+.leave-chat-box #mStay{border-color:var(--accent);color:var(--accent)}
+.leave-chat-box #mLeaveYes:focus-visible,.leave-chat-box #mStay:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media(max-width:360px){.leave-chat-box .btn-row{flex-direction:column}}
+
 </style>
 </head>
 <body data-pen="blush">
@@ -1828,10 +1845,11 @@ function hearts(n) {
     l.appendChild(s); setTimeout(() => s.remove(), 2500);
   }
 }
+function closeModal() { const root = $('#modalRoot'); if (root) root.innerHTML = ''; }
 function openModal(html, mount) {
   const root = $('#modalRoot'); if (!root) return;
   root.innerHTML = '<div class="modal"><div class="modal-in">' + html + '</div></div>';
-  const close = () => { root.innerHTML = ''; };
+  const close = () => { closeModal(); };
   $('.modal', root).addEventListener('click', e => { if (e.target.classList.contains('modal') || e.target.closest('[data-close]')) close(); });
   const handler = e => { if (e.key === 'Escape') { close(); document.removeEventListener('keydown', handler); } };
   document.removeEventListener('keydown', handler); document.addEventListener('keydown', handler);
@@ -1841,6 +1859,62 @@ function openModal(html, mount) {
 const confirmBox = (msg, onYes) => openModal('<h3>' + esc(msg) + '</h3><div class="btn-row"><button class="btn ghost" data-close>Not now</button><button class="btn primary" id="mYes">Yes ♡</button></div>', (box, close) => {
   $('#mYes', box).addEventListener('click', () => { close(); onYes(); });
 });
+
+/* ------------------------------------- 3b. leave-chat confirmation + back guard */
+/* Leaving our chat should be a choice, not an accidental thumb tap. Both an
+   in-app tab switch and the phone/browser back button go through this sheet. */
+let histQuiet = false;       // true while we are replaying a history entry
+let chatBackOK = false;      // true once a back-triggered leave is confirmed
+function inChatNow() {
+  const room = $('#room');
+  return curPane === 'chat' && !!S.key && !!room && !room.classList.contains('hidden');
+}
+function leaveChatBox(onYes, fine) {
+  return openModal(
+    '<div class="leave-chat-box" role="dialog" aria-modal="true" aria-labelledby="leaveChatTitle"><div class="leave-chat-ico">💬</div>' +
+    '<h3 id="leaveChatTitle">Leave our chat?</h3>' +
+    '<p class="hint">' + esc(fine || 'Are you sure you want to leave the chat? Your messages stay right here.') + '</p>' +
+    '<div class="btn-row"><button type="button" class="btn ghost" data-close id="mStay">Stay in chat ♡</button>' +
+    '<button type="button" class="btn primary" id="mLeaveYes">Leave chat</button></div></div>',
+    (box, close) => {
+      const yes = $('#mLeaveYes', box);
+      if (yes) yes.addEventListener('click', () => { close(); onYes(); });
+      const stay = $('#mStay', box);
+      if (stay) { try { stay.focus({ preventScroll: true }); } catch (e) {} }
+    });
+}
+function pushPane(pane) {
+  try { history.pushState({ vfmPane: pane }, '', location.href); } catch (e) { /* no history API */ }
+}
+function replacePane(pane) {
+  try { history.replaceState({ vfmPane: pane }, '', location.href); } catch (e) { /* no history API */ }
+}
+function backToPane(target) {
+  histQuiet = true;
+  try { if (target === 'lobby') goLobby(); else go(target, true, true); }
+  finally { histQuiet = false; }
+}
+function wireBackGuard() {
+  replacePane('lobby');
+  window.addEventListener('popstate', e => {
+    const target = (e.state && e.state.vfmPane) || 'lobby';
+    if (chatBackOK) { chatBackOK = false; backToPane(target); return; }
+    if (inChatNow() && target !== 'chat') {
+      const root = $('#modalRoot');
+      if (root && root.firstElementChild) { closeModal(); pushPane('chat'); return; }
+      /* Put the chat entry back so the stack matches what the user sees. */
+      pushPane('chat');
+      leaveChatBox(() => {
+        chatBackOK = true;
+        const done = () => { if (!chatBackOK) return; chatBackOK = false; backToPane(target); };
+        try { history.back(); } catch (err) { done(); return; }
+        setTimeout(done, 200); // fallback when the platform never fires popstate
+      }, 'An accidental back tap? Are you sure you want to leave the chat like that? Your messages stay right here.');
+      return;
+    }
+    backToPane(target);
+  });
+}
 
 /* ---------------------------------------------------------- 4. theme + shell */
 const PENS = ['blush', 'peony', 'sage', 'violet'];
@@ -1883,10 +1957,16 @@ function closeSheet() { $('#sheet').classList.add('hidden'); $('#sheetBack').cla
 function openSheet() { $('#sheet').classList.remove('hidden'); $('#sheetBack').classList.remove('hidden'); sfx('switch'); }
 const RENDER = {};
 let curPane = 'home';
-function go(pane, quiet) {
+function go(pane, quiet, force) {
   if (!NAMES[pane] && pane !== 'home') return;
   if (!S.key) { toast('Write our secret key first ♡'); return; }
-  closeSheet(); curPane = pane;
+  if (!force && pane !== 'chat' && inChatNow()) {
+    leaveChatBox(() => go(pane, quiet, true));
+    return;
+  }
+  closeSheet();
+  const changed = curPane !== pane;
+  curPane = pane;
   $('#lobby').classList.add('hidden'); $('#room').classList.remove('hidden');
   $$('.pane').forEach(p => p.classList.toggle('on', p.dataset.pane === pane));
   $$('[data-go]').forEach(b => b.classList.toggle('on', b.dataset.go === pane));
@@ -1897,6 +1977,7 @@ function go(pane, quiet) {
   if (!quiet) sfx('switch');
   if (typeof RENDER[pane] === 'function') RENDER[pane]();
   renderDash(); renderCoins();
+  if (changed && !histQuiet) pushPane(pane);
   setTimeout(() => { const el = $('.pane.on .card'); if (el) { el.classList.add('spot'); setTimeout(() => el.classList.remove('spot'), 1100); } }, 60);
 }
 function goLobby() {
@@ -2137,9 +2218,12 @@ function joinRoom() {
   sfx('tune'); toast('📻 Tuned in to ' + key);
 }
 function leaveRoom() {
-  confirmBox('Leave this station? Your notebook stays on this device.', () => {
-    peerClose(); goLobby(); sfx('switch');
-  });
+  const leave = () => { peerClose(); goLobby(); sfx('switch'); };
+  if (inChatNow()) {
+    leaveChatBox(leave, 'Are you sure you want to leave the chat like that? Your notebook and messages stay on this device.');
+    return;
+  }
+  confirmBox('Leave this station? Your notebook stays on this device.', leave);
 }
 
   const DECKS = {
@@ -4274,7 +4358,7 @@ function wireGlobal() {
 }
 function boot() {
   loadState(); applyPrefs(); buildShell();
-  wireGlobal(); wireTalk(); wireChat(); wireMusic(); wireBoard(); wireFrames(); wireGifts(); wireSurprise();
+  wireGlobal(); wireBackGuard(); wireTalk(); wireChat(); wireMusic(); wireBoard(); wireFrames(); wireGifts(); wireSurprise();
   wireWish(); wireGames(); wireBoardGames(); wireNotes(); wireKeepsakes(); wireCounts(); wirePet(); wireReminders(); wireExtras();
   wireProfile(); wireChatExtras(); wireStories(); renderSavedAccounts();
   $('#nameInput').value = S.name || ''; $('#keyInput').value = S.key || '';
