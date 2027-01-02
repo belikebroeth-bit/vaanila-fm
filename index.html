@@ -1090,6 +1090,13 @@ body.simple .dock{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
   .story-media{min-height:210px}
 }
 
+/* shared playback clock */
+.music-time{
+  font-family:var(--mono);font-size:11px;letter-spacing:.04em;padding:3px 8px;
+  border:1.5px dashed var(--line);border-radius:99px;background:var(--card-2);color:var(--ink-2);
+}
+.spotify-host iframe{width:100%;border:0;border-radius:12px}
+
 
 /* ============================================================
    21 · LEAVE-STATION CONFIRMATION
@@ -1488,6 +1495,7 @@ body.arcade-playing .dock,body.arcade-playing .topbar{display:none}
               <button class="btn small primary" id="musicPlay" type="button" disabled>▶ Play</button>
               <button class="btn small" id="musicSync" type="button">⇄ Sync our scene</button>
               <a class="btn small hidden" id="musicOpen" href="#" target="_blank" rel="noopener noreferrer">Open ↗</a>
+              <span class="music-time" id="musicTime" aria-label="Playback position">0:00</span>
               <label class="music-vol" for="musicVol">🔊 <input type="range" id="musicVol" min="0" max="100" value="80"><span id="musicVolVal">80%</span></label>
             </div>
             <p class="hint" id="musicStatus" style="margin-top:8px">Pick a link above — YouTube, Vimeo, Spotify, Instagram reel, X video or an audio file.</p>
@@ -1816,7 +1824,8 @@ function defaults() {
     fav: [], played: {}, scores: {},
     photo: { streak: 0, lastDay: '' }, surprise: { day: '', idx: -1 },
     pet: { type: 'dog', hunger: 70, happy: 70, xp: 0, ts: 0 },
-    music: { url: '', embed: '', title: '', platform: '', kind: '', control: '', playing: false, volume: 80, updated: 0 },
+    music: { url: '', embed: '', title: '', platform: '', kind: '', control: '', playing: false, volume: 80,
+      pos: 0, at: 0, updated: 0 },
     watch: { url: '', embed: '', updated: 0 }, scape: '',
     boardGame: '', gameRound: 0, removed: [],
     cup: { totals: {}, done: [], plays: 0, updated: 0 },
@@ -2445,6 +2454,7 @@ function compressImage(file, max, cb) {
 on('typing', () => { $('#typing').textContent = esc(partnerName) + ' is writing… ✎'; clearTimeout(typingTimer); typingTimer = setTimeout(() => $('#typing').textContent = '', 1800); });
 on('item', () => { /* core already merged and re-rendered */ });
 
+
 /* ---------------------------------------------------------- 10. music + soundscapes */
 function mediaFor(url) {
   const u = String(url || '').trim();
@@ -2455,69 +2465,256 @@ function mediaFor(url) {
   if ((m = u.match(/vimeo\.com\/(\d{5,})/i)))
     return { kind: 'vimeo', platform: 'Vimeo', control: 'vimeo', embed: 'https://player.vimeo.com/video/' + m[1] + '?api=1' };
   if ((m = u.match(/open\.spotify\.com\/(track|album|playlist|episode)\/([A-Za-z0-9]{10,})/i)))
-    return { kind: 'spotify', platform: 'Spotify', control: 'embed', embed: 'https://open.spotify.com/embed/' + m[1] + '/' + m[2] };
+    return { kind: 'spotify', platform: 'Spotify', control: 'spotify', uri: 'spotify:' + m[1] + ':' + m[2],
+      embed: 'https://open.spotify.com/embed/' + m[1] + '/' + m[2] };
   if ((m = u.match(/instagram\.com\/(?:reel|reels|p|tv)\/([\w-]{4,})/i)))
     return { kind: 'reel', platform: 'Instagram', control: 'embed', embed: 'https://www.instagram.com/' + (u.match(/\/(reel|reels|p|tv)\//i) || ['', 'p'])[1] + '/' + m[1] + '/embed' };
   if ((m = u.match(/(?:x\.com|twitter\.com)\/[\w]+\/status\/(\d{5,})/i)))
     return { kind: 'x', platform: 'X', control: 'embed', embed: 'https://platform.twitter.com/embed/Tweet.html?id=' + m[1] };
   if (/soundcloud\.com\//i.test(u))
-    return { kind: 'soundcloud', platform: 'SoundCloud', control: 'embed', embed: 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(u) };
+    return { kind: 'soundcloud', platform: 'SoundCloud', control: 'soundcloud', embed: 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(u) };
   if (/\.(mp3|ogg|m4a|wav|aac)(\?|#|$)/i.test(u))
     return { kind: 'audio', platform: 'Audio link', control: 'audio', embed: '', src: u };
   return { kind: 'link', platform: 'Link', control: 'link', embed: '' };
 }
 function embedFor(url, kind) { const m = mediaFor(url); return m && m.embed ? m.embed : ''; }
-function musicIframe() {
-  const m = S.music || {}, frame = $('#musicFrame');
-  return frame ? frame : null;
+
+/* A stable player + a shared playback clock.
+   Pause NEVER rebuilds or reloads the embed: the current minute is kept. */
+const MUS = { key: '', ready: false, applied: false, frame: null, audio: null,
+  spotify: null, api: null, queue: [], lastPos: 0, lastCorrect: 0, timer: 0 };
+const MUS_OWN = ['yt', 'vimeo', 'audio', 'soundcloud', 'spotify'];
+const MUS_VOL = ['yt', 'vimeo', 'audio', 'soundcloud'];
+function musicKey(m) { return m.embed || m.url || ''; }
+function musicClock() {
+  const m = S.music || {}, p = Math.max(0, Number(m.pos) || 0);
+  return m.playing ? p + Math.max(0, (Date.now() - (m.at || Date.now())) / 1000) : p;
 }
-function musicApply(a, v) {
-  const m = S.music || {}, frame = $('#musicFrame'), audio = $('#musicAudio');
+function musicPos() { return MUS.lastPos > 0 ? MUS.lastPos : musicClock(); }
+function mmss(s) {
+  const n = Math.max(0, Math.floor(Number(s) || 0));
+  return Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0');
+}
+function musicPost(obj) {
+  const f = MUS.frame;
+  if (!f || !f.contentWindow || !MUS.ready) { if (MUS.queue.length < 16) MUS.queue.push(obj); return false; }
+  try { f.contentWindow.postMessage(JSON.stringify(obj), '*'); return true; } catch (e) { return false; }
+}
+function musicCmd(a, v) {
+  const m = S.music || {};
+  if (m.control === 'spotify') {
+    const c = MUS.spotify;
+    if (!c) { MUS.queue.push({ a: a, v: v }); return; }
+    try {
+      if (a === 'play') c.play();
+      else if (a === 'pause') c.pause();
+      else if (a === 'seek') c.seek(Math.max(0, Number(v) || 0));
+    } catch (e) {}
+    return;
+  }
+  if (m.control === 'audio') {
+    const au = MUS.audio;
+    if (!au) return;
+    try {
+      if (a === 'play') { const p = au.play(); if (p && p.catch) p.catch(() => {}); }
+      else if (a === 'pause') au.pause();
+      else if (a === 'seek') au.currentTime = Math.max(0, Number(v) || 0);
+      else if (a === 'volume') au.volume = clamp(Number(v), 0, 100) / 100;
+    } catch (e) {}
+    return;
+  }
+  if (!MUS.frame) return;
+  const vol = clamp(Number(v), 0, 100);
+  if (m.control === 'yt') {
+    const func = a === 'play' ? 'playVideo' : a === 'pause' ? 'pauseVideo' : a === 'seek' ? 'seekTo' : a === 'volume' ? 'setVolume' : '';
+    if (!func) return;
+    musicPost({ event: 'command', func: func, args: a === 'seek' ? [Math.max(0, Number(v) || 0), true] : a === 'volume' ? [vol] : [] });
+  } else if (m.control === 'vimeo') {
+    const method = a === 'play' ? 'play' : a === 'pause' ? 'pause' : a === 'seek' ? 'setCurrentTime' : a === 'volume' ? 'setVolume' : '';
+    if (!method) return;
+    musicPost({ method: method, value: a === 'seek' ? Math.max(0, Number(v) || 0) : a === 'volume' ? vol / 100 : undefined });
+  } else if (m.control === 'soundcloud') {
+    const method = a === 'play' ? 'play' : a === 'pause' ? 'pause' : a === 'seek' ? 'seekTo' : a === 'volume' ? 'setVolume' : '';
+    if (!method) return;
+    musicPost({ method: method, value: a === 'seek' ? (Math.max(0, Number(v) || 0) * 1000) : a === 'volume' ? vol : undefined });
+  } else if (a === 'play' || a === 'pause') {
+    /* Best effort: some social embeds may honour the generic video command. */
+    musicPost({ event: 'command', func: a === 'play' ? 'playVideo' : 'pauseVideo', args: [] });
+  }
+}
+function musicReady() {
+  MUS.ready = true;
+  const m = S.music || {};
+  if (m.control === 'yt') musicPost({ event: 'listening', channel: 'widget' });
+  if (m.control === 'vimeo') musicPost({ method: 'addEventListener', value: 'timeupdate' });
+  if (m.control === 'soundcloud') musicPost({ method: 'addEventListener', value: 'playProgress' });
+  const q = MUS.queue.slice(); MUS.queue = [];
+  q.forEach(x => { if (!x) return; if (x.a) musicCmd(x.a, x.v); else musicPost(x); });
+  if (MUS.applied) return;
+  MUS.applied = true;
+  musicCmd('volume', m.volume == null ? 80 : m.volume);
+  if (m.playing) { if ((m.pos || 0) > .5) musicCmd('seek', m.pos); musicCmd('play'); }
+  else { if ((m.pos || 0) > .5) musicCmd('seek', m.pos); musicCmd('pause'); }
+}
+function spotifyFallback(m, host) {
+  if (!host || MUS.frame) return;
+  host.innerHTML = '<iframe id="musicSpotifyFrame" src="' + esc(m.embed) + '" title="Spotify player" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
+  MUS.frame = $('#musicSpotifyFrame', host);
+  if (MUS.frame) MUS.frame.addEventListener('load', musicReady);
+  MUS.ready = true; musicReady();
+}
+function spotifyApi(cb) {
+  if (MUS.api) { cb(MUS.api); return; }
+  if (window.SpotifyIframeApi) { MUS.api = window.SpotifyIframeApi; cb(MUS.api); return; }
+  window.onSpotifyIframeApiReady = API => { MUS.api = API; cb(API); };
   try {
-    if (frame && m.control === 'yt') {
-      const func = a === 'pause' ? 'pauseVideo' : a === 'play' ? 'playVideo' : a === 'volume' ? 'setVolume' : '';
-      if (func) frame.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args: a === 'volume' ? [Number(v)] : [] }), '*');
-    }
-    if (frame && m.control === 'vimeo') {
-      const method = a === 'pause' ? 'pause' : a === 'play' ? 'play' : a === 'volume' ? 'setVolume' : '';
-      if (method) frame.contentWindow.postMessage(JSON.stringify({ method, value: a === 'volume' ? Number(v) / 100 : undefined }), '*');
-    }
-    if (audio) {
-      audio.volume = clamp((m.volume == null ? 80 : Number(m.volume)) / 100, 0, 1);
-      if (a === 'play') audio.play().catch(() => {});
-      if (a === 'pause') audio.pause();
-    }
-  } catch (e) { /* embedded players may refuse cross-origin commands */ }
+    const s = document.createElement('script');
+    s.src = 'https://open.spotify.com/embed/iframe-api/v1'; s.async = true;
+    s.onerror = () => { const h = $('#spotifyHost'); if (h) spotifyFallback(S.music || {}, h); };
+    document.head.appendChild(s);
+  } catch (e) {}
+  setTimeout(() => { const h = $('#spotifyHost'); if (!MUS.api && h) spotifyFallback(S.music || {}, h); }, 4000);
 }
-function musicState(patch, broadcast) {
-  S.music = Object.assign({}, S.music, patch, { updated: Date.now() }); save();
-  if (broadcast) send('music', S.music);
-  RENDER.music(); return S.music;
+function musicMount(m, box) {
+  MUS.key = musicKey(m); MUS.ready = false; MUS.applied = false;
+  MUS.frame = null; MUS.audio = null; MUS.spotify = null;
+  MUS.queue = []; MUS.lastPos = 0; MUS.lastCorrect = 0;
+  if (m.control === 'spotify') {
+    box.innerHTML = '<div id="spotifyHost" class="spotify-host"></div>';
+    const host = $('#spotifyHost', box);
+    spotifyApi(API => {
+      if (MUS.key !== musicKey(S.music || {})) return;
+      try {
+        API.createController(host, { uri: m.uri || ('spotify:' + String(m.url || '').split('?')[0].replace('https://open.spotify.com/', '').replace('/', ':')), width: '100%', height: '352' }, c => {
+          if (MUS.key !== musicKey(S.music || {})) return;
+          MUS.spotify = c;
+          try {
+            c.addListener('ready', () => musicReady());
+            c.addListener('playback_update', e => {
+              const d = (e && e.data) || {};
+              if (typeof d.position === 'number') MUS.lastPos = d.position / 1000;
+            });
+          } catch (err) {}
+          musicReady();
+        });
+        setTimeout(() => { if (!MUS.spotify && !MUS.frame && MUS.key === musicKey(S.music || {})) spotifyFallback(m, host); }, 5000);
+      } catch (e) { spotifyFallback(m, host); }
+    });
+    return;
+  }
+  if (m.control === 'audio' && m.url) {
+    box.innerHTML = '<audio id="musicAudio" controls src="' + esc(m.url) + '"></audio>';
+    MUS.audio = $('#musicAudio', box);
+    if (MUS.audio) {
+      const au = MUS.audio;
+      au.addEventListener('timeupdate', () => { MUS.lastPos = au.currentTime || 0; });
+      au.addEventListener('play', () => { MUS.lastPos = au.currentTime || 0; });
+      au.addEventListener('loadedmetadata', () => { if ((S.music.pos || 0) > .5) { try { au.currentTime = S.music.pos; } catch (e) {} } });
+    }
+    musicReady(); return;
+  }
+  if (m.embed) {
+    let src = m.embed;
+    if (m.control === 'yt' && src.indexOf('origin=') < 0) src += '&origin=' + encodeURIComponent(location.origin);
+    box.innerHTML = '<iframe id="musicFrame" src="' + esc(src) + '" title="Shared music" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+    MUS.frame = $('#musicFrame', box);
+    if (MUS.frame) {
+      MUS.frame.addEventListener('load', musicReady);
+      setTimeout(() => { if (!MUS.applied && MUS.frame) musicReady(); }, 900);
+    }
+    return;
+  }
+  if (m.url) box.innerHTML = '<p class="empty">🔗 ' + esc(m.platform || 'Link') + ' — <a href="' + esc(m.url) + '" target="_blank" rel="noopener noreferrer">Open on ' + esc(m.platform || 'the site') + ' ↗</a></p>';
+  else box.innerHTML = '<p class="empty">Nothing playing yet</p>';
+  MUS.ready = true; MUS.applied = true;
+}
+/* Message feedback from the embedded players keeps our clock honest. */
+window.addEventListener('message', e => {
+  let d = e.data;
+  if (typeof d === 'string') { try { d = JSON.parse(d); } catch (err) { return; } }
+  if (!d || typeof d !== 'object') return;
+  const m = S.music || {};
+  const fromFrame = MUS.frame && e.source && e.source === MUS.frame.contentWindow;
+  if (d.event === 'onReady' || d.event === 'infoDelivery' || d.event === 'ready') {
+    if (fromFrame || d.event === 'onReady') {
+      if (!MUS.ready) musicReady();
+      if (d.info && typeof d.info.currentTime === 'number') MUS.lastPos = d.info.currentTime;
+    }
+  }
+  if (d.event === 'timeupdate' && d.data && typeof d.data.seconds === 'number') MUS.lastPos = d.data.seconds;
+  if (d.method === 'playProgress' && d.value && typeof d.value.currentPosition === 'number') MUS.lastPos = d.value.currentPosition / 1000;
+  if (d.event === 'playProgress' && d.data && typeof d.data.currentPosition === 'number') MUS.lastPos = d.data.currentPosition / 1000;
+  if (m.control === 'yt' && d.event === 'infoDelivery' && d.info && d.info.currentTime != null) {
+    const t = $('#musicTime'); if (t) t.textContent = mmss(d.info.currentTime);
+  }
+});
+function musicApply(a, opts) {
+  opts = opts || {};
+  const m = S.music || {};
+  const pos = opts.pos != null ? Math.max(0, Number(opts.pos) || 0) : musicClock();
+  if (a === 'play') { if (pos > .5) musicCmd('seek', pos); musicCmd('play'); }
+  else if (a === 'pause') {
+    /* No seek, no reload: just pause at the current minute. */
+    if (opts.align && Math.abs(musicPos() - pos) > 2 && MUS_OWN.includes(m.control)) musicCmd('seek', pos);
+    musicCmd('pause');
+  }
+  else if (a === 'scene') { musicCmd('seek', pos); musicCmd(m.playing ? 'play' : 'pause'); }
+  else if (a === 'seek') musicCmd('seek', pos);
+  else musicCmd(a, opts.v);
+}
+function musicSet(patch, a, opts, broadcastAll) {
+  S.music = Object.assign({}, S.music, patch, { updated: Date.now() });
+  save(); RENDER.music();
+  if (broadcastAll) send('music', S.music);
+  musicApply(a, opts);
+  return S.music;
+}
+function musicCtl(a, patch, opts) {
+  S.music = Object.assign({}, S.music, patch || {}, { updated: Date.now() });
+  save(); RENDER.music();
+  const m = S.music;
+  send('musicctl', Object.assign({ a: a, url: m.url, pos: m.pos, at: m.at, playing: m.playing,
+    volume: m.volume, updated: m.updated }, opts || {}));
+  musicApply(a, Object.assign({ pos: m.pos }, opts || {}));
+  return m;
+}
+function musicHint(m) {
+  if (m.control === 'spotify') return ' — Spotify embeds play a preview unless you are signed in; our buttons use Spotify\u2019s own iFrame API.';
+  if (m.control === 'embed') return ' — ' + (m.platform || 'This platform') + ' keeps audio inside its own player; our buttons keep both phones on the same scene and moment ♡';
+  if (m.control === 'link') return ' — open it on both phones to be in the same place.';
+  return '';
 }
 RENDER.music = () => {
   const box = $('#musicBox'); if (!box) return;
-  const m = S.music || {};
-  if (m.embed) box.innerHTML = '<iframe id="musicFrame" src="' + esc(m.embed) + '" title="Shared music" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
-  else if (m.control === 'audio' && m.url) box.innerHTML = '<audio id="musicAudio" controls src="' + esc(m.url) + '"></audio>';
-  else if (m.url) box.innerHTML = '<p class="empty">🔗 ' + esc(m.platform || 'Link') + ' — <a href="' + esc(m.url) + '" target="_blank" rel="noopener noreferrer">Open on ' + esc(m.platform || 'the site') + ' ↗</a></p>';
-  else box.innerHTML = '<p class="empty">Nothing playing yet</p>';
+  const m = S.music || {}, key = musicKey(m);
+  if (MUS.key !== key || !box.firstElementChild) musicMount(m, box);
   if ($('#musicInput') && m.url && !$('#musicInput').value) $('#musicInput').value = m.url;
   const play = $('#musicPlay');
   if (play) { play.disabled = !m.url; play.textContent = m.playing ? '⏸ Pause' : '▶ Play'; }
   const vol = $('#musicVol'), val = $('#musicVolVal');
-  const volOk = !!(m.control && ['yt', 'vimeo', 'audio'].includes(m.control));
-  if (vol) { vol.value = m.volume == null ? 80 : m.volume; vol.disabled = !volOk; }
+  if (vol) { vol.value = m.volume == null ? 80 : m.volume; vol.disabled = !MUS_VOL.includes(m.control); }
   if (val) val.textContent = (m.volume == null ? 80 : m.volume) + '%';
+  const time = $('#musicTime');
+  if (time) time.textContent = m.url ? mmss(musicClock()) : '0:00';
   const st = $('#musicStatus');
   if (st) st.textContent = m.url
-    ? '♫ ' + (m.platform || 'Link') + ' · ' + (m.playing ? 'playing' : 'paused') + ' · same scene on both phones ♡' +
-      (m.control === 'embed' ? ' — playback and volume live inside the ' + (m.platform || 'platform') + ' player; use ⇄ Sync to restart together.' : '')
+    ? '♫ ' + (m.platform || 'Link') + ' · ' + (m.playing ? 'playing' : 'paused') + ' at ' + mmss(m.playing ? musicClock() : (m.pos || 0)) +
+      ' · same scene on both phones ♡' + musicHint(m)
     : 'Pick a link above — YouTube, Vimeo, Spotify, Instagram reel, X video or an audio file.';
   const open = $('#musicOpen');
   if (open) { if (m.url) { open.href = m.url; open.textContent = 'Open on ' + (m.platform || 'the site') + ' ↗'; open.classList.remove('hidden'); } else open.classList.add('hidden'); }
   $$('#soundscape [data-scape]').forEach(b => b.classList.toggle('on', b.dataset.scape === S.scape));
   $('#scapeHint').textContent = S.scape ? 'Both of us are listening to ' + S.scape + ' ♡' : 'Quiet for now ♡';
 };
+function musicTick() {
+  const m = S.music || {}, t = $('#musicTime');
+  if (t && m.url) t.textContent = mmss(musicClock());
+  if (m.playing && MUS_OWN.includes(m.control) && MUS.lastPos > 0 && Date.now() - MUS.lastCorrect > 10000) {
+    const want = musicClock();
+    if (Math.abs(MUS.lastPos - want) > 2.5) { MUS.lastCorrect = Date.now(); musicTick.cmd('seek', want); }
+  }
+}
+musicTick.cmd = (a, v) => musicCmd(a, v);
 function wireMusic() {
   $('#soundscape').innerHTML = [['rain', '🌧 Rain'], ['waves', '🌊 Waves'], ['night', '🌙 Night'], ['', '◻ Quiet']].map(x =>
     '<button class="chip" data-scape="' + x[0] + '" type="button">' + x[1] + '</button>').join('');
@@ -2528,37 +2725,33 @@ function wireMusic() {
   $('#musicBtn').addEventListener('click', () => {
     const url = $('#musicInput').value.trim(), m = mediaFor(url);
     if (!m || m.kind === 'link') { toast('Paste a YouTube, Vimeo, Spotify, Instagram reel, X video or audio link ♡'); return; }
-    musicState({ url, embed: m.embed, platform: m.platform, kind: m.kind, control: m.control,
-      title: m.platform + ' for us', playing: true, volume: S.music.volume == null ? 80 : S.music.volume }, true);
-    setTimeout(() => musicApply('play', S.music.volume), 800);
+    musicSet({ url: url, embed: m.embed, platform: m.platform, kind: m.kind, control: m.control,
+      title: m.platform + ' for us', playing: true, pos: 0, at: Date.now(),
+      volume: S.music.volume == null ? 80 : S.music.volume }, 'play', { pos: 0 }, true);
     sfx('game'); toast('♫ Playing on both phones');
   });
   $('#musicPlay').addEventListener('click', () => {
     if (!S.music.url) return;
-    const playing = !S.music.playing;
-    musicState({ playing }, false);
-    send('musicctl', { a: playing ? 'play' : 'pause', v: S.music.volume, url: S.music.url, updated: S.music.updated });
-    musicApply(playing ? 'play' : 'pause'); sfx('switch');
-    toast(playing ? '▶ Playing together' : '⏸ Paused together');
+    const playing = !S.music.playing, pos = musicPos();
+    musicCtl(playing ? 'play' : 'pause', { playing: playing, pos: pos, at: Date.now() }, { pos: pos });
+    sfx('switch'); toast(playing ? '▶ Playing together' : '⏸ Paused together at ' + mmss(pos));
   });
   $('#musicVol').addEventListener('input', e => {
     const v = clamp(Number(e.target.value), 0, 100);
-    musicState({ volume: v }, false);
-    send('musicctl', { a: 'volume', v, url: S.music.url, updated: S.music.updated });
-    musicApply('volume', v);
+    musicCtl('volume', { volume: v }, { v: v });
   });
   $('#musicSync').addEventListener('click', () => {
     if (!S.music.url) { toast('Pick something to share first ♡'); return; }
-    musicState({}, true);
-    send('musicctl', { a: 'scene', url: S.music.url, playing: S.music.playing, volume: S.music.volume, updated: S.music.updated });
-    setTimeout(() => musicApply(S.music.playing ? 'play' : 'pause'), 800);
-    sfx('tune'); toast('⇄ Same scene, restarted together');
+    const pos = musicClock(), m = S.music;
+    musicCtl('scene', { pos: pos, at: Date.now(), playing: m.playing }, { pos: pos });
+    sfx('tune'); toast('⇄ Both phones on the very same moment');
   });
   $('#watchBtn').addEventListener('click', () => {
     const url = $('#watchInput').value.trim(), m = mediaFor(url);
     if (!m || !m.embed) { toast('Paste a YouTube, Vimeo, Instagram reel or X video link ♡'); return; }
     S.watch = { url, embed: m.embed, updated: Date.now() }; save(); send('watch', S.watch); RENDER.watch(); sfx('game'); toast('🍿 Film night on both phones');
   });
+  clearInterval(MUS.timer); MUS.timer = setInterval(musicTick, 1000);
 }
 RENDER.watch = () => {
   const box = $('#watchBox'); if (!box) return;
@@ -2568,18 +2761,23 @@ RENDER.watch = () => {
 };
 on('music', d => {
   if (!d || !d.url || (d.updated || 0) < (S.music.updated || 0)) return;
-  S.music = d; save(); RENDER.music();
-  setTimeout(() => musicApply(d.playing ? 'play' : 'pause', d.volume), 800);
+  S.music = Object.assign({ pos: 0, at: Date.now() }, d); save(); RENDER.music();
+  musicApply(d.playing ? 'play' : 'pause', { pos: d.pos || 0 });
   toast('♫ ' + (partnerName || 'Your person') + ' shared a scene'); sfx('receive');
 });
 on('musicctl', d => {
   if (!d || !d.a || (d.updated || 0) < (S.music.updated || 0)) return;
-  if (d.a === 'volume') S.music.volume = Number(d.v);
-  else if (d.a === 'play') S.music.playing = true;
-  else if (d.a === 'pause') S.music.playing = false;
-  else if (d.a === 'scene') { RENDER.music(); }
-  S.music.updated = d.updated || Date.now(); save(); RENDER.music();
-  musicApply(d.a, d.v);
+  const m = S.music;
+  if (d.a === 'play') m.playing = true;
+  else if (d.a === 'pause') m.playing = false;
+  else if (d.playing != null) m.playing = !!d.playing;
+  m.pos = Math.max(0, Number(d.pos) || 0);
+  m.at = d.at || Date.now();
+  if (d.volume != null) m.volume = clamp(Number(d.volume), 0, 100);
+  if (d.v != null && d.a === 'volume') m.volume = clamp(Number(d.v), 0, 100);
+  m.updated = d.updated || Date.now();
+  save(); RENDER.music();
+  musicApply(d.a, { pos: m.pos, v: d.v, align: true });
   sfx('receive');
 });
 on('watch', d => { if (d && d.embed) { S.watch = d; save(); RENDER.watch(); toast('🍿 Film night!'); sfx('receive'); } });

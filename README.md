@@ -130,14 +130,20 @@ two of you can see it:
 Paste a **YouTube, Vimeo, Spotify, Instagram reel, X video or direct audio**
 link (spellings fixed — it's "Vimeo"). The same scene opens on both phones:
 
-- **Play / Pause** and a **volume slider** synced over the peer link; YouTube
-  and Vimeo players are driven through their embedded player APIs, direct
-  audio through HTML5 audio.
-- **⇄ Sync our scene** restarts the same link, play state and volume on both
+- **Play / Pause** holds the current minute rather than stopping or reloading
+  the video. The player is mounted only once per link, so play, pause, volume,
+  remote commands and soundscapes never recreate the embed. A shared playback
+  clock (`pos` + `at`) travels with every control message, so both phones
+  resume at the same moment.
+- YouTube (`enablejsapi`), Vimeo, SoundCloud and HTML5 audio are driven through
+  their embedded player APIs; Spotify through its official iFrame API
+  (`createController` + `playback_update`). Autoplay rules still ask for a tap
+  on each phone, and Spotify plays a preview unless you're signed in.
+- **⇄ Sync our scene** aligns the same link, play state and position on both
   phones so you're watching/listening to the same moment.
-- Spotify, Instagram and X embeds keep playback/volume inside their own player
-  (cross-origin embeds cannot be controlled from our page); the app says so
-  honestly and syncs the same link and scene instead.
+- X and Instagram social embeds expose no playback-control API from outside
+  their cross-origin frame. The app says so honestly, sends a best-effort
+  pause/play command, and keeps both phones on the same scene and moment.
 
 ### Ten little things for two
 
@@ -267,7 +273,9 @@ harness, a 46-check music/chat-DP/wallpaper/stories harness, a 31-check
 leave-station/back-button harness (real history stack in jsdom), a 47-check
 Challenge-minigames harness (catalogue, all 11 engines played to a finish,
 controls, modes, cup sync), a 27-check full-screen play-surface harness
-(entry, exit, back, Escape, fullscreen API) and a 34-check two-device sync simulation on a fake
+(entry, exit, back, Escape, fullscreen API), a 49-check seamless-playback harness
+(stable player, paused minute, YouTube/Vimeo/SoundCloud/audio/Spotify commands,
+shared clock and honest social-embed fallback), and a 34-check two-device sync simulation on a fake
 PeerJS cloud (including challenge scenes, the cup, music scenes, play/pause,
 volume, stories, notes, profile, posts, themes and message edits/deletes),
 duplicate-id / nested-button audits and a live HTTP check. No
