@@ -1,7 +1,7 @@
 {
   "name": "Vaanila FM — A fresh notebook for two",
   "short_name": "Vaanila FM",
-  "description": "A hand-drawn notebook for two. One secret key, live voice and text, a couple dashboard, four shared pen colours, accounts and a couple profile, chat themes, synced music scenes, stories and notes, sound effects, 120 couple games, gifts, letters, daily rituals and a real-store wishlist.",
+  "description": "A hand-drawn notebook for two. One secret key, live voice and text, a couple dashboard, four shared pen colours, accounts and a couple profile, chat themes, synced music scenes, stories and notes, sound effects, 15 playable two-player duels, gifts, letters, daily rituals and a real-store wishlist.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
