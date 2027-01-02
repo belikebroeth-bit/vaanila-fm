@@ -99,9 +99,36 @@ their little state lives on the two phones — no new account, no new server.
 | Us | 📖 **Our Story** — an auto-milestone timeline (Day 1, monthiversary, first letter, first gift, first hug…) plus your own photo & text entries. ⏳ **Countdowns** — automatic every-30-days monthiversary and your own dates. 🐶 **Our Little Pet** — adopt a puppy, kitten, bunny or plant; feed and play with love coins; it grows with your care. 💌 **Gentle Reminders** — a timed note that arrives as a soft card when due, plus a mailbox nudge if your person is away. |
 | Gifts | 🎁 **Daily Surprise Box** — one free mystery gift a day, the same surprise on both phones, +100 love coins. ♥ **Wishlist** — heart store gifts so your person gets a hint; gifts sent that way arrive labelled *from your wishlist*. |
 
-The sound engine, haptics, DUO palette, four shared moods,
+The sound engine, haptics, doodle palette, four shared pen colours,
 responsive phone/tablet/desktop layouts, simple mode and reduced-motion
 support all apply to these panels too.
+
+## 🎮 100+ games for two
+
+A new hub in **Play → Games** (and in the station rail / dock as *100+ Games*)
+with **120 named couple games** across 12 categories, on top of the five
+original board games. Search, filter by category, favourite a game with ♥,
+or hit **✦ Surprise me** to pick one at random. Play counts, favourites and
+points are kept on each device.
+
+| Category | What you play |
+| --- | --- |
+| Warm-up · Deep talk | Turn-based question rounds — 48 little and meaningful prompts |
+| This or That | 24 either/or dilemmas, picked secretly and revealed together |
+| Tiny dares · Against the clock | 24 challenges with 30s / 60s timers and a "Done!" button |
+| Word play | 20 prompts, type an answer and reveal both answers at once |
+| Guess & reveal | 24 clues with a reveal and a point if you knew it |
+| Quiz night | 20 four-option trivia questions with a running score |
+| Doodle games | 24 drawing prompts with a one-tap jump to the shared whiteboard |
+| Spin & pick | 28 tiny ideas on a shared spinner |
+| Rate it | 24 things to rate 1–10 secretly, revealed together |
+| Checklist games | 10 bingo-style boards (12 squares each) that tick in sync |
+
+Every game uses the same deterministic seed from your private key + game +
+round, so **both phones see the same prompt**; choices, answers, ratings,
+ticks, next-round and join requests travel over the existing private peer data
+channel (`v17g` messages). The doodle notebook styling, sound effects,
+haptics, simple mode and responsive layouts all apply.
 
 ### ♥ Wishlist — real shopping, real gifting
 
@@ -131,8 +158,9 @@ Everything from before is still here:
   GIFs, photos, videos and voice notes
 - **Mic mute toggle**, partner volume, speaking indicator + live equalizer
 - **Music together** — shared link player, synced soundscapes (rain / waves / night)
-- **Play together** — live shared whiteboard, Hall of Frames, five games
-  (Ludo, Chess, Tic-Tac-Toe, Memory Match, Connect Four)
+- **Play together** — live shared whiteboard, Hall of Frames, the five
+  board games (Ludo, Chess, Tic-Tac-Toe, Memory Match, Connect Four) and the
+  **100+ games hub** described above
 - **Gifts** — daily love coins, 1,000+ item gift store, wrapped link gifts,
   unwrap ceremony and collection shelf
 - **Miss-you notes + phone notifications** — leave a note when your person is

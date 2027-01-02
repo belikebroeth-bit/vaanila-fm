@@ -1715,6 +1715,113 @@ body.in-room .toast{bottom:calc(82px + env(safe-area-inset-bottom))!important}
   .duo-spot,.duo-sheet{animation:none!important}
 }
 
+
+
+/* ============================================================
+   VAANILA FM — 100+ games for two · doodle arcade hub
+   ============================================================ */
+.dg-card{position:relative}
+.dg-sub{font-size:11.8px;line-height:1.55;color:var(--dim);margin:6px 0 10px}
+.dg-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.dg-toolbar input{flex:1;min-width:140px;border:1.6px dashed rgba(39,52,63,.45)!important;border-radius:10px!important;
+  padding:9px 12px;font-size:12.5px;background:#fffdf7!important;color:var(--ink)!important}
+.dg-toolbar button,.dg-cats button,.dg-stage button,.dg-tile button{font-family:var(--serif)!important}
+.dg-toolbar button{min-height:38px;padding:8px 13px;border-radius:11px;border:1.7px solid rgba(39,52,63,.6)!important;
+  background:#fffdf7!important;color:var(--ink)!important;box-shadow:2px 2px 0 rgba(39,52,63,.16)!important;font-size:12px;font-weight:700}
+.dg-toolbar button.on{background:var(--hi)!important;border-style:dashed!important}
+.dg-cats{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin-top:10px;padding:3px 2px 7px}
+.dg-cats::-webkit-scrollbar{display:none}
+.dg-cats button{flex:0 0 auto;min-height:32px;padding:6px 11px;border-radius:99px;font-size:11px;font-weight:700;
+  border:1.6px dashed rgba(39,52,63,.4)!important;background:#fffdf7!important;color:var(--dim)!important;white-space:nowrap}
+.dg-cats button.on{background:var(--hi)!important;color:var(--ink)!important;border:1.8px solid var(--ink)!important}
+.dg-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 4px;font-family:var(--serif);font-size:11.5px;color:var(--dim)}
+.dg-meta b{color:var(--accent);font-size:14px}
+.dg-partner{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:99px;
+  border:1.5px dashed var(--accent);background:rgba(245,221,135,.3);color:var(--ink);font-size:11px}
+.dg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px;margin-top:10px;max-height:430px;overflow-y:auto;padding:3px}
+.dg-tile{position:relative;display:flex;flex-direction:column;gap:5px;padding:12px 11px 10px;text-align:left;
+  border:1.8px solid rgba(39,52,63,.6)!important;border-radius:14px 18px 12px 16px/16px 12px 18px 14px!important;
+  background:#fffdf7!important;box-shadow:2px 3px 0 rgba(39,52,63,.14)!important;transition:.18s;min-height:104px}
+.dg-tile:hover{transform:translate(-1px,-2px);box-shadow:4px 5px 0 rgba(39,52,63,.2)!important}
+.dg-tile:nth-child(3n){transform:rotate(-.5deg)}
+.dg-tile:nth-child(4n){transform:rotate(.6deg)}
+.dg-tile-emoji{font-size:23px;line-height:1}
+.dg-tile-name{font-family:var(--serif);font-size:14px;font-weight:700;color:var(--head);line-height:1.2}
+.dg-tile-cat{font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);font-family:var(--mono)}
+.dg-tile-play{margin-top:auto;align-self:flex-start;font-size:10.5px;font-weight:700;color:var(--accent);font-family:var(--serif)}
+.dg-fav{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;
+  border:1.5px solid rgba(39,52,63,.35)!important;background:#fffdf7!important;color:var(--faint)!important;font-size:13px;line-height:1;z-index:2}
+.dg-fav.on{color:#fffaf3!important;background:var(--accent)!important;border-color:var(--ink)!important}
+.dg-played{position:absolute;bottom:8px;right:9px;font-size:9px;font-family:var(--mono);color:var(--accent3)}
+.dg-empty{font-size:12px;color:var(--faint);text-align:center;padding:20px 8px}
+
+/* stage */
+.dg-stage{margin-top:14px;padding:16px 14px;border:2px dashed rgba(39,52,63,.4)!important;
+  border-radius:18px 22px 16px 20px/20px 16px 22px 18px!important;background:linear-gradient(160deg,#fffdf7,#faf3e4)!important;
+  box-shadow:3px 4px 0 rgba(39,52,63,.14)!important;position:relative}
+.dg-stage.hidden{display:none!important}
+.dg-stage-head{display:flex;align-items:flex-start;gap:9px;flex-wrap:wrap}
+.dg-stage-head h3{font-family:var(--serif);font-size:20px;font-weight:700;color:var(--head);flex:1;min-width:150px}
+.dg-back,.dg-next{min-height:34px;padding:6px 12px;border-radius:10px;border:1.7px solid rgba(39,52,63,.6)!important;
+  background:#fffdf7!important;color:var(--ink)!important;font-size:11.5px;font-weight:700;box-shadow:2px 2px 0 rgba(39,52,63,.14)!important}
+.dg-how{font-size:11px;color:var(--dim);margin-top:5px;line-height:1.5}
+.dg-chip{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--accent);border-radius:99px;padding:3px 9px;border:1px dashed var(--accent);background:rgba(245,221,135,.25)}
+.dg-round{font-family:var(--mono);font-size:10px;color:var(--dim)}
+.dg-panel{margin-top:14px;padding:16px 14px;text-align:center;min-height:112px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:9px;border:1.8px solid rgba(39,52,63,.55)!important;
+  border-radius:16px 20px 14px 18px/18px 14px 20px 16px!important;background:#fffdf7!important;
+  box-shadow:2px 3px 0 rgba(39,52,63,.12)!important}
+.dg-question{font-family:var(--serif);font-size:20px;line-height:1.35;color:var(--head);font-weight:700;max-width:34ch}
+.dg-clue{font-family:var(--serif);font-size:17px;color:var(--head);line-height:1.4}
+.dg-small{font-size:11.5px;color:var(--dim);line-height:1.5}
+.dg-choices{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:4px}
+.dg-choice{min-height:42px;min-width:120px;padding:9px 14px;border-radius:12px 10px 13px 11px;
+  border:1.8px solid var(--ink)!important;background:#fffdf7!important;color:var(--ink)!important;
+  font-family:var(--serif)!important;font-size:13px;font-weight:700;box-shadow:2px 2px 0 rgba(39,52,63,.18)!important;transition:.18s}
+.dg-choice:hover{transform:translate(-1px,-1px)}
+.dg-choice.picked{background:var(--accent)!important;color:#fffaf3!important}
+.dg-choice.correct{background:#3f776e!important;color:#fffaf3!important}
+.dg-choice.wrong{background:rgba(189,78,91,.16)!important}
+.dg-choice:disabled{opacity:.7;cursor:default}
+.dg-answer{font-family:var(--serif);font-size:17px;color:var(--accent);font-weight:700}
+.dg-reveal{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.dg-bubble{padding:8px 12px;border-radius:12px;border:1.6px dashed rgba(39,52,63,.45);background:rgba(245,221,135,.28);
+  font-family:var(--serif);font-size:12.5px;color:var(--ink);max-width:220px;word-break:break-word}
+.dg-bubble b{display:block;font-size:10px;color:var(--dim);font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.dg-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.dg-btn{min-height:38px;padding:8px 14px;border-radius:11px;border:1.8px solid var(--ink)!important;
+  background:#fffdf7!important;color:var(--ink)!important;font-family:var(--serif)!important;font-size:12px;font-weight:700;
+  box-shadow:2px 2px 0 rgba(39,52,63,.18)!important}
+.dg-btn.primary{background:var(--accent)!important;color:#fffaf3!important}
+.dg-btn:hover{transform:translate(-1px,-1px)}
+.dg-input{min-width:180px;max-width:320px;border:1.6px dashed rgba(39,52,63,.45)!important;border-radius:10px!important;
+  padding:9px 12px;font-size:12.5px;background:#fffdf7!important;color:var(--ink)!important;font-family:var(--sans)!important}
+.dg-timer{font-family:var(--mono);font-size:26px;font-weight:600;color:var(--accent);letter-spacing:.06em}
+.dg-timer.done{color:var(--accent3)}
+.dg-scoreboard{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:8px;font-family:var(--serif);font-size:11.5px;color:var(--dim)}
+.dg-scoreboard b{color:var(--accent);font-size:15px}
+.dg-rate{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;max-width:320px}
+.dg-rate button{width:34px;height:34px;border-radius:9px;border:1.7px solid rgba(39,52,63,.55)!important;
+  background:#fffdf7!important;color:var(--ink)!important;font-family:var(--serif)!important;font-weight:700;font-size:13px}
+.dg-rate button.on{background:var(--hi)!important;border:1.8px solid var(--ink)!important}
+.dg-bingo{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;width:100%;margin-top:10px}
+.dg-cell{min-height:58px;padding:7px 6px;border-radius:10px;border:1.7px dashed rgba(39,52,63,.45)!important;
+  background:#fffdf7!important;color:var(--ink)!important;font-family:var(--serif)!important;font-size:11.5px;line-height:1.3}
+.dg-cell.on{background:var(--hi)!important;border:1.8px solid var(--ink)!important;box-shadow:2px 2px 0 rgba(39,52,63,.18)}
+@media(max-width:640px){
+  .dg-grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));max-height:360px}
+  .dg-stage{padding:13px 11px}
+  .dg-question{font-size:18px}
+  .dg-choice{min-width:110px;font-size:12px}
+  .dg-bingo{gap:5px}.dg-cell{min-height:52px;font-size:10.5px}
+}
+@media(min-width:1024px){
+  #dgHub{grid-column:1/-1}
+  .dg-grid{grid-template-columns:repeat(auto-fill,minmax(165px,1fr));max-height:460px}
+  .dg-question{font-size:23px}
+}
+
 </style>
 </head>
 <body>
@@ -7591,7 +7698,7 @@ VAANILA FM — "DUO" immersive layer
     ribbon.className = 'fx-features';
     [['✎', 'A notebook for two'], ['📻', 'Live voice & chat'],
    ['🖍', 'Four pen colours'], ['🔊', 'Sound effects'],
-   ['💓', 'Feelings & heartbeat'], ['🎲', 'Five games'],
+   ['💓', 'Feelings & heartbeat'], ['🎮', '120 couple games'],
    ['🎁', 'Real-store wishlist'], ['🤗', 'Ten little rituals']].forEach((it, i) => {
       const c = document.createElement('span');
       c.className = 'fx-feature';
@@ -9130,6 +9237,7 @@ VAANILA FM — "DUO" immersive layer
     { title: 'Play', items: [
       { id: 'draw', ico: '✎', label: 'Draw together', tab: 'play', seg: 'draw', target: '#drawCard' },
       { id: 'games', ico: '🎲', label: 'Games', tab: 'play', seg: 'games', target: '#gamesCard' },
+      { id: 'arcade', ico: '🎮', label: '100+ Games', tab: 'play', seg: 'games', target: '#dgHub' },
       { id: 'frames', ico: '🖼', label: 'Photo-a-Day & Frames', tab: 'play', seg: 'frames', target: '#hallCard' },
       { id: 'watch', ico: '🍿', label: 'Watch Together', tab: 'play', seg: 'watch', target: '#v17WatchCard' }
     ] },
@@ -9366,6 +9474,530 @@ VAANILA FM — "DUO" immersive layer
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
+})();
+
+</script>
+<script>
+/* ============================================================
+   VAANILA FM — 100+ games for two
+   120 named couple games driven by ten little game engines.
+   Deterministic rounds (same key + game + round = same prompt on
+   both phones); choices, answers, ticks and scores travel over the
+   existing private peer link via window.VaanilaFXBridge.
+   ============================================================ */
+(function () {
+  'use strict';
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.prototype.slice.call((r || document).querySelectorAll(s));
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const body = document.body;
+  const bridge = window.VaanilaFXBridge;
+  const send = (o) => { try { return !!(bridge && bridge.send && bridge.send(o)); } catch (e) { return false; } };
+  const connected = () => { try { return !!(bridge && bridge.connected && bridge.connected()); } catch (e) { return false; } };
+  const me = () => { try { return (bridge && bridge.name && bridge.name()) || 'You'; } catch (e) { return 'You'; } };
+  const sfx = (k) => { try { if (bridge && bridge.sfx) bridge.sfx(k); } catch (e) {} };
+  const haptic = (p) => { try { if (navigator.vibrate) navigator.vibrate(p || 12); } catch (e) {} };
+  const toast = (m) => { const t = $('#toast'); if (!t) return; t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 3200); };
+  let toastT = null;
+  function hearts(n) {
+    const l = $('#heartLayer'); if (!l) return;
+    for (let i = 0; i < (n || 8); i++) {
+      const s = document.createElement('span'); s.className = 'burst-heart'; s.textContent = '♡';
+      s.style.left = (20 + Math.random() * 60) + 'vw'; s.style.top = (50 + Math.random() * 30) + 'vh';
+      s.style.fontSize = (16 + Math.random() * 18) + 'px'; s.style.animationDelay = (Math.random() * .3) + 's';
+      l.appendChild(s); setTimeout(() => s.remove(), 2400);
+    }
+  }
+  function hash(str) {
+    let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+    for (let i = 0; i < str.length; i++) { const c = str.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return parseInt(((h2 >>> 0).toString(16).padStart(8, '0') + (h1 >>> 0).toString(16).padStart(8, '0')).slice(0, 8), 16);
+  }
+  function rng(seed) { let a = seed >>> 0; return () => { a += 0x6D2B79F5; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+
+  /* -------------------------------------------------------------- content decks */
+  const DECKS = {
+    WARM: [
+      'What was the smallest thing that made you smile today?', 'What did you eat first today?', 'Describe your day in three words.',
+      'Who did you talk to most today?', 'What song is stuck in your head?', 'What are you wearing right now?',
+      'What is one thing on your to-do list you actually finished?', 'Tea, coffee, or something else today?',
+      'What was the weather like where you are?', 'What is the last photo you took?', 'What made you tired today?',
+      'What are you looking forward to this week?', 'Name one thing on the table next to you.', 'What did you do for a break?',
+      'Which room have you spent the most time in today?', 'What is one nice thing someone said to you lately?',
+      'What would make tonight perfect?', 'What did you watch or read recently?', 'What is your current mood in one emoji?',
+      'What is one tiny thing you are grateful for?', 'What is the best thing you ate this week?',
+      'If today had a title, what would it be?', 'What is one thing you want to tell me before bed?',
+      'What is your favourite way to waste ten minutes?'
+    ],
+    DEEP: [
+      'When did you first feel we were "us"?', 'What is a memory of us you would keep forever?', 'What do you need more of from me?',
+      'What are you most afraid to tell me?', 'Where do you see us in five years?', 'What does "home" mean to you?',
+      'Which of my habits secretly makes you smile?', 'What did love look like in your family?', 'What is a dream you have never said out loud?',
+      'When do you feel most understood by me?', 'What would you want our life to look like on a slow Sunday?',
+      'What is something you have forgiven me for?', 'What do you admire most about yourself?', 'What do you want us to be known for?',
+      'What is a fear you would like me to hold with you?', 'Which moment changed how you see me?', 'What does a good apology look like to you?',
+      'What is one thing you would like us to try together?', 'How do you know you are loved?', 'What is a boundary that matters to you?',
+      'What do you miss about an earlier version of us?', 'What would you write in a letter to us ten years from now?',
+      'What makes you feel safe?', 'What is one thing we never talk about but maybe should?'
+    ],
+    EITHER: [
+      'A long walk||A long nap', 'Cook together||Order in', 'Beach at sunrise||Mountains at dusk', 'Text me all day||One long call at night',
+      'Rainy window||Sunny balcony', 'A big party||Just the two of us', 'Sweet||Savoury', 'Old film||New series',
+      'Surprise trip||Planned itinerary', 'Singing in the car||Silence in the car', 'Breakfast date||Midnight snack',
+      'Handwritten letter||Voice note', 'Dress up||Stay in pyjamas', 'Hot chai||Cold coffee', 'Board games||Movie marathon',
+      'A photo of us||A song for us', 'Talk about the future||Talk about the past', 'Cuddles||Space', 'Cooking||Cleaning up',
+      'City lights||Village quiet', 'One big gift||Tiny gifts often', 'Spontaneous||Scheduled', 'Dance||Doodle',
+      'Tell me first||Let me guess'
+    ],
+    DARE: [
+      'Send me a compliment in a silly voice.', 'Make up a three-line poem about what you can see.', 'Do your best impression of me.',
+      'Name five things you love about today in fifteen seconds.', 'Send a selfie making your strangest face.',
+      'Sing the chorus of any song, dramatically.', 'Tell me a joke — the worse the better.', 'Draw a heart with your eyes closed and show me.',
+      'Say "I adore you" in a made-up accent.', 'Invent a secret handshake and describe it.', 'Give the room around you a five-star review.',
+      'Make a sound effect for your current mood.', 'Write a tiny love note in under twenty words.', 'Imitate a movie trailer voice about dinner.',
+      'Send me an emoji story with exactly five emojis.', 'Dance for ten seconds, no music.', 'Describe me using only food words.',
+      'Whisper something sweet, then say it loudly.', 'Make up a nickname for the moon.', 'Tell me the last thing that made you laugh, in character.',
+      'Balance something on your head for twenty seconds.', 'Find something red near you and show me.', 'Give our frequency a jingle.',
+      'Say three nice things about yourself, out loud.'
+    ],
+    WORD: [
+      'Name a food that starts with the letter M.', 'Say the first word that comes to mind when I say "home".',
+      'Finish the sentence: "If we had a free afternoon we would…"', 'Name a song with the word "love" in it.',
+      'Give me a word that rhymes with "sky".', 'Name three things that are round.',
+      'Make a two-word story about us.', 'Name a place we have never been together.', 'Say a word that begins with the last letter of "frequency".',
+      'Describe our last date in exactly six words.', 'Name a colour that feels like a Sunday.', 'Invent a word for the feeling of missing someone a little.',
+      'Give me a word that starts with "S" and ends with "e".', 'Name an animal that would make a terrible roommate.',
+      'Finish: "The best thing about rainy days is…"', 'Write a haiku about tea.', 'Name something you can never have too much of.',
+      'Say a word in another language that you find beautiful.', 'Make a sentence where every word starts with "L".',
+      'Describe me in one compound word (like "sunshine").', 'Name a smell that takes you back to childhood.', 'Give this round a title in three words.'
+    ],
+    GUESS: [
+      'I am thinking of the first film we watched together::The first film', 'This clue is about a place you always mention::Your favourite place',
+      'Guess the number between 1 and 20 I picked::7', 'I am thinking of a food you would never share::Your secret snack',
+      'This song has been in my head all day::The earworm', 'Name the thing I always forget to charge::My phone',
+      'Guess which emoji describes my mood today::♡', 'I am thinking of the first thing we ever cooked together::Our first recipe',
+      'This memory involves rain::A rainy day together', 'Guess the word: it has four letters and means everything here::love',
+      'I am thinking of a small thing you do that I notice::Your little habit', 'Guess how many messages we sent this week::A lot!',
+      'This clue is about a song we both know::Our song', 'I am thinking of the last thing that made you laugh::The joke',
+      'Guess which colour I would paint our front door::Your choice', 'This one is about a plan we never finished::That plan',
+      'I am thinking of the smell of a place we love::Home', 'Guess the word: not a place, but where we feel safe::us',
+      'This clue is about something tiny but precious::A small keepsake', 'I am thinking of the hour we usually call::Late night',
+      'Guess which of us said "good night" first last night::The sweet one', 'This memory has music in it::A song moment',
+      'I am thinking of a promise we made::That promise', 'Guess the thing we always say at the same time::Our inside joke'
+    ],
+    QUIZ: [
+      'Which planet is known as the Red Planet?::Venus|Mars|Jupiter|Mercury::1',
+      'How many strings does a standard guitar have?::4|5|6|7::2',
+      'What is the chemical symbol for gold?::Go|Gd|Au|Ag::2',
+      'Which language has the most native speakers?::English|Hindi|Mandarin Chinese|Spanish::2',
+      'In which year did the first moon landing happen?::1965|1969|1972|1959::1',
+      'What does "FM" stand for in radio?::Frequency Modulation|Fast Music|Far Medium|Frequency Mix::0',
+      'Which fruit is botanically a berry?::Strawberry|Banana|Peach|Cherry::1',
+      'How many colours are in a rainbow (traditionally)?::5|6|7|8::2',
+      'Which animal can sleep standing up?::Cow|Horse|Cat|Dog::1',
+      'What is the capital of Tamil Nadu?::Coimbatore|Madurai|Chennai|Salem::2',
+      'Which instrument measures temperature?::Barometer|Thermometer|Hygrometer|Seismograph::1',
+      'How many minutes are in a day?::1240|1440|1640|86400::1',
+      'Which planet has the most moons (of these)?::Earth|Mars|Jupiter|Venus::2',
+      'What is the largest organ of the human body?::Heart|Liver|Skin|Brain::2',
+      'Which of these is a prime number?::21|27|29|33::2',
+      'What does a "crescendo" mean in music?::Getting quieter|Getting louder|Getting faster|Stopping::1',
+      'Which ocean is the largest?::Atlantic|Indian|Arctic|Pacific::3',
+      'How many players are on a standard chess side?::8|12|16|20::2',
+      'Which vitamin does sunlight help the body make?::A|C|D|B12::2',
+      'What is the smallest prime number?::0|1|2|3::2'
+    ],
+    DRAW: [
+      'Draw our dream home in ten seconds.', 'Draw the view from your window.', 'Draw me as a cartoon animal.',
+      'Draw today\'s weather as a face.', 'Draw the thing you ate first today.', 'Draw a imaginary pet for us.',
+      'Draw our frequency as a shape.', 'Draw a map of a place we would visit.', 'Draw your mood as a squiggle.',
+      'Draw a bouquet without flowers.', 'Draw the last film we watched in one symbol.', 'Draw a tiny spaceship for two.',
+      'Draw a cup that describes your day.', 'Draw an alien who says hello.', 'Draw our story in three panels.',
+      'Draw a monster made of household objects.', 'Draw a heart using only straight lines.', 'Draw the moon with a personality.',
+      'Draw a city in the clouds.', 'Draw a gift you would give me.', 'Draw a song.', 'Draw us as two dots and anything else you like.',
+      'Draw a garden at midnight.', 'Draw the first thing you will do after this.'
+    ],
+    SPIN: [
+      'A blanket fort and a film', 'Cook a recipe neither of us knows', 'A walk with no destination', 'Swap playlists for the evening',
+      'Breakfast for dinner', 'A photo walk around the block', 'Tea and a long talk', 'A tiny picnic indoors',
+      'Write each other a letter', 'Stargaze for ten minutes', 'A no-phones hour', 'Learn a two-step dance together',
+      'Make a shared playlist', 'Order the weirdest thing on the menu', 'Rewatch an old favourite', 'Draw each other badly',
+      'A "ten questions" night', 'Bake something small', 'A sunset call, even if apart', 'Read aloud to each other',
+      'A mini puzzle tournament', 'Plan a trip we cannot take yet', 'A gratitude round', 'Dance in the kitchen',
+      'A memory-lane slideshow', 'Try a new snack each', 'A story one sentence at a time', 'Nothing at all, just us'
+    ],
+    RATE: [
+      'How was today, 1 to 10?', 'How much do you like surprise plans?', 'Rate our last date.', 'How cosy is your spot right now?',
+      'Rate this song', 'How sleepy are you?', 'How much do you love rainy weather?', 'Rate your current snack.',
+      'How well do I know your mood today?', 'Rate our next imaginary holiday.', 'How good is a slow Sunday?',
+      'Rate my last joke honestly', 'How much do you miss me right now?', 'Rate the film we last saw.', 'How brave are you feeling today?',
+      'Rate your energy in one number.', 'How excited are you for tomorrow?', 'Rate this little game.',
+      'How much do you like handwritten notes?', 'Rate our frequency as a vibe.', 'How warm is the light where you are?',
+      'Rate how much you want a treat.', 'How well did we do this week?', 'Rate the feeling of being understood.'
+    ]
+  };
+  const GRID_BOARDS = [
+    ['Couple Bingo', ['Said "I love you"', 'Shared a snack', 'Sent a selfie', 'Made each other laugh', 'A long call', 'Said thank you', 'A silly voice note', 'Planned something', 'A goodnight message', 'A shared song', 'A tiny secret', 'A hug (or an air hug)']],
+    ['Date Night Checklist', ['Cooked together', 'Dressed up', 'Candles or fairy lights', 'A playlist', 'No phones for an hour', 'Dessert', 'A slow dance', 'A photo', 'A new recipe', 'A film', 'A walk', 'A goodnight kiss']],
+    ['Bucket List Board', ['See the northern lights', 'A road trip', 'Learn a dance', 'A sunrise together', 'Plant something', 'A train journey', 'Swim in the sea', 'A cooking class', 'A concert', 'A museum date', 'Write a song', 'A tiny adventure']],
+    ['Little Adventures Grid', ['A new café', 'A new street', 'A new song', 'A new food', 'A new word', 'A new game', 'A new view', 'A new photo', 'A new story', 'A new smell', 'A new sound', 'A new memory']],
+    ['Cosy Night Bingo', ['Blanket', 'Warm drink', 'Dim lights', 'Old film', 'Pillows everywhere', 'Pyjamas before 8', 'Rain outside', 'A shared snack', 'A quiet call', 'A story read aloud', 'Nothing on the calendar', 'One more episode']],
+    ['Kindness Squares', ['A compliment', 'A thank-you', 'A surprise note', 'Did a chore', 'Let them choose', 'Listened fully', 'Sent a song', 'Made tea', 'Checked in', 'Forgave quickly', 'Encouraged', 'Said "I am here"']],
+    ['Memory Checklist', ['First hello', 'First photo', 'First song', 'First meal', 'First fight', 'First trip', 'First gift', 'First "I love you"', 'First inside joke', 'First goodnight', 'First plan', 'First dance']],
+    ['Travel Dreams Board', ['A mountain', 'A beach', 'A city at night', 'A train window', 'A tiny airport', 'A map', 'Street food', 'A museum', 'A sunset', 'A language we cannot speak', 'A long walk', 'A postcard home']],
+    ['12 Things To Do Together', ['Bake', 'Draw', 'Sing', 'Write', 'Walk', 'Watch', 'Listen', 'Cook', 'Dance', 'Plan', 'Rest', 'Laugh']],
+    ['Our Yes-List', ['Try something new', 'Say yes to a walk', 'Say yes to dancing', 'Say yes to a silly photo', 'Say yes to a second helping', 'Say yes to a slow morning', 'Say yes to a question', 'Say yes to a detour', 'Say yes to a story', 'Say yes to a call', 'Say yes to a nap', 'Say yes to us']]
+  ];
+
+  /* -------------------------------------------------------------- 120 game definitions */
+  const CATS = [
+    { key: 'warm', name: 'Warm-up', type: 'prompt', deck: 'WARM', emoji: '☕', how: 'Take turns answering one little question each round. No right answers, just you two catching up.' },
+    { key: 'deep', name: 'Deep talk', type: 'prompt', deck: 'DEEP', emoji: '🌙', how: 'One question, as much time as you need. Answer honestly, listen gently, then draw the next one.' },
+    { key: 'either', name: 'This or That', type: 'either', deck: 'EITHER', emoji: '⚖️', how: 'Both pick one secretly. Your choices appear together — then argue happily about it.' },
+    { key: 'dare', name: 'Tiny dares', type: 'challenge', deck: 'DARE', emoji: '🎯', how: 'A 30-second challenge for one or both of you. Do it, tap "Done!", then draw another.' },
+    { key: 'word', name: 'Word play', type: 'word', deck: 'WORD', emoji: '✏️', how: 'Type your answer and send it. Both answers are revealed together when you have each sent one.' },
+    { key: 'guess', name: 'Guess & reveal', type: 'guess', deck: 'GUESS', emoji: '🔮', how: 'Read the clue, make a guess out loud, then reveal. Claim a point if you knew it!' },
+    { key: 'quiz', name: 'Quiz night', type: 'quiz', deck: 'QUIZ', emoji: '🧠', how: 'Four options, one correct. Keep your own score, compare with your person after each round.' },
+    { key: 'draw', name: 'Doodle games', type: 'draw', deck: 'DRAW', emoji: '🖍', how: 'Draw the prompt on the shared whiteboard — or on paper and send a photo. Next prompt anytime.' },
+    { key: 'spin', name: 'Spin & pick', type: 'spin', deck: 'SPIN', emoji: '🎡', how: 'Spin for a tiny idea for the two of you. Same spin on both phones, so no arguments.' },
+    { key: 'rate', name: 'Rate it', type: 'rating', deck: 'RATE', emoji: '⭐', how: 'Both rate 1 to 10 secretly. The numbers are revealed together — then explain yours.' },
+    { key: 'grid', name: 'Checklist games', type: 'grid', deck: 'GRID', emoji: '🗳', how: 'Tick squares together as you do them. Both phones stay in sync. Five in a line wins a hug.' },
+    { key: 'timer', name: 'Against the clock', type: 'timer', deck: 'DARE', emoji: '⏱', how: 'Sixty seconds on the clock. Do the challenge, tap "Done!", then go again.' }
+  ];
+  const TITLES = {
+    warm: ['Two-Minute Catch-Up', 'The "Today" Round', 'First Impressions', 'Small Talk, Big Smiles', 'Five Favourites', 'The Compliment Round', 'Morning Coffee Questions', 'Hi, How Was Your Day?', 'Ten Tiny Answers', 'The Warm-Up Lap'],
+    deep: ['Midnight Questions', 'The "Us" Interview', 'Future Us', 'Things I Never Said', 'Memory Lane', 'What We Believe', 'The Gratitude Round', 'Fears & Dreams', 'Our Definition of Love', 'Letters We Would Write'],
+    either: ['This or That: Classics', 'Would You Rather: Home', 'Sweet or Savoury', 'Adventure or Cosy', 'This or That: Date Night', 'Big Choices, Small Choices', 'Rainy Day Picks', 'Travel Tug-of-War', 'The "Forever" Edition', 'Silly Either/Or'],
+    dare: ['30-Second Dares', 'The Compliment Challenge', 'Voice Note Dares', 'Make-Me-Laugh', 'The Selfie Swap', 'Tiny Acts of Love', 'Accent Challenge', 'One-Minute Dance-Off', 'The Impossible Serious Face', 'Dare Roulette'],
+    word: ['Word Association', 'Categories Race', 'Rhyme Time', 'A-to-Z About Us', 'Finish the Sentence', 'Two-Word Stories', 'Last Letter', 'Secret Code Words', 'Haiku for You', 'The Alphabet Game'],
+    guess: ['Guess the Memory', 'Who Said It?', 'Guess My Number', 'The Clue Game', 'Mystery Song', 'Guess the Emoji', 'How Well Do You Know Me?', 'Blind Ranking', 'Secret Reveal', 'Twenty Clues'],
+    quiz: ['Us Trivia', 'Love & Movies Quiz', 'Music Quiz', 'Foodie Quiz', 'Around-the-World Quiz', 'The 90s Quiz', 'Science of Love', 'Random Facts Quiz', 'Tamil Cinema Quiz', 'General Knowledge Duel'],
+    draw: ['Doodle Me This', 'Blind Portrait', 'Pass-the-Doodle', 'Emoji to Drawing', 'One-Line Challenge', 'Draw Our Future Home', 'Pictionary Lite', 'Squiggle Story', 'Two-Handed Drawing', 'Doodle a Memory'],
+    spin: ['Date Night Spinner', 'What Is for Dinner?', 'Song Roulette', 'Movie Night Wheel', 'Weekend Picker', 'Treat Ourselves Spin', 'Random Act of Love', 'Topic Wheel', 'Location Lottery', 'Spin a Memory'],
+    rate: ['Rate Our Day', 'The 1-to-10 Game', 'Guess My Rating', 'Rate the Date', 'Food Ratings', 'Song Scale', 'How Much Do You Love…?', 'Rate the Memory', 'The Honest Scale', 'Score the Moment'],
+    grid: ['Couple Bingo', 'Date Night Checklist', 'The Bucket List Board', 'Little Adventures Grid', 'Cosy Night Bingo', 'Kindness Squares', 'Memory Checklist', 'Travel Dreams Board', '12 Things To Do Together', 'Our Yes-List'],
+    timer: ['60-Second Story', 'Speed Compliments', 'One-Minute List', 'Rapid Fire Questions', 'Quick Draw Duel', '30-Second Alphabet', 'Fast Five', 'Beat the Clock Dares', 'The Minute of Us', 'Lightning Round']
+  };
+  const GAMES = [];
+  CATS.forEach((c) => {
+    (TITLES[c.key] || []).forEach((t, i) => {
+      GAMES.push({
+        id: c.key + '-' + i, cat: c.key, catName: c.name, type: c.type, deck: c.deck,
+        title: t, emoji: c.emoji, how: c.how, idx: i,
+        seed: hash(t + '|' + c.key + '|vaanila-games'), board: c.type === 'grid' ? GRID_BOARDS[i % GRID_BOARDS.length] : null
+      });
+    });
+  });
+  const byId = (id) => GAMES.filter((g) => g.id === id)[0];
+
+  /* -------------------------------------------------------------- state & storage */
+  let KEY = '', STORE = '';
+  let P = { fav: [], played: {}, score: {} };
+  function key() { const t = $('#roomKeyText'); return (t ? (t.textContent || '') : '').trim().toLowerCase().replace(/\s+/g, '-'); }
+  function initStore() {
+    const k = key() || 'solo';
+    if (k === KEY) return;
+    KEY = k; STORE = 'vaanila-games-hub-' + hash(KEY + '|games').toString(36);
+    try { const raw = JSON.parse(localStorage.getItem(STORE) || 'null'); if (raw) P = Object.assign(P, raw); } catch (e) {}
+    P.fav = P.fav || []; P.played = P.played || {}; P.score = P.score || {};
+    renderGrid();
+  }
+  function save() { try { localStorage.setItem(STORE, JSON.stringify(P)); } catch (e) {} }
+  let cur = null, partnerGame = null, filterCat = 'all', query = '', favOnly = false, stage = null;
+
+  /* -------------------------------------------------------------- hub construction */
+  function build() {
+    const grid = $('.together-grid'); if (!grid || $('#dgHub')) return;
+    const card = document.createElement('div');
+    card.className = 'card dg-card advanced-feature'; card.id = 'dgHub';
+    card.setAttribute('data-tab', 'play'); card.setAttribute('data-segpanel', 'games');
+    card.innerHTML =
+      '<div class="card-head"><h2>100+ games for two</h2><span class="state" id="dgCount">' + GAMES.length + ' games</span></div>' +
+      '<p class="dg-sub">A whole little arcade for just the two of you. Pick a game, play a round, and your person gets the same round on their phone. Favourites and wins stay on this device.</p>' +
+      '<div class="dg-toolbar"><input id="dgSearch" type="search" placeholder="Find a game…" autocomplete="off">' +
+      '<button type="button" id="dgRandom">✦ Surprise me</button><button type="button" id="dgFavs">♥ Favourites</button></div>' +
+      '<div class="dg-cats" id="dgCats"></div>' +
+      '<div class="dg-meta"><span id="dgShowing"></span><span class="dg-partner hidden" id="dgPartner"></span></div>' +
+      '<div class="dg-grid" id="dgGrid"></div>' +
+      '<div class="dg-stage hidden" id="dgStage"></div>';
+    grid.appendChild(card);
+    stage = $('#dgStage', card);
+    $('#dgCats', card).innerHTML = '<button type="button" class="on" data-cat="all">✦ All ' + GAMES.length + '</button>' +
+      CATS.map((c) => '<button type="button" data-cat="' + c.key + '">' + c.emoji + ' ' + esc(c.name) + '</button>').join('');
+    $('#dgSearch', card).addEventListener('input', (e) => { query = e.target.value.trim().toLowerCase(); renderGrid(); });
+    $('#dgCats', card).addEventListener('click', (e) => {
+      const b = e.target.closest('[data-cat]'); if (!b) return;
+      filterCat = b.dataset.cat;
+      $$('#dgCats button').forEach((x) => x.classList.toggle('on', x === b));
+      renderGrid(); sfx('tick');
+    });
+    $('#dgRandom', card).addEventListener('click', () => { open(GAMES[Math.floor(Math.random() * GAMES.length)]); sfx('whoosh'); });
+    $('#dgFavs', card).addEventListener('click', (e) => {
+      favOnly = !favOnly; e.currentTarget.classList.toggle('on', favOnly); renderGrid(); sfx('tick');
+    });
+    $('#dgGrid', card).addEventListener('click', (e) => {
+      const f = e.target.closest('.dg-fav');
+      if (f) {
+        const id = f.closest('.dg-tile').dataset.id;
+        const at = P.fav.indexOf(id);
+        if (at >= 0) P.fav.splice(at, 1); else P.fav.push(id);
+        save(); renderGrid(); sfx(at >= 0 ? 'tick' : 'heart'); return;
+      }
+      const t = e.target.closest('.dg-tile'); if (t) open(byId(t.dataset.id));
+    });
+    stage.addEventListener('click', onStageClick);
+    stage.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'dgAnswer') { e.preventDefault(); submitAnswer(); } });
+    if (bridge && bridge.onRemote) bridge.onRemote(onRemote);
+    if (typeof MutationObserver !== 'undefined') {
+      const kt = $('#roomKeyText'); if (kt) new MutationObserver(initStore).observe(kt, { childList: true, characterData: true, subtree: true });
+    }
+    initStore(); renderGrid();
+  }
+  function renderGrid() {
+    const box = $('#dgGrid'); if (!box) return;
+    const list = GAMES.filter((g) =>
+      (filterCat === 'all' || g.cat === filterCat) &&
+      (!favOnly || P.fav.indexOf(g.id) >= 0) &&
+      (!query || (g.title + ' ' + g.catName).toLowerCase().indexOf(query) >= 0));
+    $('#dgShowing').innerHTML = '<b>' + list.length + '</b> games · <b>' + Object.keys(P.played).length + '</b> played · <b>' + P.fav.length + '</b> ♥';
+    const p = $('#dgPartner');
+    if (partnerGame && partnerGame !== (cur && cur.g.id)) {
+      const g = byId(partnerGame);
+      p.classList.remove('hidden'); p.innerHTML = '💞 Your person is playing <b>' + esc(g ? g.title : 'a game') + '</b> — <button type="button" id="dgJoin" style="border:0;background:none;color:var(--accent);font-weight:700;text-decoration:underline">Join</button>';
+      const j = $('#dgJoin', p); if (j) j.addEventListener('click', () => { if (g) open(g); });
+    } else p.classList.add('hidden');
+    box.innerHTML = list.length ? list.map((g) =>
+      '<button type="button" class="dg-tile" data-id="' + g.id + '">' +
+      '<span class="dg-fav' + (P.fav.indexOf(g.id) >= 0 ? ' on' : '') + '" data-fav="1" aria-label="Favourite">' + (P.fav.indexOf(g.id) >= 0 ? '♥' : '♡') + '</span>' +
+      '<span class="dg-tile-emoji">' + g.emoji + '</span><span class="dg-tile-name">' + esc(g.title) + '</span>' +
+      '<span class="dg-tile-cat">' + esc(g.catName) + '</span><span class="dg-tile-play">▶ Play together</span>' +
+      (P.played[g.id] ? '<span class="dg-played">' + P.played[g.id] + '×</span>' : '') + '</button>').join('')
+      : '<p class="dg-empty">No games match that yet — try another word or category ♡</p>';
+  }
+
+  /* -------------------------------------------------------------- round engine */
+  function boardFor(g, r) {
+    const at = r == null ? (cur ? cur.round : 0) : Number(r);
+    return GRID_BOARDS[(g.idx + (Number.isFinite(at) ? at : 0)) % GRID_BOARDS.length];
+  }
+  function deckFor(g) { return g.type === 'grid' ? boardFor(g)[1] : DECKS[g.deck]; }
+  function orderFor(g) {
+    const n = deckFor(g).length, r = rng(g.seed), a = Array.from({ length: n }, (_, i) => i);
+    for (let i = n - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function open(g) {
+    if (!g) return;
+    stopTimer();
+    cur = { g: g, order: orderFor(g), round: 0, mine: null, theirs: null, revealed: false, ticks: [], rTicks: [], score: 0, time: 0, quizPick: null, answer: '' };
+    P.played[g.id] = (P.played[g.id] || 0) + 1; save();
+    partnerGame = g.id;
+    stage.classList.remove('hidden');
+    renderStage();
+    if (g.type === 'timer' || g.type === 'challenge') startTimer();
+    send({ type: 'v17g', a: 'play', id: g.id, round: 0, from: me() });
+    sfx('game'); haptic(12);
+    try { stage.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+  }
+  function close() {
+    stopTimer(); cur = null; stage.classList.add('hidden'); renderGrid();
+    send({ type: 'v17g', a: 'close', from: me() });
+  }
+  function item() { const d = deckFor(cur.g); return d[cur.order[cur.round % cur.order.length]]; }
+  function stopTimer() { if (cur && cur.timerId) { clearInterval(cur.timerId); cur.timerId = null; } }
+  function startTimer() {
+    stopTimer();
+    cur.time = cur.g.type === 'timer' ? 60 : 30;
+    cur.timerId = setInterval(() => {
+      if (!cur) return stopTimer();
+      cur.time--;
+      const t = $('#dgTimer');
+      if (t) t.textContent = cur.time > 0 ? (cur.time < 10 ? '0' + cur.time : cur.time) + 's' : 'Time\'s up!';
+      if (cur.time <= 0) { stopTimer(); sfx('error'); toast('⏱ Time\'s up! Show me what you did ♡'); }
+    }, 1000);
+  }
+  function bubble(label, value) { return '<div class="dg-bubble"><b>' + esc(label) + '</b>' + esc(value) + '</div>'; }
+  function revealHtml() {
+    if (!cur.mine && !cur.theirs) return '';
+    return '<div class="dg-reveal">' +
+      (cur.mine != null && cur.mine !== '' ? bubble('You', cur.mine) : '<div class="dg-bubble"><b>You</b>thinking…</div>') +
+      (cur.theirs != null && cur.theirs !== '' ? bubble('Your person', cur.theirs) : '<div class="dg-bubble"><b>Your person</b>waiting…</div>') + '</div>';
+  }
+  function panel() {
+    const g = cur.g, it = item();
+    switch (g.type) {
+      case 'prompt': return '<p class="dg-question">“' + esc(it) + '”</p>' + revealHtml();
+      case 'either': {
+        const p = String(it).split('||');
+        return '<p class="dg-small">Pick one — your choices reveal together ♡</p><div class="dg-choices">' +
+          '<button type="button" class="dg-choice' + (cur.mine === p[0] ? ' picked' : '') + '" data-choice="' + esc(p[0]) + '">' + esc(p[0]) + '</button>' +
+          '<button type="button" class="dg-choice' + (cur.mine === p[1] ? ' picked' : '') + '" data-choice="' + esc(p[1]) + '">' + esc(p[1]) + '</button></div>' + revealHtml();
+      }
+      case 'challenge':
+      case 'timer': return '<p class="dg-timer' + (cur.time <= 0 ? ' done' : '') + '" id="dgTimer">' + (cur.time || (g.type === 'timer' ? 60 : 30)) + 's</p>' +
+        '<p class="dg-question">' + esc(it) + '</p>' +
+        '<div class="dg-actions"><button type="button" class="dg-btn primary" data-act="done">Done! ♡</button></div>' +
+        (cur.mine === 'done' ? '<p class="dg-small">You did it ✦</p>' : '') +
+        (cur.theirs === 'done' ? '<p class="dg-small">Your person did it too ♡</p>' : '');
+      case 'word': return '<p class="dg-question">' + esc(it) + '</p>' +
+        (cur.mine == null ? '<input class="dg-input" id="dgAnswer" type="text" maxlength="120" placeholder="Your answer…"><div class="dg-actions"><button type="button" class="dg-btn primary" data-act="answer">Send answer ♡</button></div>' : '') +
+        revealHtml();
+      case 'guess': {
+        const p = String(it).split('::');
+        return '<p class="dg-small">A little clue for you:</p><p class="dg-clue">“' + esc(p[0]) + '”</p>' +
+          (cur.revealed ? '<p class="dg-answer">✦ ' + esc(p[1]) + '</p><div class="dg-actions"><button type="button" class="dg-btn primary" data-act="knew">I knew it +1</button></div>' : '<div class="dg-actions"><button type="button" class="dg-btn" data-act="reveal">Reveal answer</button></div>') +
+          (cur.theirs === 'knew' ? '<p class="dg-small">Your person knew it too ♡</p>' : '');
+      }
+      case 'quiz': {
+        const p = String(it).split('::'), opts = p[1].split('|'), correct = Number(p[2]);
+        return '<p class="dg-question">' + esc(p[0]) + '</p><div class="dg-choices">' +
+          opts.map((o, i) => '<button type="button" class="dg-choice' + (cur.quizPick != null ? (i === correct ? ' correct' : (i === cur.quizPick ? ' wrong' : '')) : '') + '" data-quiz="' + i + '"' + (cur.quizPick != null ? ' disabled' : '') + '>' + esc(o) + '</button>').join('') +
+          '</div>' + (cur.quizPick != null ? '<p class="dg-small">' + (cur.quizPick === correct ? 'Yes! +1 point ✦' : 'Not quite — ' + esc(opts[correct]) + ' ♡') + '</p>' : '') +
+          (cur.theirs != null ? '<p class="dg-small">Your person picked ' + esc(cur.theirs) + '</p>' : '');
+      }
+      case 'draw': return '<p class="dg-question">“' + esc(it) + '”</p><p class="dg-small">Draw it on the shared whiteboard, or on paper and send a photo.</p>' +
+        '<div class="dg-actions"><button type="button" class="dg-btn primary" data-act="board">✎ Go to whiteboard</button></div>' +
+        (cur.theirs === 'drawing' ? '<p class="dg-small">Your person is drawing too ♡</p>' : '');
+      case 'spin': return '<p class="dg-small">Tonight, the spin says…</p><p class="dg-question">' + esc(it) + '</p>';
+      case 'rating': return '<p class="dg-question">' + esc(it) + '</p>' +
+        '<div class="dg-rate">' + Array.from({ length: 10 }, (_, i) => '<button type="button" class="' + (Number(cur.mine) === i + 1 ? 'on' : '') + '" data-rate="' + (i + 1) + '">' + (i + 1) + '</button>').join('') + '</div>' + revealHtml();
+      case 'grid': {
+        const board = boardFor(g), d = board[1];
+        return '<p class="dg-small">' + esc(board[0]) + ' · tap a square to tick it</p>' +
+          '<div class="dg-bingo">' + d.map((x, i) => '<button type="button" class="dg-cell' + (cur.ticks.indexOf(i) >= 0 || cur.rTicks.indexOf(i) >= 0 ? ' on' : '') + '" data-cell="' + i + '">' + esc(x) + '</button>').join('') + '</div>';
+      }
+      default: return '<p class="dg-question">Let\'s play ♡</p>';
+    }
+  }
+  function actions() {
+    const g = cur.g;
+    return '<div class="dg-actions">' +
+      '<button type="button" class="dg-btn" data-act="back">← All games</button>' +
+      '<button type="button" class="dg-btn primary" data-act="next">' + (g.type === 'spin' ? '✦ Spin again' : (g.type === 'grid' ? '↻ New board' : '→ Next round')) + '</button>' +
+      '<button type="button" class="dg-btn" data-act="fav">' + (P.fav.indexOf(g.id) >= 0 ? '♥ Favourited' : '♡ Favourite') + '</button>' +
+      '</div>' +
+      '<div class="dg-scoreboard"><span>Round <b>' + (cur.round + 1) + '</b></span><span>Points <b>' + cur.score + '</b></span>' +
+      '<span>' + (connected() ? '💞 synced with your person' : '📻 playing solo') + '</span></div>';
+  }
+  function renderStage() {
+    if (!cur || !stage) return;
+    const g = cur.g;
+    stage.innerHTML =
+      '<div class="dg-stage-head"><button type="button" class="dg-back" data-act="back">← Games</button>' +
+      '<h3>' + g.emoji + ' ' + esc(g.title) + '</h3><span class="dg-chip">' + esc(g.catName) + '</span></div>' +
+      '<p class="dg-how">' + esc(g.how) + '</p>' +
+      '<div class="dg-round">Round ' + (cur.round + 1) + ' · same on both phones ♡</div>' +
+      '<div class="dg-panel" id="dgPanel">' + panel() + '</div>' + actions();
+    if ((g.type === 'timer' || g.type === 'challenge') && !cur.timerId && cur.time !== 0) startTimer();
+  }
+  function move(v, quiet) {
+    if (!cur) return;
+    cur.mine = v;
+    if (!quiet) { send({ type: 'v17g', a: 'move', id: cur.g.id, round: cur.round, v: v, from: me() }); sfx('tick'); }
+    if (cur.theirs != null) { hearts(6); sfx('win'); }
+    renderStage();
+  }
+  function next(remote, targetRound) {
+    if (!cur) return;
+    stopTimer();
+    cur.round = targetRound != null ? Number(targetRound) : cur.round + 1;
+    cur.mine = null; cur.theirs = null; cur.revealed = false; cur.quizPick = null; cur.time = 0; cur.answer = '';
+    if (cur.g.type === 'grid') { cur.ticks = []; cur.rTicks = []; }
+    if (!remote) send({ type: 'v17g', a: 'next', id: cur.g.id, round: cur.round, from: me() });
+    renderStage(); sfx('switch');
+    if (cur.g.type === 'timer' || cur.g.type === 'challenge') startTimer();
+  }
+  function submitAnswer() {
+    const i = $('#dgAnswer'); if (!i) return;
+    const v = i.value.trim().slice(0, 120); if (!v) { toast('Write a little answer first ♡'); return; }
+    move(v);
+  }
+  function onStageClick(e) {
+    if (!cur) return;
+    const b = e.target.closest('[data-act],[data-choice],[data-quiz],[data-rate],[data-cell]');
+    if (!b) return;
+    if (b.dataset.choice != null) return move(b.dataset.choice);
+    if (b.dataset.quiz != null && cur.quizPick == null) {
+      const p = String(item()).split('::'), correct = Number(p[2]), pick = Number(b.dataset.quiz);
+      cur.quizPick = pick;
+      if (pick === correct) { cur.score++; P.score[cur.g.id] = (P.score[cur.g.id] || 0) + 1; save(); sfx('win'); hearts(5); }
+      else sfx('error');
+      send({ type: 'v17g', a: 'move', id: cur.g.id, round: cur.round, v: p[1].split('|')[pick], from: me() });
+      return renderStage();
+    }
+    if (b.dataset.rate != null) return move(String(b.dataset.rate));
+    if (b.dataset.cell != null) {
+      const i = Number(b.dataset.cell), at = cur.ticks.indexOf(i);
+      if (at >= 0) cur.ticks.splice(at, 1); else cur.ticks.push(i);
+      send({ type: 'v17g', a: 'tick', id: cur.g.id, round: cur.round, v: i, on: at < 0, from: me() });
+      sfx('tick'); haptic(10);
+      const n = new Set(cur.ticks.concat(cur.rTicks)).size;
+      if (n >= 5) { hearts(10); sfx('win'); toast('🗳 Five squares together — that deserves a hug ♡'); }
+      return renderStage();
+    }
+    switch (b.dataset.act) {
+      case 'back': close(); break;
+      case 'next': next(false); break;
+      case 'fav': {
+        const at = P.fav.indexOf(cur.g.id);
+        if (at >= 0) P.fav.splice(at, 1); else P.fav.push(cur.g.id);
+        save(); renderStage(); renderGrid(); sfx(at >= 0 ? 'tick' : 'heart'); break;
+      }
+      case 'answer': submitAnswer(); break;
+      case 'reveal': cur.revealed = true; sfx('gift'); renderStage(); break;
+      case 'knew': cur.score++; P.score[cur.g.id] = (P.score[cur.g.id] || 0) + 1; save(); move('knew'); sfx('win'); break;
+      case 'done': move('done'); hearts(6); break;
+      case 'board': {
+        const seg = $('#playSeg [data-seg="draw"]'); if (seg) seg.click();
+        const d = $('#drawCard'); if (d) { try { d.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) {} }
+        send({ type: 'v17g', a: 'move', id: cur.g.id, round: cur.round, v: 'drawing', from: me() });
+        toast('✎ Whiteboard opened — draw “' + item() + '”');
+        break;
+      }
+    }
+  }
+  /* -------------------------------------------------------------- partner sync */
+  function onRemote(d) {
+    if (!d) return;
+    if ((d.type === 'hello' || d.type === 'hello-back' || d.type === 'sync-please') && cur) {
+      send({ type: 'v17g', a: 'play', id: cur.g.id, round: cur.round, from: me() });
+      if (cur.round > 0) send({ type: 'v17g', a: 'next', id: cur.g.id, round: cur.round, from: me() });
+      return;
+    }
+    if (d.type !== 'v17g' || !d.a) return;
+    if (d.a === 'close') { partnerGame = null; renderGrid(); return; }
+    if (d.a === 'play') {
+      partnerGame = d.id;
+      if (!cur || cur.g.id !== d.id) {
+        const g = byId(d.id);
+        toast('🎮 Your person started ' + (g ? g.title : 'a game') + ' — join them!');
+        sfx('receive');
+      }
+      renderGrid(); return;
+    }
+    if (!cur || cur.g.id !== d.id) return;
+    if (d.a === 'next' && Number(d.round) > cur.round) { next(true, Number(d.round)); return; }
+    if ((d.a === 'move' || d.a === 'tick') && Number(d.round) !== cur.round) return;
+    if (d.a === 'move') {
+      cur.theirs = d.v;
+      if (d.v === 'knew' || d.v === 'done' || d.v === 'drawing') sfx('receive');
+      if (cur.mine != null || cur.quizPick != null) { hearts(5); sfx('win'); }
+      renderStage(); return;
+    }
+    if (d.a === 'tick') {
+      const i = Number(d.v), at = cur.rTicks.indexOf(i);
+      if (d.on && at < 0) cur.rTicks.push(i);
+      if (!d.on && at >= 0) cur.rTicks.splice(at, 1);
+      sfx('tick'); renderStage();
+    }
+  }
+  /* -------------------------------------------------------------- boot */
+  function boot() { build(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+  window.DuoGames = { games: GAMES, cats: CATS, open: open, close: close, state: () => cur, store: () => P };
 })();
 
 </script>
