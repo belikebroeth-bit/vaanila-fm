@@ -1,7 +1,7 @@
 # 📻 Vaanila FM
 
 > **Two skies. One frequency.**
-> A private radio for two people — themed after the Tamil film *Irandu Vaanam* (2026).
+> An immersive private radio for two people — themed after the Tamil film *Irandu Vaanam* (2026).
 
 Enter the **same private key** on both phones and talk live by voice + text.
 Only people who know the key meet on that frequency. There is no public room,
@@ -26,43 +26,101 @@ The first person to join becomes the host sky; the second person joins them.
 
 > இரண்டு வானம், ஒரே அலைவரிசை — *Two skies, one wave.*
 
-## 🎙️ Features
+## 🌸 What's new — the "Pressed Flowers" rework (v19)
+
+A softer, floral love-themed UI replacing the aurora look — deliberately
+*slight*: warm paper, faded petals, ink-line botanicals and rose-gold accents
+instead of neon. Built for **phone and desktop** alike.
+
+- **Fresh floral UI** — ivory/blush paper with a faint botanical wallpaper,
+  drifting watercolour blooms, a handful of slow falling petals, hand-drawn
+  vine corners, warm gold FM dial, cream cards with hairline rose borders and
+  pressed-flower doodles. Light, calm and readable.
+- **Four shared gardens** — Blush, Peony, Wild sage and Lilac dusk. Pick one
+  with the 🌸 button in the header; when you're tuned in together, the garden
+  changes on **both** screens at once.
+- **Sound effects everywhere** — a tiny procedural Web Audio engine (no audio
+  files, no downloads): dial static while typing, tuning chime, tap, tab switch,
+  message sent/received, connect/disconnect fanfare, mic toggle, reactions,
+  gifts unwrapping, ring, notes and game moves. Toggle with 🔊 in the header;
+  the choice is remembered.
+- **Signal HUD** — a breathing flower orb with live signal bars that follow the
+  real microphone equalizer, plus connection state at a glance.
+- **Feelings & heartbeat (synced)** — send a 💗 Hug, 😘 Kiss, ✨ Sparkle or
+  🌙 Good night, or a full-screen 💓 Heartbeat. Your person gets the animation,
+  the sound and a haptic pulse through the existing private data channel —
+  no new server involved.
+- **No touch wave** — the ripple/wave that used to appear wherever you placed
+  your finger is gone. Taps now only give gentle button feedback; no cursor
+  glow, no water-ripple on pointer-down, on phone or desktop.
+- **Genuinely responsive** — on phones: full-height Talk/Chat panels, a
+  floating glass tab bar, compact composer and safe-area spacing. On tablets:
+  a two-column card layout. On desktops (1024px+): a wider two-column lobby,
+  **all sections visible at once** in a two-column room grid, a sticky top
+  garden nav that jumps & spotlights a section, bigger type, hover states and
+  more room for the whiteboard, games and gift shelves. Reduced-motion is
+  respected everywhere.
+
+Everything from before is still here:
 
 - **Live voice** between the two devices (WebRTC, peer-to-peer)
-- **Real-time text chat** with names and timestamps
-- **Mic mute toggle**, partner volume slider, speaking indicator + live equalizer
+- **Real-time text chat** with names, replies, reactions, edit/delete, stickers,
+  GIFs, photos, videos and voice notes
+- **Mic mute toggle**, partner volume, speaking indicator + live equalizer
+- **Music together** — shared link player, synced soundscapes (rain / waves / night)
+- **Play together** — live shared whiteboard, Hall of Frames, five games
+  (Ludo, Chess, Tic-Tac-Toe, Memory Match, Connect Four)
+- **Gifts** — daily love coins, 1,000+ item gift store, wrapped link gifts,
+  unwrap ceremony and collection shelf
+- **Miss-you notes + phone notifications** — leave a note when your person is
+  offline; it waits up to 7 days on the optional mailbox server and pings their
+  phone (see `DEPLOY-MISS-YOU.md`)
+- **Sealed with love** — time-locked letters and a "Reasons I love you" jar
+- **Together** — day counter, streak, daily question, memory poster
+- **Invite & modes** — WhatsApp link, QR code, Tamil, simple mode, app-lock PIN
 - **Private by design** — the key is never saved on the device, nothing is recorded
-- **Copy-key button** to share your frequency with your person
-- Works on phone browsers — no app install, no sign-up
-- **Miss-you notes + phone notifications** — leave a note when your person is offline; it waits up to 7 days on the mailbox server and pings their phone (see `DEPLOY-MISS-YOU.md`)
+- Installable on the home screen (PWA) — no app store, no sign-up
 
 ## 🛠️ Tech
 
-- Plain HTML / CSS / JavaScript frontend — **no build step**. Optional tiny Node mailbox backend (`backend/`) for miss-you notes + Web Push
-- [PeerJS](https://peerjs.com/) (WebRTC) for the direct voice + data connection
-- STUN servers for network traversal
-- Hosted free on **GitHub Pages** (HTTPS — required for microphone access)
+- **Single self-contained `index.html`** — plain HTML / CSS / JavaScript,
+  **no build step**, no CDN for the app logic (PeerJS and the QR generator are
+  inlined). Google Fonts are the only optional network request.
+- Art, sound effects, animations and the whole design system are generated in
+  the page: Web Audio synthesis, canvas pollen specks, CSS petals and blooms.
+- [PeerJS](https://peerjs.com/) (WebRTC) for the direct voice + data connection,
+  with STUN servers for network traversal.
+- Optional tiny Node mailbox backend for miss-you notes + Web Push.
+- Hosted free on **GitHub Pages** or **Render** (HTTPS — required for microphone).
+
+### Files in this repo
+
+```
+index.html            — the whole app (structure, design system, logic, inlined libs & art)
+sw.js                 — service worker (phone notifications + offline shell cache)
+manifest.webmanifest  — installable web-app manifest
+icon-180/192/512.png  — PWA / home-screen icons
+render.yaml           — Render Blueprint (free static site)
+DEPLOY-MISS-YOU.md    — optional mailbox + Web Push setup guide
+README.md, LICENSE    — docs & MIT license
+```
 
 ## 🚀 Deploy on GitHub Pages
 
-### Option A — Upload in the browser (easiest, ~2 minutes)
-
 1. Go to [github.com/new](https://github.com/new) and create a repository
    named **`vaanila-fm`**, set to **Public**.
-2. On the new repo page, click **uploading an existing file**.
-3. Drag in `index.html`, `README.md`, `.nojekyll` — and the `.github` folder
-   (or unzip `vaanila-fm-github.zip` and upload everything inside).
-4. Commit the upload.
-5. In the repo, go to **Settings → Pages**:
+2. Upload `index.html`, `sw.js`, `manifest.webmanifest`, the icons and
+   `.nojekyll` (or push this repository with `git`).
+3. In the repo, go to **Settings → Pages**:
    - **Source:** *Deploy from a branch*
    - **Branch:** `main` · **Folder:** `/ (root)`
    - Click **Save**.
-6. Wait 1–2 minutes, then open your live site:
+4. Wait 1–2 minutes, then open your live site:
    **`https://YOUR-USERNAME.github.io/vaanila-fm/`**
-7. Share that link with your person. Open it on **both** phones, enter the
+5. Share that link with your person. Open it on **both** phones, enter the
    same key on both, and allow the microphone → you're on air. 🎧
 
-### Option B — Git command line
+Or with the command line:
 
 ```bash
 git init -b main
@@ -72,18 +130,7 @@ git remote add origin https://github.com/YOUR-USERNAME/vaanila-fm.git
 git push -u origin main
 ```
 
-Then enable Pages as in Option A, step 5.
-
-### Option C — GitHub Actions (already included)
-
-This repo includes `.github/workflows/pages.yml`. To use it, go to
-**Settings → Pages → Source: GitHub Actions**. Every push to `main` then
-redeploys automatically.
-
-
 ## ☁️ Deploy on Render (Free Static Site)
-
-Render is recommended if you want a permanent `onrender.com` link with free HTTPS.
 
 1. Go to [render.com](https://render.com) → **Sign in with GitHub** (approve access to this repo).
 2. Dashboard → **New → Static Site** (NOT Web Service — free web services sleep after ~15 min).
@@ -103,46 +150,15 @@ Render is recommended if you want a permanent `onrender.com` link with free HTTP
 
 Or use the included **`render.yaml`** Blueprint (**New → Blueprint**) — choose one method, not both. Every push to `main` on GitHub then auto-deploys.
 
-
 ## 📬 Miss-you notes (optional backend)
 
 If your person isn't online, you can leave a **miss-you note** (optional short
-text) from the "Miss you, whenever" card. The note waits on the small mailbox
-server (`backend/`, free Render Web Service) keyed by a one-way hash of your
-private key — the key itself is never sent — and the next time your person
-tunes in on the same frequency it appears in their **Missed notes** inbox.
+text) from the Notes tab. The note waits on the small mailbox server keyed by a
+one-way hash of your private key — the key itself is never sent — and the next
+time your person tunes in on the same frequency it appears in their inbox.
 Phones that tap **Notify my phone** also get a real Web Push notification,
 even with the page closed (Android Chrome; iPhone via Home-Screen install).
-See **[DEPLOY-MISS-YOU.md](DEPLOY-MISS-YOU.md)** for the 10-minute, one-time setup.
-
-## 🎨 Updated UI (v5 — painted doodles)
-
-The interface is a hand-painted sky with ink doodles (sun, moon, birds, hills,
-music notes), taped-paper cards with sketchy borders and handwritten notes,
-over the faceless painted figures from the film's painted-poster style.
-
-The interface now follows the approved reference design: a hand-painted mint-green
-sky header with a gold FM dial, serif display type, clean cream cards,
-sky-one / sky-two voice panels, and a calm messages log.
-
-```
-index.html            — page structure
-css/styles.css        — design system
-js/app.js             — voice / chat / PeerJS logic
-vendor/peerjs.min.js  — WebRTC library (vendored, no CDN needed)
-img/painted-sky.jpg   — hand-painted sky artwork (faceless figures)
-icons/                — PWA / home-screen icons
-sw.js                 — service worker (phone notifications + shell cache)
-manifest.webmanifest  — installable web-app manifest
-backend/server.js     — mailbox server (miss-you notes + Web Push)
-js/config.js          — mailbox server URL
-render.yaml           — Render Blueprint (free static site)
-```
-
-> **Updating an existing GitHub repo in one step:** the single-file build
-> (`vaanila-fm-single-file/index.html`, styles/scripts/photo inlined) can
-> replace the root `index.html` on its own. Render publishes the repo
-> root, so the new UI goes live with no other files changed.
+See **[DEPLOY-MISS-YOU.md](DEPLOY-MISS-YOU.md)** for the one-time setup.
 
 ## 💻 Run locally
 
@@ -152,7 +168,7 @@ python3 -m http.server 8000
 ```
 
 > Note: browsers only allow microphone access on **HTTPS** pages
-> (or `localhost`). That's why GitHub Pages is perfect for this app.
+> (or `localhost`). That's why GitHub Pages / Render is perfect for this app.
 
 ## 📱 Using it with your person
 
@@ -160,6 +176,8 @@ python3 -m http.server 8000
   open — but **miss-you notes** (optional mailbox backend) can be left while
   your person is offline and delivered next time they tune in.
 - Use **Chrome / Edge / Safari**. Allow mic permission when prompted.
+- Sound effects start after your first tap (browser autoplay rules). Tap 🔊 to
+  mute them, 🌸 to change the garden.
 - Voice normally connects directly between the phones after a quick
   signalling handshake — conversations are not recorded anywhere.
 
@@ -170,7 +188,10 @@ python3 -m http.server 8000
 | Mic doesn't work | Open the site via the `https://…github.io` link (not a downloaded file), tap the lock icon → allow Microphone, then reload |
 | "Waiting for your sky…" forever | Make sure **both** devices entered the *exact same* key and both tapped **Tune In** |
 | One-way / no audio | Unmute (mic button), turn Partner Volume up, check the ringing device isn't muted; try Chrome on both phones |
+| No sound effects | Check the 🔊 button in the header and your phone's silent switch; sounds unlock after the first tap |
 | Page shows raw text / 404 | In **Settings → Pages**, confirm Branch = `main`, Folder = `/ (root)`, and wait for the build banner to turn green |
+| Old design still showing | The service worker caches the shell — pull-to-refresh once, or clear site data; the cache version is bumped with each rework |
+| Desktop looks like a phone | Use a window at least 1024px wide — the two-column layout and section nav switch on automatically |
 
 ## 📄 License
 
