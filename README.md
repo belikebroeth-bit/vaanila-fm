@@ -113,13 +113,14 @@ two of you can see it:
 - A **display picture header** at the top of the chat box: your person's DP,
   name and presence, with a **Profile** button that opens a partner-profile
   sheet (handle, bio, city, status, a shortcut to our profile and their stories).
-- **Leaving the chat is a choice**: switching tabs, a dashboard shortcut, the
-  Leave button or the phone/browser **back button** opens a gentle
-  "Are you sure you want to leave the chat?" sheet with **Stay in chat ♡** as
-  the default focus. Escape and the back button dismiss it; only **Leave chat**
-  confirms. An accidental back tap gets its own wording — "An accidental back
-  tap? Are you sure you want to leave the chat like that?" — and the history
-  entry is restored so you stay put until you decide. Messages are never lost.
+- **Moving around the notebook is frictionless**: dock tabs, rail, sheet,
+  shortcuts and dashboard tiles switch panes straight away — no confirmation.
+  Back between stations also just navigates. Only *leaving the station* asks:
+  an accidental back tap past the first station (or the **↩ Leave** button)
+  opens a gentle "An accidental back tap? Are you sure you want to leave the
+  station like that?" sheet with **Stay on air ♡** focused by default. Escape
+  or another back dismisses it, and the history entry is restored so you stay
+  put until you decide. Your notebook and messages are never lost.
 - Extras added along the way: message search, pinned message banner, copy,
   message info, seen ticks, clear-chat-for-me, typing indicator, stickers,
   photos and voice notes.
@@ -255,8 +256,8 @@ changes. `manifest.webmanifest` makes it installable on a phone.
 The rebuilt app was validated with `node --check` on every inlined script,
 css-tree parsing of the single stylesheet, a 157-check core jsdom harness
 covering every station and interaction, a 79-check accounts/profile/chat
-harness, a 47-check music/chat-DP/wallpaper/stories harness, a 34-check
-leave-chat/back-button harness (real history stack in jsdom), a 47-check
+harness, a 46-check music/chat-DP/wallpaper/stories harness, a 31-check
+leave-station/back-button harness (real history stack in jsdom), a 47-check
 Challenge-minigames harness (catalogue, all 11 engines played to a finish,
 controls, modes, cup sync) and a 34-check two-device sync simulation on a fake
 PeerJS cloud (including challenge scenes, the cup, music scenes, play/pause,
