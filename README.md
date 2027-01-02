@@ -1,13 +1,13 @@
 # 📻 Vaanila FM
 
-> **Two skies. One frequency.**
+> **Just us, on air.**
 > An immersive private radio for two people — themed after the Tamil film *Irandu Vaanam* (2026).
 
 Enter the **same private key** on both phones and talk live by voice + text.
 Only people who know the key meet on that frequency. There is no public room,
 no account, and no server that hears your conversation.
 
-![Two skies, one frequency](https://img.shields.io/badge/Vaanila_FM-Private_Radio-38BDF8?style=for-the-badge)
+![Just us, on air](https://img.shields.io/badge/Vaanila_FM-A_station_for_two-B1536B?style=for-the-badge)
 ![Hosted on GitHub Pages](https://img.shields.io/badge/Hosted-GitHub_Pages-F59E0B?style=for-the-badge)
 ![WebRTC](https://img.shields.io/badge/Voice-WebRTC-22C55E?style=for-the-badge)
 
@@ -26,44 +26,50 @@ The first person to join becomes the host sky; the second person joins them.
 
 > இரண்டு வானம், ஒரே அலைவரிசை — *Two skies, one wave.*
 
-## 🌸 What's new — the "Pressed Flowers" rework (v19)
+## ♡ What's new — the **DUO** UI
 
-A softer, floral love-themed UI replacing the aurora look — deliberately
-*slight*: warm paper, faded petals, ink-line botanicals and rose-gold accents
-instead of neon. Built for **phone and desktop** alike.
+A **complete new UI and information architecture**, built to feel like a
+little station that belongs to just the two of you: warm paper, ink typography,
+rose-copper accents, gold foil, a twin-line "one frequency" motif and a real
+app shell. No florals, no aurora ribbons, no touch wave. First-class on
+**phone and desktop**.
 
-- **Fresh floral UI** — ivory/blush paper with a faint botanical wallpaper,
-  drifting watercolour blooms, a handful of slow falling petals, hand-drawn
-  vine corners, warm gold FM dial, cream cards with hairline rose borders and
-  pressed-flower doodles. Light, calm and readable.
-- **Four shared gardens** — Blush, Peony, Wild sage and Lilac dusk. Pick one
-  with the 🌸 button in the header; when you're tuned in together, the garden
-  changes on **both** screens at once.
-- **Sound effects everywhere** — a tiny procedural Web Audio engine (no audio
-  files, no downloads): dial static while typing, tuning chime, tap, tab switch,
-  message sent/received, connect/disconnect fanfare, mic toggle, reactions,
-  gifts unwrapping, ring, notes and game moves. Toggle with 🔊 in the header;
-  the choice is remembered.
-- **Signal HUD** — a breathing flower orb with live signal bars that follow the
+- **Our little world** — a couple dashboard when you tune in: both names joined
+  by a twin-wave line, days together, love coins, photo streak, a time-of-day
+  greeting, today's photo prompt & daily question, and one-tap **Hold to hug**,
+  **Knock knock**, **Surprise box** and **Wishlist** actions.
+- **Grouped navigation** — the old 7-tab bar is replaced by a **station rail**
+  on desktop and a **bottom dock + sheet** on phones. Destinations are grouped
+  into *Tonight* (Voice, Chat, Music), *Play* (Draw, Games, Photo-a-Day &
+  Frames, Watch Together), *Keepsakes* (Gifts, Wishlist, Miss-you notes,
+  Sealed letters) and *Us* (Story, Pet, Countdowns, Reminders, Day counter).
+  Every destination drives the existing tab/segment controls and scrolls to
+  the right section, so no feature was lost.
+- **Editorial keepsake design** — Cormorant Garamond display type with DM Sans
+  UI text, cream `#f8f5f0` paper, solid `#fffdfa` cards with hairline ink
+  borders, 16px corners, quiet shadows, uppercase mono micro-labels and faint
+  signal rings instead of drifting petals or glass blur.
+- **Four shared moods** — Rosewood, Sunset, Olive and Dusk (♡ in the header).
+  They change on **both** screens when you're tuned in together.
+- **Sound effects everywhere** — the procedural Web Audio engine is unchanged:
+  dial static, tuning chime, tap, tab switch, message sent/received,
+  connect/disconnect, mic toggle, reactions, gifts, ring, notes and game
+  moves. Toggle with 🔊; the choice is remembered.
+- **Signal HUD** — a breathing heart orb with live signal bars that follow the
   real microphone equalizer, plus connection state at a glance.
-- **Feelings & heartbeat (synced)** — send a 💗 Hug, 😘 Kiss, ✨ Sparkle or
-  🌙 Good night, or a full-screen 💓 Heartbeat. Your person gets the animation,
-  the sound and a haptic pulse through the existing private data channel —
-  no new server involved.
-- **No touch wave** — the ripple/wave that used to appear wherever you placed
-  your finger is gone. Taps now only give gentle button feedback; no cursor
-  glow, no water-ripple on pointer-down, on phone or desktop.
-- **Genuinely responsive** — on phones: full-height Talk/Chat panels, a
-  floating glass tab bar, compact composer and safe-area spacing. On tablets:
-  a two-column card layout. On desktops (1024px+): a wider two-column lobby,
-  **all sections visible at once** in a two-column room grid, a sticky top
-  garden nav that jumps & spotlights a section, bigger type, hover states and
-  more room for the whiteboard, games and gift shelves. Reduced-motion is
-  respected everywhere.
+- **Feelings & heartbeat (synced)** — 💗 Hug, 😘 Kiss, ✨ Sparkle, 🌙 Good
+  night and a full-screen 💓 Heartbeat over the existing private data channel.
+- **No touch wave** — no ripple, cursor glow or pointer parallax on any screen.
+- **Genuinely responsive** — phones: bottom dock with a "More" sheet, focused
+  single-space views, generous spacing and safe-area support down to 360px.
+  Tablets: two-column card feed. Desktops (1024px+): fixed 236px station rail,
+  a centred 960px feed with **all sections visible at once** in a two-column
+  grid, section jump & spotlight, larger type and hover states; 1440px+ widens
+  both. Reduced-motion and simple mode are respected throughout.
 
 ## 🌿 Little things for two
 
-Ten small rituals, built into the floral UI. They all ride the **same private
+Ten small rituals, built into the DUO UI. They all ride the **same private
 peer link** (or the existing miss-you mailbox when your person is away), and
 their little state lives on the two phones — no new account, no new server.
 
@@ -74,9 +80,9 @@ their little state lives on the two phones — no new account, no new server.
 | Us | 📖 **Our Story** — an auto-milestone timeline (Day 1, monthiversary, first letter, first gift, first hug…) plus your own photo & text entries. ⏳ **Countdowns** — automatic every-30-days monthiversary and your own dates. 🐶 **Our Little Pet** — adopt a puppy, kitten, bunny or plant; feed and play with love coins; it grows with your care. 💌 **Gentle Reminders** — a timed note that arrives as a soft card when due, plus a mailbox nudge if your person is away. |
 | Gifts | 🎁 **Daily Surprise Box** — one free mystery gift a day, the same surprise on both phones, +100 love coins. ♥ **Wishlist** — heart store gifts so your person gets a hint; gifts sent that way arrive labelled *from your wishlist*. |
 
-The sound engine, haptics, pressed-flower palette, four shared gardens,
+The sound engine, haptics, DUO palette, four shared moods,
 responsive phone/tablet/desktop layouts, simple mode and reduced-motion
-support all apply to the new panels too.
+support all apply to these panels too.
 
 ### ♥ Wishlist — real shopping, real gifting
 
