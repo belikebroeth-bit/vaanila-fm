@@ -47,6 +47,10 @@ no legacy overrides:
   with the ✎ button and synced to your person.
 - **Compact header** (48–52px), a grouped station rail on desktop, a floating
   dock + sheet on phones, and a two-column desktop layout.
+- The phone dock is a **liquid-glass pill**: frosted blur, refractive edges and
+  a soft specular sweep. It has six tabs — **Voice, Chat, Play, Music, Us,
+  Profile** — with no Home or More; the station sheet opens from the ☰ button
+  in the header, and "Us" opens our little-world dashboard.
 - A **design craft pass** on top: a modular type/spacing scale, an illustrated
   cover-page hero with a page-number stamp, punched paper holes and a spine
   line, folded card corners, striped washi tape, title highlighter swipes,
@@ -206,7 +210,7 @@ changes. `manifest.webmanifest` makes it installable on a phone.
 ## ✅ Checks
 
 The rebuilt app was validated with `node --check` on every inlined script,
-css-tree parsing of the single stylesheet, a 157-check core jsdom harness
+css-tree parsing of the single stylesheet, a 168-check core jsdom harness
 covering every station and interaction, a 78-check accounts/profile/chat
 harness and a 27-check two-device sync simulation on a fake PeerJS cloud
 (including profile, posts, themes and message edits/deletes), duplicate-id /
