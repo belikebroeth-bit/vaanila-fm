@@ -158,6 +158,13 @@ error / whoosh / knock / heart). No copied art, no ads, no downloads.
 - **Sport & speed**: Penalty Kicks, Racing Cars
 - **Classics**: Tic Tac Toe, 5 in a Row, Casual Chess (opens the board station)
 
+Starting any game **jumps into a full-screen play surface**: the board fills
+the phone (or the browser window via the Fullscreen API where available), the
+dock and header step aside, and a small **✕ Exit** button sits in the corner.
+The phone back button, Escape and the browser's fullscreen-exit gesture all
+return to the games list; the station-exit confirmation only kicks in after
+that. The same notebook colours and sounds follow you into full screen.
+
 Each is a little canvas game with physics and touch, mouse and keyboard
 controls: paddle bounces, elastic collisions, trails and crash detection,
 pull-back shots with friction and pockets, a diving keeper, oval lap tracking,
@@ -259,7 +266,8 @@ covering every station and interaction, a 79-check accounts/profile/chat
 harness, a 46-check music/chat-DP/wallpaper/stories harness, a 31-check
 leave-station/back-button harness (real history stack in jsdom), a 47-check
 Challenge-minigames harness (catalogue, all 11 engines played to a finish,
-controls, modes, cup sync) and a 34-check two-device sync simulation on a fake
+controls, modes, cup sync), a 27-check full-screen play-surface harness
+(entry, exit, back, Escape, fullscreen API) and a 34-check two-device sync simulation on a fake
 PeerJS cloud (including challenge scenes, the cup, music scenes, play/pause,
 volume, stories, notes, profile, posts, themes and message edits/deletes),
 duplicate-id / nested-button audits and a live HTTP check. No
