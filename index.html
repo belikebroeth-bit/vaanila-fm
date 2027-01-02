@@ -988,6 +988,108 @@ body.simple .ig-overlay,body.simple .ig-play{display:none}
 @media(prefers-reduced-motion:reduce){ .dock button{transition:none} }
 body.simple .dock{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 
+
+/* ============================================================
+   20 · CHAT HEAD, MUSIC CONTROLS, STORIES & NOTES, WALLPAPER FIX
+   ============================================================ */
+
+/* chat head with partner DP + profile shortcut */
+.chat-head{
+  display:flex;align-items:center;gap:10px;padding:2px 2px 11px;margin-bottom:11px;
+  border-bottom:1.6px dashed var(--line);
+}
+.chat-dp{
+  width:46px;height:46px;flex:0 0 46px;border-radius:50%;padding:2px;overflow:visible;
+  border:2px solid var(--line);background:var(--card);display:grid;place-items:center;
+  box-shadow:2px 2px 0 rgba(43,57,71,.12);transition:transform .2s var(--ease);
+}
+.chat-dp:hover{transform:rotate(-6deg) scale(1.05)}
+.chat-dp img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.chat-dp span{font-family:var(--hand);font-size:22px;color:var(--accent)}
+.chat-dp.has-story{border:3px solid var(--accent);box-shadow:0 0 0 2px var(--hi),2px 2px 0 rgba(43,57,71,.12)}
+.chat-head-id{flex:1;min-width:0;display:flex;flex-direction:column}
+.chat-head-id b{font-family:var(--hand);font-size:17px;color:var(--chat-ink,var(--ink));line-height:1.2}
+.chat-head-id small{font-family:var(--mono);font-size:9px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)}
+#chatCard .chat-head .btn{color:var(--chat-ink,var(--ink))}
+.partner-head{display:flex;gap:14px;align-items:center;margin-bottom:6px}
+.partner-dp{
+  width:80px;height:80px;flex:0 0 80px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(140deg,var(--accent),var(--hi),var(--accent-3));padding:3px;font-size:30px;
+}
+.partner-dp img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:2px solid var(--card)}
+.partner-head .ig-names{margin-bottom:2px}
+
+/* music controls */
+.music-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:11px}
+.music-vol{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ink-2);font-family:var(--mono)}
+.music-vol input[type="range"]{width:96px;accent-color:var(--accent)}
+.music-vol input:disabled{opacity:.4}
+.music-vol span{min-width:32px}
+.player-embed audio{width:100%;padding:14px}
+
+/* custom wallpaper must beat paper patterns */
+#chatCard[data-wall="1"] .chat-log{
+  position:relative;
+  background-image:var(--chat-wall)!important;
+  background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;
+}
+#chatCard[data-wall="1"] .chat-log::before{content:"";position:absolute;inset:0;z-index:0;background:rgba(255,253,246,.18);pointer-events:none}
+#chatCard[data-wall="1"] .chat-log .msg{z-index:1}
+.theme-preview{background-size:cover;background-position:center}
+
+/* stories */
+.ig-dp.has-story{
+  padding:4px;border:none;
+  background:conic-gradient(from 210deg,var(--accent),var(--hi),var(--accent-3),var(--accent));
+  box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--accent),3px 4px 0 rgba(43,57,71,.14);
+}
+.ig-story-row{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding:12px 2px 10px}
+.ig-story-row::-webkit-scrollbar{display:none}
+.ig-story{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:5px;border:0;background:none}
+.ig-story-pic{
+  width:58px;height:58px;border-radius:50%;display:grid;place-items:center;overflow:hidden;
+  border:2.4px solid var(--accent);padding:2px;background:var(--card);font-family:var(--hand);font-size:22px;color:var(--accent);
+  transition:transform .2s var(--ease);
+}
+.ig-story:hover .ig-story-pic{transform:scale(1.06) rotate(-3deg)}
+.ig-story.me .ig-story-pic{border-style:dashed;border-color:var(--line);position:relative}
+.ig-story-pic img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.ig-story small{font-family:var(--mono);font-size:8px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}
+.ig-notes{display:flex;gap:9px;flex-wrap:wrap;padding:8px 0 4px}
+.ig-note{
+  display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:132px;max-width:220px;
+  padding:9px 12px;border:1.7px dashed var(--line);border-radius:14px;background:var(--card-2);text-align:left;
+  transition:transform .2s var(--ease);
+}
+.ig-note:hover{transform:translateY(-2px);border-color:var(--accent)}
+.ig-note span{font-size:17px}
+.ig-note b{font-family:var(--hand);font-size:13px}
+.ig-note small{font-family:var(--hand);font-size:12.5px;color:var(--ink-2);line-height:1.3;word-break:break-word}
+.ig-note.empty{opacity:.65;border-style:dashed}
+.ig-note-wait{font-family:var(--script);font-size:15px;color:var(--ink-3);padding:8px}
+.story-view{position:relative;display:flex;flex-direction:column;gap:9px}
+.story-bars{display:flex;gap:4px}
+.story-bars i{flex:1;height:3px;border-radius:99px;background:rgba(43,57,71,.16)}
+.story-bars i.on{background:var(--accent)}
+.story-bars i.seen{background:var(--ink-3)}
+.story-by{display:flex;align-items:center;gap:9px}
+.story-by b{font-family:var(--hand);font-size:15px}
+.story-by span{font-family:var(--mono);font-size:9px;color:var(--ink-3);flex:1}
+.story-media{
+  min-height:250px;display:grid;place-items:center;border-radius:var(--r-sm);overflow:hidden;
+  border:1.8px solid var(--line);
+}
+.story-media img{width:100%;max-height:420px;object-fit:contain}
+.story-text{font-family:var(--hand);font-size:25px;text-align:center;max-width:26ch;line-height:1.35;padding:20px}
+
+@media(max-width:640px){
+  .chat-dp{width:42px;height:42px;flex-basis:42px}
+  .chat-head-id b{font-size:16px}
+  .music-vol input[type="range"]{width:76px}
+  .ig-story-pic{width:52px;height:52px}
+  .story-media{min-height:210px}
+}
+
 </style>
 </head>
 <body data-pen="blush">
@@ -1143,6 +1245,11 @@ body.simple .dock{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
         <!-- CHAT -->
         <section class="pane" data-pane="chat"><div class="pane-grid">
           <div class="card wide" id="chatCard">
+            <div class="chat-head" id="chatHead">
+              <button type="button" class="chat-dp" id="chatDp" aria-label="Your person's profile"><span>♡</span></button>
+              <div class="chat-head-id"><b id="chatName">Your person</b><small id="chatPresence">waiting on our frequency</small></div>
+              <button type="button" class="btn ghost small" id="chatProfileBtn">♧ Profile</button>
+            </div>
             <div class="card-head"><h2>💬 Our chat</h2><span class="tag" id="chatTag">just us</span></div>
             <div class="chat-toolbar">
               <input class="field" id="chatSearch" type="search" placeholder="🔍 Find a message…" autocomplete="off">
@@ -1195,7 +1302,7 @@ body.simple .dock{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
             </div>
             <div class="form-row" style="margin-top:10px">
               <div><label class="label" for="thDensity">Spacing</label><select class="field" id="thDensity"><option value="cosy">Cosy</option><option value="tight">Tight</option></select></div>
-              <div><label class="label" for="thWall">Our wallpaper picture</label><button class="btn ghost small" id="thWallBtn" type="button">🖼 Choose a picture</button><input type="file" id="thWallInput" accept="image/*" class="hidden"></div>
+              <div><label class="label" for="thWall">Our wallpaper picture</label><button class="btn ghost small" id="thWallBtn" type="button">🖼 Choose a picture</button><button class="btn ghost small" id="thWallRemove" type="button">✕ Remove</button><input type="file" id="thWallInput" accept="image/*" class="hidden"></div>
             </div>
             <div class="btn-row"><button class="btn primary" id="themeSave" type="button">✎ Save &amp; share theme</button><button class="btn ghost" id="themeReset" type="button">↻ Notebook</button></div>
           </div>
@@ -1233,6 +1340,19 @@ body.simple .dock{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
             <div class="btn-row"><button class="btn ghost small" id="postPhotoBtn" type="button">📷 Upload photo</button><input type="file" id="postPhotoInput" accept="image/*" class="hidden"><button class="btn primary" id="postPublish" type="button">✦ Post to us</button></div>
             <p class="hint" id="postMsg" style="margin-top:8px"></p>
           </div>
+          <div class="card" id="storiesCard">
+            <div class="card-head"><h2>◉ Stories &amp; Notes</h2><span class="tag" id="storyTag">0 stories</span></div>
+            <p class="hint">Little 24-hour stories and short notes, just like a photo-feed — only the two of us see them.</p>
+            <div class="ig-story-row" id="igStoryRow"></div>
+            <div class="ig-notes" id="igNotes"></div>
+            <div class="btn-row">
+              <button class="btn small primary" id="storyAddBtn" type="button">＋ Add story</button>
+              <button class="btn small" id="storyViewBtn" type="button">👁 View stories</button>
+              <button class="btn small" id="noteAddBtn" type="button">✎ Add note</button>
+            </div>
+            <input type="file" id="storyPhotoInput" accept="image/*" class="hidden">
+            <p class="hint" id="storyHint" style="margin-top:8px"></p>
+          </div>
           <div class="card">
             <div class="card-head"><h2>♡ Our account details</h2><span class="tag" id="accountModeTag">guest</span></div>
             <div id="accountDetails"></div>
@@ -1245,9 +1365,16 @@ body.simple .dock{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
         <section class="pane" data-pane="music"><div class="pane-grid">
           <div class="card">
             <div class="card-head"><h2>♫ Music together</h2><span class="tag">shared link</span></div>
-            <p class="hint">Paste a YouTube or Vimeo link. It opens on both phones.</p>
+            <p class="hint">Paste a YouTube, Vimeo, Spotify, Instagram reel, X video or audio link. The same scene opens on both phones.</p>
             <div class="compose"><input class="field" id="musicInput" placeholder="https://…" autocomplete="off"><button class="btn primary" id="musicBtn" type="button">Play ♫</button></div>
             <div class="player-embed" id="musicBox" style="margin-top:11px"><p class="empty">Nothing playing yet</p></div>
+            <div class="music-controls">
+              <button class="btn small primary" id="musicPlay" type="button" disabled>▶ Play</button>
+              <button class="btn small" id="musicSync" type="button">⇄ Sync our scene</button>
+              <a class="btn small hidden" id="musicOpen" href="#" target="_blank" rel="noopener noreferrer">Open ↗</a>
+              <label class="music-vol" for="musicVol">🔊 <input type="range" id="musicVol" min="0" max="100" value="80"><span id="musicVolVal">80%</span></label>
+            </div>
+            <p class="hint" id="musicStatus" style="margin-top:8px">Pick a link above — YouTube, Vimeo, Spotify, Instagram reel, X video or an audio file.</p>
           </div>
           <div class="card">
             <div class="card-head"><h2>🌧 Soundscapes</h2><span class="tag">made live</span></div>
@@ -1562,7 +1689,7 @@ function rng(seed) { let a = seed >>> 0; return () => { a += 0x6D2B79F5; let t =
 const pick = (arr, r) => arr[Math.floor((r || Math.random)() * arr.length) % arr.length];
 
 /* ---------------------------------------------------------- 2. state */
-const LISTS = ['chat', 'frames', 'gifts', 'giftLog', 'wishes', 'letters', 'jar', 'story', 'countdowns', 'reminders', 'posts'];
+const LISTS = ['chat', 'frames', 'gifts', 'giftLog', 'wishes', 'letters', 'jar', 'story', 'countdowns', 'reminders', 'posts', 'stories', 'notes'];
 const PREFS_KEY = 'vfm2:prefs';
 function defaults() {
   const d = {
@@ -1571,7 +1698,8 @@ function defaults() {
     fav: [], played: {}, scores: {},
     photo: { streak: 0, lastDay: '' }, surprise: { day: '', idx: -1 },
     pet: { type: 'dog', hunger: 70, happy: 70, xp: 0, ts: 0 },
-    music: { url: '', embed: '', title: '' }, watch: { url: '', embed: '' }, scape: '',
+    music: { url: '', embed: '', title: '', platform: '', kind: '', control: '', playing: false, volume: 80, updated: 0 },
+    watch: { url: '', embed: '', updated: 0 }, scape: '',
     boardGame: '', gameRound: 0, removed: [],
     account: { mode: 'guest', handle: '', dp: '', created: '' },
     couple: { dp: '', bio: '', city: '', anniversary: '', ourSong: '', status: 'Together ♡', coupleName: '' },
@@ -1659,7 +1787,8 @@ function applySnapshot(s) {
   if (s.lists && typeof s.lists === 'object') {
     LISTS.forEach(k => { if (Array.isArray(s.lists[k])) s.lists[k].forEach(it => mergeItem(k, it)); });
   }
-  ['pet', 'music', 'watch'].forEach(k => { if (s[k] && typeof s[k] === 'object') S[k] = s[k]; });
+  ['pet'].forEach(k => { if (s[k] && typeof s[k] === 'object') S[k] = s[k]; });
+  ['music', 'watch'].forEach(k => { if (s[k] && typeof s[k] === 'object' && (s[k].updated || 0) >= ((S[k] || {}).updated || 0)) S[k] = s[k]; });
   if (s.couple && typeof s.couple === 'object' && (s.couple.updated || 0) >= (S.couple.updated || 0)) S.couple = s.couple;
   if (s.chatTheme && typeof s.chatTheme === 'object' && (s.chatTheme.updated || 0) >= (S.chatTheme.updated || 0)) S.chatTheme = s.chatTheme;
   if (s.account && typeof s.account === 'object') setPartnerAccount(s.account);
@@ -2279,44 +2408,102 @@ function wireChat() {
   });
 }
 function compressImage(file, max, cb) {
+  let done = false;
+  const finish = v => { if (done) return; done = true; cb(v || ''); };
+  const guard = setTimeout(() => finish(''), 6000);
+  const end = v => { clearTimeout(guard); finish(v); };
   try {
     const fr = new FileReader();
     fr.onload = () => {
       const img = new Image();
       img.onload = () => {
-        const scale = Math.min(1, max / Math.max(img.width, img.height));
-        const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(img.width * scale)); c.height = Math.max(1, Math.round(img.height * scale));
-        const cx = c.getContext('2d'); if (!cx) return cb('');
+        const scale = Math.min(1, (max || 900) / Math.max(img.width, img.height));
+        const c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(img.width * scale)); c.height = Math.max(1, Math.round(img.height * scale));
+        const cx = c.getContext('2d'); if (!cx) return end('');
         cx.drawImage(img, 0, 0, c.width, c.height);
-        cb(c.toDataURL('image/jpeg', .72));
+        try { end(c.toDataURL('image/jpeg', .76)); } catch (e) { end(''); }
       };
-      img.onerror = () => cb('');
+      img.onerror = () => end('');
       img.src = String(fr.result);
     };
-    fr.onerror = () => cb('');
+    fr.onerror = () => end('');
     fr.readAsDataURL(file);
-  } catch (e) { cb(''); }
+  } catch (e) { end(''); }
 }
 on('typing', () => { $('#typing').textContent = esc(partnerName) + ' is writing… ✎'; clearTimeout(typingTimer); typingTimer = setTimeout(() => $('#typing').textContent = '', 1800); });
 on('item', () => { /* core already merged and re-rendered */ });
 
 /* ---------------------------------------------------------- 10. music + soundscapes */
-function embedFor(url, kind) {
+function mediaFor(url) {
   const u = String(url || '').trim();
-  if (!/^https:\/\//i.test(u)) return '';
-  let m = u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/|youtube\.com\/embed\/)([\w-]{6,})/i);
-  if (m) return 'https://www.youtube-nocookie.com/embed/' + m[1] + '?rel=0';
-  m = u.match(/vimeo\.com\/(\d{5,})/i);
-  if (m) return 'https://player.vimeo.com/video/' + m[1];
-  if (kind === 'music' && /soundcloud\.com\//i.test(u)) return 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(u);
-  return '';
+  if (!/^https:\/\//i.test(u)) return null;
+  let m;
+  if ((m = u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/|youtube\.com\/embed\/|youtube\.com\/live\/)([\w-]{6,})/i)))
+    return { kind: 'youtube', platform: 'YouTube', control: 'yt', embed: 'https://www.youtube-nocookie.com/embed/' + m[1] + '?enablejsapi=1&rel=0&playsinline=1' };
+  if ((m = u.match(/vimeo\.com\/(\d{5,})/i)))
+    return { kind: 'vimeo', platform: 'Vimeo', control: 'vimeo', embed: 'https://player.vimeo.com/video/' + m[1] + '?api=1' };
+  if ((m = u.match(/open\.spotify\.com\/(track|album|playlist|episode)\/([A-Za-z0-9]{10,})/i)))
+    return { kind: 'spotify', platform: 'Spotify', control: 'embed', embed: 'https://open.spotify.com/embed/' + m[1] + '/' + m[2] };
+  if ((m = u.match(/instagram\.com\/(?:reel|reels|p|tv)\/([\w-]{4,})/i)))
+    return { kind: 'reel', platform: 'Instagram', control: 'embed', embed: 'https://www.instagram.com/' + (u.match(/\/(reel|reels|p|tv)\//i) || ['', 'p'])[1] + '/' + m[1] + '/embed' };
+  if ((m = u.match(/(?:x\.com|twitter\.com)\/[\w]+\/status\/(\d{5,})/i)))
+    return { kind: 'x', platform: 'X', control: 'embed', embed: 'https://platform.twitter.com/embed/Tweet.html?id=' + m[1] };
+  if (/soundcloud\.com\//i.test(u))
+    return { kind: 'soundcloud', platform: 'SoundCloud', control: 'embed', embed: 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(u) };
+  if (/\.(mp3|ogg|m4a|wav|aac)(\?|#|$)/i.test(u))
+    return { kind: 'audio', platform: 'Audio link', control: 'audio', embed: '', src: u };
+  return { kind: 'link', platform: 'Link', control: 'link', embed: '' };
+}
+function embedFor(url, kind) { const m = mediaFor(url); return m && m.embed ? m.embed : ''; }
+function musicIframe() {
+  const m = S.music || {}, frame = $('#musicFrame');
+  return frame ? frame : null;
+}
+function musicApply(a, v) {
+  const m = S.music || {}, frame = $('#musicFrame'), audio = $('#musicAudio');
+  try {
+    if (frame && m.control === 'yt') {
+      const func = a === 'pause' ? 'pauseVideo' : a === 'play' ? 'playVideo' : a === 'volume' ? 'setVolume' : '';
+      if (func) frame.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args: a === 'volume' ? [Number(v)] : [] }), '*');
+    }
+    if (frame && m.control === 'vimeo') {
+      const method = a === 'pause' ? 'pause' : a === 'play' ? 'play' : a === 'volume' ? 'setVolume' : '';
+      if (method) frame.contentWindow.postMessage(JSON.stringify({ method, value: a === 'volume' ? Number(v) / 100 : undefined }), '*');
+    }
+    if (audio) {
+      audio.volume = clamp((m.volume == null ? 80 : Number(m.volume)) / 100, 0, 1);
+      if (a === 'play') audio.play().catch(() => {});
+      if (a === 'pause') audio.pause();
+    }
+  } catch (e) { /* embedded players may refuse cross-origin commands */ }
+}
+function musicState(patch, broadcast) {
+  S.music = Object.assign({}, S.music, patch, { updated: Date.now() }); save();
+  if (broadcast) send('music', S.music);
+  RENDER.music(); return S.music;
 }
 RENDER.music = () => {
   const box = $('#musicBox'); if (!box) return;
-  box.innerHTML = S.music && S.music.embed
-    ? '<iframe src="' + esc(S.music.embed) + '" title="Shared music" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'
-    : '<p class="empty">Nothing playing yet</p>';
-  if ($('#musicInput') && S.music.url && !$('#musicInput').value) $('#musicInput').value = S.music.url;
+  const m = S.music || {};
+  if (m.embed) box.innerHTML = '<iframe id="musicFrame" src="' + esc(m.embed) + '" title="Shared music" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+  else if (m.control === 'audio' && m.url) box.innerHTML = '<audio id="musicAudio" controls src="' + esc(m.url) + '"></audio>';
+  else if (m.url) box.innerHTML = '<p class="empty">🔗 ' + esc(m.platform || 'Link') + ' — <a href="' + esc(m.url) + '" target="_blank" rel="noopener noreferrer">Open on ' + esc(m.platform || 'the site') + ' ↗</a></p>';
+  else box.innerHTML = '<p class="empty">Nothing playing yet</p>';
+  if ($('#musicInput') && m.url && !$('#musicInput').value) $('#musicInput').value = m.url;
+  const play = $('#musicPlay');
+  if (play) { play.disabled = !m.url; play.textContent = m.playing ? '⏸ Pause' : '▶ Play'; }
+  const vol = $('#musicVol'), val = $('#musicVolVal');
+  const volOk = !!(m.control && ['yt', 'vimeo', 'audio'].includes(m.control));
+  if (vol) { vol.value = m.volume == null ? 80 : m.volume; vol.disabled = !volOk; }
+  if (val) val.textContent = (m.volume == null ? 80 : m.volume) + '%';
+  const st = $('#musicStatus');
+  if (st) st.textContent = m.url
+    ? '♫ ' + (m.platform || 'Link') + ' · ' + (m.playing ? 'playing' : 'paused') + ' · same scene on both phones ♡' +
+      (m.control === 'embed' ? ' — playback and volume live inside the ' + (m.platform || 'platform') + ' player; use ⇄ Sync to restart together.' : '')
+    : 'Pick a link above — YouTube, Vimeo, Spotify, Instagram reel, X video or an audio file.';
+  const open = $('#musicOpen');
+  if (open) { if (m.url) { open.href = m.url; open.textContent = 'Open on ' + (m.platform || 'the site') + ' ↗'; open.classList.remove('hidden'); } else open.classList.add('hidden'); }
   $$('#soundscape [data-scape]').forEach(b => b.classList.toggle('on', b.dataset.scape === S.scape));
   $('#scapeHint').textContent = S.scape ? 'Both of us are listening to ' + S.scape + ' ♡' : 'Quiet for now ♡';
 };
@@ -2328,17 +2515,38 @@ function wireMusic() {
     S.scape = b.dataset.scape; save(); send('scape', S.scape); setScape(S.scape); RENDER.music(); sfx('switch');
   });
   $('#musicBtn').addEventListener('click', () => {
-    const url = $('#musicInput').value.trim();
-    const emb = embedFor(url, 'music');
-    if (!emb) { toast('Paste a YouTube or Vimeo link ♡'); return; }
-    S.music = { url, embed: emb, title: 'Our song' }; save();
-    send('music', S.music); RENDER.music(); sfx('game'); toast('♫ Playing on both phones');
+    const url = $('#musicInput').value.trim(), m = mediaFor(url);
+    if (!m || m.kind === 'link') { toast('Paste a YouTube, Vimeo, Spotify, Instagram reel, X video or audio link ♡'); return; }
+    musicState({ url, embed: m.embed, platform: m.platform, kind: m.kind, control: m.control,
+      title: m.platform + ' for us', playing: true, volume: S.music.volume == null ? 80 : S.music.volume }, true);
+    setTimeout(() => musicApply('play', S.music.volume), 800);
+    sfx('game'); toast('♫ Playing on both phones');
+  });
+  $('#musicPlay').addEventListener('click', () => {
+    if (!S.music.url) return;
+    const playing = !S.music.playing;
+    musicState({ playing }, false);
+    send('musicctl', { a: playing ? 'play' : 'pause', v: S.music.volume, url: S.music.url, updated: S.music.updated });
+    musicApply(playing ? 'play' : 'pause'); sfx('switch');
+    toast(playing ? '▶ Playing together' : '⏸ Paused together');
+  });
+  $('#musicVol').addEventListener('input', e => {
+    const v = clamp(Number(e.target.value), 0, 100);
+    musicState({ volume: v }, false);
+    send('musicctl', { a: 'volume', v, url: S.music.url, updated: S.music.updated });
+    musicApply('volume', v);
+  });
+  $('#musicSync').addEventListener('click', () => {
+    if (!S.music.url) { toast('Pick something to share first ♡'); return; }
+    musicState({}, true);
+    send('musicctl', { a: 'scene', url: S.music.url, playing: S.music.playing, volume: S.music.volume, updated: S.music.updated });
+    setTimeout(() => musicApply(S.music.playing ? 'play' : 'pause'), 800);
+    sfx('tune'); toast('⇄ Same scene, restarted together');
   });
   $('#watchBtn').addEventListener('click', () => {
-    const url = $('#watchInput').value.trim();
-    const emb = embedFor(url, 'watch');
-    if (!emb) { toast('Paste a YouTube or Vimeo link ♡'); return; }
-    S.watch = { url, embed: emb }; save(); send('watch', S.watch); RENDER.watch(); sfx('game'); toast('🍿 Film night on both phones');
+    const url = $('#watchInput').value.trim(), m = mediaFor(url);
+    if (!m || !m.embed) { toast('Paste a YouTube, Vimeo, Instagram reel or X video link ♡'); return; }
+    S.watch = { url, embed: m.embed, updated: Date.now() }; save(); send('watch', S.watch); RENDER.watch(); sfx('game'); toast('🍿 Film night on both phones');
   });
 }
 RENDER.watch = () => {
@@ -2347,7 +2555,22 @@ RENDER.watch = () => {
     ? '<iframe src="' + esc(S.watch.embed) + '" title="Watch together" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'
     : '<p class="empty">No film chosen yet</p>';
 };
-on('music', d => { if (d && d.embed) { S.music = d; save(); RENDER.music(); toast('♫ ' + esc(partnerName) + ' picked a song'); sfx('receive'); } });
+on('music', d => {
+  if (!d || !d.url || (d.updated || 0) < (S.music.updated || 0)) return;
+  S.music = d; save(); RENDER.music();
+  setTimeout(() => musicApply(d.playing ? 'play' : 'pause', d.volume), 800);
+  toast('♫ ' + (partnerName || 'Your person') + ' shared a scene'); sfx('receive');
+});
+on('musicctl', d => {
+  if (!d || !d.a || (d.updated || 0) < (S.music.updated || 0)) return;
+  if (d.a === 'volume') S.music.volume = Number(d.v);
+  else if (d.a === 'play') S.music.playing = true;
+  else if (d.a === 'pause') S.music.playing = false;
+  else if (d.a === 'scene') { RENDER.music(); }
+  S.music.updated = d.updated || Date.now(); save(); RENDER.music();
+  musicApply(d.a, d.v);
+  sfx('receive');
+});
 on('watch', d => { if (d && d.embed) { S.watch = d; save(); RENDER.watch(); toast('🍿 Film night!'); sfx('receive'); } });
 on('scape', d => { if (typeof d === 'string') { S.scape = d; save(); setScape(d); RENDER.music(); } });
 let scapeNodes = [];
@@ -3056,7 +3279,7 @@ const KIND_LABEL = { photo: 'Photo', text: 'Note', youtube: 'YouTube', reel: 'In
 
 function readAccounts() { return readJSON(ACCOUNTS_KEY, {}) || {}; }
 function writeAccounts(map) { try { localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(map)); } catch (e) {} }
-function setPartnerAccount(a) { if (a && typeof a === 'object') { partnerAccount = a; if (typeof RENDER.profile === 'function') RENDER.profile(); } }
+function setPartnerAccount(a) { if (a && typeof a === 'object') { partnerAccount = a; if (typeof RENDER.profile === 'function') RENDER.profile(); if (typeof renderChatHead === 'function') renderChatHead(); } }
 function guestAccount(name) { return { mode: 'guest', handle: 'guest', dp: '', name: name || 'You', created: today() }; }
 function normalHandle(v) { return String(v || '').trim().replace(/^@+/, '').toLowerCase().replace(/[^a-z0-9._]/g, '').slice(0, 24); }
 
@@ -3357,6 +3580,7 @@ function applyChatTheme() {
     card.dataset.pattern = t.pattern || 'ruled';
     card.dataset.font = t.font || 'hand';
     card.dataset.density = t.density || 'cosy';
+    card.dataset.wall = t.wallpaper ? '1' : '0';
     if (t.wallpaper) card.style.setProperty('--chat-wall', 'url("' + t.wallpaper + '")'); else card.style.removeProperty('--chat-wall');
   }
   const label = (t.preset === 'custom' ? 'Custom' : (THEME_PRESETS[t.preset] || THEME_PRESETS.paper).label);
@@ -3378,6 +3602,7 @@ function renderThemePreview(t) {
   const box = $('#themePreview'); if (!box) return;
   const c = themeCss(t);
   box.style.cssText = 'background:' + c['--chat-bg'] + ';color:' + c['--chat-ink'];
+  if (t.wallpaper) { box.style.backgroundImage = 'url("' + t.wallpaper + '")'; box.style.backgroundSize = 'cover'; box.style.backgroundPosition = 'center'; }
   box.innerHTML = '<div class="tp-row"><div class="tp-bubble">' + 'Hi, my person ♡' + '</div></div>' +
     '<div class="tp-row mine"><div class="tp-bubble mine" style="background:' + c['--chat-me'] + '">Always on the same frequency ✎</div></div>' +
     '<div class="tp-row"><div class="tp-bubble">' + '<span class="tp-react">♥ 2</span>' + '</div></div>' +
@@ -3439,7 +3664,33 @@ function renderChatV2() {
   box.scrollTop = box.scrollHeight;
   $('#chatTag').textContent = S.chat.length + ' notes';
   $('#stickerRow').innerHTML = STICKERS.map(s => '<button type="button" class="sticker" data-sticker="' + esc(s) + '">' + s + '</button>').join('');
-  renderPinned(); renderReplyBar();
+  renderPinned(); renderReplyBar(); renderChatHead();
+}
+function renderChatHead() {
+  const dp = $('#chatDp'); if (!dp) return;
+  const pic = (partnerAccount && partnerAccount.dp) || S.couple.dp || S.account.dp || '';
+  dp.innerHTML = pic ? '<img src="' + esc(pic) + '" alt="Our display picture">' : '<span>♡</span>';
+  dp.classList.toggle('has-story', activeStories().length > 0);
+  $('#chatName').textContent = (partnerAccount && (partnerAccount.name || (partnerAccount.handle && '@' + partnerAccount.handle))) || partnerName || 'Your person';
+  $('#chatPresence').textContent = connected() ? 'on air · same frequency ♡' : 'waiting on our frequency';
+}
+function openPartnerProfile() {
+  const a = partnerAccount || {}, c = S.couple;
+  const pic = a.dp || c.dp || S.account.dp || '';
+  openModal('<h3>♧ ' + esc(a.name || partnerName || 'Your person') + '</h3>' +
+    '<div class="partner-head"><div class="partner-dp">' + (pic ? '<img src="' + esc(pic) + '" alt="Our picture">' : '♡') + '</div>' +
+    '<div><p class="ig-names">@' + esc(a.handle || 'guest') + '</p><p class="hint">' + esc(a.mode === 'account' ? 'Our account' : 'Guest') +
+    (a.created ? ' · since ' + esc(a.created) : '') + '</p></div></div>' +
+    '<hr class="rule"><div class="ig-row"><span>Our little name</span><b>' + esc(c.coupleName || '—') + '</b></div>' +
+    '<div class="ig-row"><span>Bio</span><b>' + esc(c.bio || 'Two hearts, one frequency ✎') + '</b></div>' +
+    '<div class="ig-row"><span>City</span><b>' + esc(c.city || '—') + '</b></div>' +
+    '<div class="ig-row"><span>Status</span><b>' + esc(c.status || '—') + '</b></div>' +
+    '<div class="btn-row"><button class="btn primary" id="ppProfile">▦ View our profile</button>' +
+    (activeStories().length ? '<button class="btn" id="ppStories">◉ Their stories</button>' : '') +
+    '<button class="btn ghost" data-close>Close</button></div>', (box, close) => {
+      const p = $('#ppProfile', box); if (p) p.addEventListener('click', () => { close(); go('profile'); });
+      const st = $('#ppStories', box); if (st) st.addEventListener('click', () => { close(); openStoryViewer(0); });
+    });
 }
 RENDER.chat = renderChatV2;
 RENDER.themes = () => applyChatTheme();
@@ -3577,13 +3828,167 @@ function wireChatExtras() {
   $('#thWallBtn').addEventListener('click', () => $('#thWallInput').click());
   $('#thWallInput').addEventListener('change', e => {
     const f = e.target.files && e.target.files[0]; if (!f) return;
-    compressImage(f, 900, d => { if (d) { setChatTheme({ preset: 'custom', wallpaper: d }); toast('🖼 Our wallpaper is set'); } });
+    compressImage(f, 1200, d => {
+      if (d) { setChatTheme({ preset: 'custom', wallpaper: d }); toast('🖼 Our wallpaper is set'); }
+      else { toast('That picture could not be used — try a JPG or PNG ♡'); sfx('error'); }
+    });
     e.target.value = '';
   });
+  $('#thWallRemove').addEventListener('click', () => { setChatTheme({ wallpaper: '' }); sfx('tick'); toast('Wallpaper removed'); });
+  $('#chatDp').addEventListener('click', openPartnerProfile);
+  $('#chatProfileBtn').addEventListener('click', openPartnerProfile);
 }
 function applyChatThemePreviewOnly(t) {
   const prev = S.chatTheme; S.chatTheme = Object.assign({}, prev, t);
   themeDraft = t; applyChatTheme(); themeDraft = t; S.chatTheme = prev;
+}
+
+
+/* ---------------------------------------------------------- 26. stories & notes (photo-feed style) */
+const STORY_MS = 24 * 60 * 60 * 1000;
+const NOTE_EMOJI = ['♡', '✦', '☕', '🌙', '🎵', '🥰', '📻', '☺'];
+let pendingStoryPhoto = '', storyTimer = null, storyObserver = null;
+function activeStories() { return (S.stories || []).filter(x => x && Date.now() - (x.ts || 0) < STORY_MS); }
+function activeNotes() { return (S.notes || []).filter(x => x && Date.now() - (x.ts || 0) < STORY_MS); }
+function myNote() { return activeNotes().find(n => n.from === S.name); }
+function storyPic(a) { return (a && a.dp) || S.couple.dp || ''; }
+RENDER.igExtras = () => {
+  const stories = activeStories(), notes = activeNotes();
+  const dp = $('#igDp'); if (dp) dp.classList.toggle('has-story', stories.length > 0);
+  const cd = $('#chatDp'); if (cd) cd.classList.toggle('has-story', stories.length > 0);
+  const tag = $('#storyTag'); if (tag) tag.textContent = stories.length + (stories.length === 1 ? ' story' : ' stories');
+  const row = $('#igStoryRow');
+  if (row) {
+    const authors = Array.from(new Set(stories.map(s => s.from)));
+    row.innerHTML = '<button type="button" class="ig-story me" data-story="add"><span class="ig-story-pic">' +
+      (S.account.dp || S.couple.dp ? '<img src="' + esc(S.account.dp || S.couple.dp) + '" alt="Our picture">' : '♡') +
+      '</span><small>＋ Your story</small></button>' +
+      authors.map(a => {
+        const p = a === S.name ? (S.account.dp || S.couple.dp) : ((partnerAccount && partnerAccount.dp) || S.couple.dp);
+        return '<button type="button" class="ig-story" data-story="view:' + esc(a) + '"><span class="ig-story-pic">' +
+          (p ? '<img src="' + esc(p) + '" alt="Story">' : '✦') + '</span><small>' + esc(a === S.name ? 'Your story' : (a || 'Our story')) + '</small></button>';
+      }).join('');
+  }
+  const nb = $('#igNotes');
+  if (nb) {
+    const mine = myNote(), theirs = notes.find(n => n.from !== S.name);
+    const bubble = (n, who) => n ? '<button type="button" class="ig-note" data-note="' + who + '"><span>' + esc(n.emoji || '♡') +
+      '</span><b>' + esc(n.from) + '</b><small>' + esc(n.text || '') + '</small></button>' : '';
+    nb.innerHTML = (bubble(mine, 'self') || '<button type="button" class="ig-note empty" data-note="self"><span>＋</span><b>' + esc(S.name) + '</b><small>Add a note…</small></button>') +
+      (bubble(theirs, 'them') || '<span class="ig-note-wait">Waiting for their note ♡</span>');
+  }
+  const hint = $('#storyHint');
+  if (hint) hint.textContent = stories.length || notes.length
+    ? 'Stories and notes fade after 24 hours. Tap a circle to watch a story, or a note to read it.'
+    : 'Add the first story or leave a tiny note for your person ✎';
+};
+function openStoryViewer(start) {
+  const stories = activeStories();
+  if (!stories.length) { toast('No stories right now — add the first one ✎'); return; }
+  clearTimeout(storyTimer);
+  let i = clamp(Number(start) || 0, 0, stories.length - 1);
+  const show = () => {
+    const s = stories[i];
+    const html = '<div class="story-view">' +
+      '<div class="story-bars">' + stories.map((x, k) => '<i class="' + (k < i ? 'seen' : k === i ? 'on' : '') + '"></i>').join('') + '</div>' +
+      '<div class="story-by"><b>' + esc(s.from || 'Us') + '</b><span>' + esc(fmtDay(s.ts)) + '</span>' +
+      '<button class="btn ghost small" data-close>✕</button></div>' +
+      '<div class="story-media"' + (s.media ? '' : ' style="background:linear-gradient(150deg,var(--tint),var(--hi))"') + '>' +
+      (s.media && /^data:image\//.test(s.media) ? '<img src="' + esc(s.media) + '" alt="Our story">' :
+        '<p class="story-text">' + esc(s.caption || s.text || 'A little moment ♡') + '</p>') + '</div>' +
+      (s.media && s.caption ? '<p class="note" style="display:block;margin-top:9px">' + esc(s.caption) + '</p>' : '') +
+      '<div class="btn-row"><button class="btn ghost small" data-st="prev">←</button>' +
+      '<button class="btn small" data-st="seen">♡ Seen</button>' +
+      '<button class="btn ghost small" data-st="next">→</button></div></div>';
+    openModal(html, (box, close) => {
+      box.addEventListener('click', e => {
+        const b = e.target.closest('[data-st]'); if (!b) return;
+        if (b.dataset.st === 'prev') { i = (i - 1 + stories.length) % stories.length; show(); }
+        else if (b.dataset.st === 'next') { i = (i + 1) % stories.length; show(); }
+        else {
+          const cur = S.stories.find(x => x && x.id === s.id); if (!cur) return;
+          const viewers = (cur.viewers || []).slice();
+          if (!viewers.includes(S.name)) viewers.push(S.name);
+          updateItem('stories', cur.id, { viewers }); sfx('heart'); toast('♡ Seen');
+        }
+      });
+    });
+    clearTimeout(storyTimer);
+    storyTimer = setTimeout(() => { if (i + 1 < stories.length) { i++; show(); } }, 6500);
+  };
+  show();
+}
+function openStoryComposer() {
+  pendingStoryPhoto = '';
+  openModal('<h3>＋ Add a story</h3><p class="hint">A little moment that fades after 24 hours.</p>' +
+    '<label class="label" for="storyCaption" style="margin-top:8px">Caption</label><textarea class="field" id="storyCaption" maxlength="160" placeholder="Today, we…"></textarea>' +
+    '<div class="btn-row"><button class="btn ghost small" id="storyPhotoPick">🖼 Choose a photo</button><span class="hint" id="storyPhotoHint">Or post a text story</span></div>' +
+    '<div class="btn-row"><button class="btn primary" id="storyPublish">✦ Share story</button><button class="btn ghost" data-close>Not now</button></div>', (box, close) => {
+      $('#storyPhotoPick', box).addEventListener('click', () => $('#storyPhotoInput').click());
+      $('#storyPublish', box).addEventListener('click', () => {
+        const caption = $('#storyCaption', box).value.trim().slice(0, 160);
+        if (!caption && !pendingStoryPhoto) { toast('Add a caption or a photo first ✎'); return; }
+        addItem('stories', { media: pendingStoryPhoto, caption, kind: pendingStoryPhoto ? 'photo' : 'text', viewers: [] });
+        close(); sfx('gift'); hearts(5); toast('◉ Story shared for 24 hours');
+      });
+    });
+}
+function openNoteComposer() {
+  const mine = myNote();
+  openModal('<h3>✎ Leave a note</h3><p class="hint">A tiny thought at the top of our profile, like a photo-feed note. Gone after 24 hours.</p>' +
+    '<div class="chips" id="noteEmoji">' + NOTE_EMOJI.map((e, i) => '<button type="button" class="chip' + ((mine ? mine.emoji : NOTE_EMOJI[0]) === e ? ' on' : '') + '" data-note-emoji="' + esc(e) + '">' + e + '</button>').join('') + '</div>' +
+    '<input class="field" id="noteText" maxlength="60" placeholder="Thinking of you…" value="' + esc(mine ? mine.text : '') + '">' +
+    '<div class="btn-row"><button class="btn primary" id="noteSave">♡ Share note</button>' +
+    (mine ? '<button class="btn ghost small" id="noteRemove">Remove</button>' : '') + '<button class="btn ghost" data-close>Not now</button></div>', (box, close) => {
+      let emoji = mine ? (mine.emoji || NOTE_EMOJI[0]) : NOTE_EMOJI[0];
+      $('#noteEmoji', box).addEventListener('click', e => {
+        const b = e.target.closest('[data-note-emoji]'); if (!b) return;
+        emoji = b.dataset.noteEmoji; $$('#noteEmoji .chip', box).forEach(x => x.classList.toggle('on', x === b)); sfx('tick');
+      });
+      $('#noteSave', box).addEventListener('click', () => {
+        const text = $('#noteText', box).value.trim().slice(0, 60);
+        if (!text) { toast('Write a tiny note first ✎'); return; }
+        if (mine) updateItem('notes', mine.id, { text, emoji, ts: Date.now() });
+        else addItem('notes', { text, emoji });
+        close(); sfx('heart'); toast('✎ Note left for your person');
+      });
+      const rm = $('#noteRemove', box);
+      if (rm) rm.addEventListener('click', () => { removeItem('notes', mine.id); close(); sfx('tick'); toast('Note removed'); });
+    });
+}
+function wireStories() {
+  $('#storyAddBtn').addEventListener('click', openStoryComposer);
+  $('#noteAddBtn').addEventListener('click', openNoteComposer);
+  $('#storyViewBtn').addEventListener('click', () => openStoryViewer(0));
+  $('#storyPhotoInput').addEventListener('change', e => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    compressImage(f, 720, d => {
+      pendingStoryPhoto = d || '';
+      $('#storyPhotoHint').textContent = d ? '🖼 Photo ready' : 'That picture could not be used — try a JPG or PNG';
+      const h = $('#storyHint'); if (h) h.textContent = d ? '🖼 Photo ready — tap “Share story”' : 'Could not read that picture ♡';
+    });
+    e.target.value = '';
+  });
+  $('#igStoryRow').addEventListener('click', e => {
+    const b = e.target.closest('[data-story]'); if (!b) return;
+    if (b.dataset.story === 'add') openStoryComposer();
+    else {
+      const who = b.dataset.story.slice(5), stories = activeStories();
+      const at = stories.findIndex(x => x.from === who);
+      openStoryViewer(at < 0 ? 0 : at);
+    }
+    sfx('tick');
+  });
+  $('#igNotes').addEventListener('click', e => {
+    const b = e.target.closest('[data-note]'); if (!b) return;
+    if (b.dataset.note === 'self') openNoteComposer(); else openPartnerProfile();
+  });
+  const dp = $('#igDp');
+  if (dp) dp.addEventListener('click', () => { if (activeStories().length) openStoryViewer(0); else openStoryComposer(); });
+  if (typeof MutationObserver !== 'undefined') {
+    storyObserver = new MutationObserver(() => { if (!$('#modalRoot').children.length) clearTimeout(storyTimer); });
+    storyObserver.observe($('#modalRoot'), { childList: true });
+  }
 }
 
 
@@ -3871,7 +4276,7 @@ function boot() {
   loadState(); applyPrefs(); buildShell();
   wireGlobal(); wireTalk(); wireChat(); wireMusic(); wireBoard(); wireFrames(); wireGifts(); wireSurprise();
   wireWish(); wireGames(); wireBoardGames(); wireNotes(); wireKeepsakes(); wireCounts(); wirePet(); wireReminders(); wireExtras();
-  wireProfile(); wireChatExtras(); renderSavedAccounts();
+  wireProfile(); wireChatExtras(); wireStories(); renderSavedAccounts();
   $('#nameInput').value = S.name || ''; $('#keyInput').value = S.key || '';
   goLobby(); renderAll(); updatePresence();
   setInterval(() => { checkReminders(); dailyCoin(); }, 30000);

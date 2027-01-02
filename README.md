@@ -95,6 +95,9 @@ two of you can see it:
 - Each post opens with its media/embed, caption, likes, comments, save and
   delete; an "Edit profile" sheet handles every detail, and "Share profile"
   shows the QR invite.
+- **Stories & Notes**: 24-hour photo or text stories with a gradient ring,
+  progress bars and "seen" marks, plus short photo-feed-style notes at the top
+  of the profile. Both sync to the other phone.
 
 ### 💬 The chat system
 
@@ -105,10 +108,28 @@ two of you can see it:
 - **Chat themes**: five presets (Notebook, Midnight, Rose, Sage, Fountain pen)
   plus a full custom studio — wallpaper colour, both bubble colours, accent,
   handwriting, paper pattern (ruled / dotted / grid / plain), spacing and a
-  **custom wallpaper picture**. Themes sync to your person.
+  **custom wallpaper picture** (which now takes priority over the paper
+  pattern and can be removed). Themes sync to your person.
+- A **display picture header** at the top of the chat box: your person's DP,
+  name and presence, with a **Profile** button that opens a partner-profile
+  sheet (handle, bio, city, status, a shortcut to our profile and their stories).
 - Extras added along the way: message search, pinned message banner, copy,
   message info, seen ticks, clear-chat-for-me, typing indicator, stickers,
   photos and voice notes.
+
+### ♫ Music together
+
+Paste a **YouTube, Vimeo, Spotify, Instagram reel, X video or direct audio**
+link (spellings fixed — it's "Vimeo"). The same scene opens on both phones:
+
+- **Play / Pause** and a **volume slider** synced over the peer link; YouTube
+  and Vimeo players are driven through their embedded player APIs, direct
+  audio through HTML5 audio.
+- **⇄ Sync our scene** restarts the same link, play state and volume on both
+  phones so you're watching/listening to the same moment.
+- Spotify, Instagram and X embeds keep playback/volume inside their own player
+  (cross-origin embeds cannot be controlled from our page); the app says so
+  honestly and syncs the same link and scene instead.
 
 ### Ten little things for two
 
@@ -212,9 +233,10 @@ changes. `manifest.webmanifest` makes it installable on a phone.
 The rebuilt app was validated with `node --check` on every inlined script,
 css-tree parsing of the single stylesheet, a 168-check core jsdom harness
 covering every station and interaction, a 78-check accounts/profile/chat
-harness and a 27-check two-device sync simulation on a fake PeerJS cloud
-(including profile, posts, themes and message edits/deletes), duplicate-id /
-nested-button audits and a live HTTP check. No
+harness, a 46-check music/chat-DP/wallpaper/stories harness and a 33-check
+two-device sync simulation on a fake PeerJS cloud (including music scenes,
+play/pause, volume, stories, notes, profile, posts, themes and message
+edits/deletes), duplicate-id / nested-button audits and a live HTTP check. No
 real-device voice call or real-browser media test is included in those checks.
 
 ## Files
