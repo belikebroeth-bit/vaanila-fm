@@ -4,9 +4,9 @@
    internet to connect with your person. */
 'use strict';
 
-const CACHE = 'vaanila-fm-duo';
+const CACHE = 'vaanila-fm-doodle';
 // Still a single self-contained index.html (styles, scripts and art inlined);
-// bumped so the complete DUO UI reaches installed home-screen copies.
+// bumped so the doodle notebook skin reaches installed home-screen copies.
 const SHELL = [
   './',
   'index.html',

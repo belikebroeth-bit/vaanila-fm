@@ -1,12 +1,12 @@
 {
   "name": "Vaanila FM — Just us, on air",
   "short_name": "Vaanila FM",
-  "description": "A little station for two. One secret key, live voice and text, a couple dashboard, shared moods, sound effects, games, gifts, letters, daily rituals and a real-store wishlist.",
+  "description": "A hand-drawn notebook for two. One secret key, live voice and text, a doodle couple dashboard, shared pen colours, sound effects, games, gifts, letters, daily rituals and a real-store wishlist.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#f8f5f0",
-  "theme_color": "#f8f5f0",
+  "background_color": "#fbf7ee",
+  "theme_color": "#fbf7ee",
   "icons": [
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
