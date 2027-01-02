@@ -1479,6 +1479,69 @@ body.in-room .toast{bottom:calc(82px + env(safe-area-inset-bottom))!important}
   .duo-sheet,.duo-spot,.duo-home,.duo-nav-item{animation:none!important}
 }
 
+
+
+/* ============================================================
+   DUO — compact station header
+   Less vertical space before the app on every screen.
+   ============================================================ */
+.sky{padding-bottom:0!important}
+.site-head{min-height:48px!important;padding:6px 18px!important}
+.brand .bname{font-size:21px!important}
+.logo-mark{width:32px!important;height:32px!important}
+.fx-dock-btn{width:32px!important;height:32px!important;font-size:13px!important}
+.header-pill{padding:5px 10px!important;font-size:8.5px!important}
+.duo-station{padding:5px 10px!important;font-size:8.8px!important}
+
+/* lobby: tighter hero + slim dial */
+.hero-copy{padding:16px 18px 0!important}
+.eyebrow{font-size:8.5px!important}
+.hero-copy h1{font-size:clamp(32px,4.8vw,52px)!important;line-height:1.02!important}
+.hero-copy .lede{font-size:12px!important;line-height:1.5!important;margin:8px auto 0!important;max-width:560px}
+.dial-bar{height:36px!important;margin:10px auto 0!important;max-width:560px}
+.dial-ticks{top:6px!important;height:14px!important}
+.dial-bar::after{top:22px!important}
+.dial-nums{bottom:2px!important;height:10px!important}
+.dial-needle{top:2px!important;height:22px!important}
+.dial-needle::before{width:9px!important;height:9px!important;left:-4px!important;top:-5px!important}
+.freq-line{margin:6px 16px 0!important;gap:8px!important}
+.freq-line .mono-label{font-size:8px!important}
+.freq-line #freqPreview{font-size:15px!important}
+
+/* room: one compact frequency strip, no second dial, no spacer */
+#roomView .dial-bar,
+#roomView > div[style*="height:30px"]{display:none!important}
+.room-head{margin:8px auto 0!important;padding:8px 14px!important;max-width:960px;border-radius:14px!important}
+.room-head .mono-label{font-size:8px!important}
+.room-freq-big{font-size:24px!important;margin-top:0!important}
+.btn-leave{padding:5px 10px!important;font-size:11px!important}
+.signed-block .note{display:none!important}
+.duo-rail{padding-top:60px!important}
+.duo-home{margin-bottom:14px!important}
+
+@media(max-width:640px){
+  .site-head{min-height:46px!important;padding:5px 12px!important}
+  .brand .bname{font-size:18px!important}
+  .logo-mark{width:30px!important;height:30px!important}
+  .fx-dock-btn{width:30px!important;height:30px!important;font-size:12px!important}
+  .hero-copy{padding:12px 14px 0!important}
+  .hero-copy h1{font-size:32px!important}
+  .hero-copy .lede{font-size:11.5px!important}
+  .dial-bar{height:32px!important;margin:9px 10px 0!important}
+  .freq-line{margin:5px 12px 0!important}
+  .room-head{margin:6px 10px 0!important;padding:7px 11px!important}
+  .room-freq-big{font-size:21px!important}
+  .duo-home{padding:18px 16px!important}
+}
+@media(min-width:1024px){
+  .site-head{min-height:50px!important;padding:7px 30px!important}
+  .hero-copy{padding:20px 20px 0!important}
+  .hero-copy h1{font-size:clamp(40px,4vw,56px)!important}
+  .dial-bar{height:38px!important}
+  .duo-rail{padding-top:62px!important}
+  .room-head{padding:9px 18px!important}
+}
+
 </style>
 </head>
 <body>
