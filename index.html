@@ -1152,6 +1152,60 @@ body.simple .dock{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
   .arcade-modes .chip{font-size:11px}
 }
 
+/* ============================================================
+   23 · FULL-SCREEN PLAY SURFACE
+   ============================================================ */
+.arcade-full{
+  position:fixed;inset:0;z-index:95;overflow:auto;background:var(--paper);
+  background-image:
+    repeating-linear-gradient(to bottom,transparent 0 31px,rgba(43,57,71,.05) 31px 32px),
+    radial-gradient(circle at 12% 8%,var(--tint),transparent 48%),
+    radial-gradient(circle at 92% 78%,rgba(246,227,160,.3),transparent 46%);
+}
+.arcade-full.on{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.arcade-full:fullscreen{width:100vw;height:100vh}
+body.arcade-playing .dock,body.arcade-playing .topbar{display:none}
+.arcade-full .dg-stage{
+  position:static;width:min(1100px,100%);max-height:100%;margin:0;padding:14px 16px 12px;
+  border:0;border-radius:0;background:transparent;box-shadow:none;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+}
+.arcade-full .dg-stage-head{width:100%;justify-content:center;flex-wrap:wrap;padding-right:52px}
+.arcade-full .dg-stage-head h3{flex:0 1 auto;text-align:center;font-size:clamp(20px,3vw,29px)}
+.arcade-full .dg-how{max-width:70ch;text-align:center;margin:0}
+.arcade-full .arcade-modes{margin:2px 0 4px;justify-content:center}
+.arcade-full .arcade-hud{margin:2px 0 4px;padding:5px 14px;font-size:18px}
+.arcade-full .arcade-wrap{
+  width:min(96vw,120vh,1000px);max-width:100%;padding:0;border:0;border-radius:0;
+  background:transparent;box-shadow:none;flex:0 0 auto;
+}
+.arcade-full #arcadeCanvas{
+  width:100%;height:auto;aspect-ratio:5/3;border:2.4px dashed var(--line);border-radius:14px;
+  box-shadow:3px 4px 0 rgba(43,57,71,.12);
+}
+.arcade-full .arcade-actions{margin:2px 0;min-height:34px}
+.arcade-full #gameStage > .btn-row{margin-top:4px;gap:8px}
+.arcade-full #gameStage .dg-score{margin-top:2px}
+.arcade-exit{
+  position:absolute;top:12px;right:14px;z-index:3;display:inline-flex;align-items:center;gap:5px;
+  padding:6px 12px;border:1.8px solid var(--ink);border-radius:99px;background:var(--card);
+  font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink);box-shadow:var(--sketch-sm);
+}
+.arcade-exit:hover{background:var(--accent);color:#fffdf6}
+.arcade-exit:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(max-width:640px){
+  .arcade-full .dg-stage{padding:10px 8px 8px;gap:4px}
+  .arcade-full .dg-stage-head{padding-right:46px}
+  .arcade-full .dg-how{font-size:10.5px}
+  .arcade-full .arcade-modes .chip{font-size:10px;padding:3px 8px}
+  .arcade-full .arcade-hud{font-size:14px}
+  .arcade-full .arcade-wrap{width:min(98vw,105vh)}
+  .arcade-full #gameStage > .btn-row .btn{font-size:11px;padding:5px 9px}
+  .arcade-exit{top:8px;right:8px;padding:5px 9px;font-size:9px}
+  .arcade-exit span{display:none}
+}
+
 </style>
 </head>
 <body data-pen="blush">
@@ -1689,6 +1743,7 @@ body.simple .dock{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 <nav class="dock" id="dock" aria-label="Main navigation"></nav>
 <div class="sheet-back hidden" id="sheetBack"></div>
 <div class="sheet hidden" id="sheet"></div>
+<div id="arcadeFull" class="arcade-full hidden" aria-label="Full screen game"></div>
 <div id="modalRoot"></div>
 <div class="heart-layer" id="heartLayer" aria-hidden="true"></div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -1948,6 +2003,8 @@ function wireBackGuard() {
     /* Android-style: back closes an open sheet before it moves anywhere. */
     const root = $('#modalRoot');
     if (root && root.firstElementChild) { closeModal(); pushPane(curPane); return; }
+    /* In a full-screen game the back button exits the game first. */
+    if (AC.cur) { closeGame(); pushPane(curPane); return; }
     const target = (e.state && e.state.vfmPane) || 'lobby';
     if (target !== 'lobby') { backToPane(target); return; } // normal back between stations
     if (!inRoom()) { goLobby(); return; }
@@ -2855,7 +2912,7 @@ const ARCADE = [
     how: 'Our full chess board lives in the board-games station — this tile opens it with the pieces ready.' }
 ];
 const gameByIdA = id => ARCADE.find(g => g.id === id);
-const AC = { cur: null, cat: 'all', q: '', fav: false, mode: 'bot', raf: 0, ctx: null,
+const AC = { cur: null, full: false, cat: 'all', q: '', fav: false, mode: 'bot', raf: 0, ctx: null,
   partner: null, challenge: null, results: {}, hudHtml: '', actionsHtml: '' };
 
 /* ---------------------------------------------------------- world factory */
@@ -3762,7 +3819,8 @@ function worldScore(w) {
 
 /* -------------------------------------------------------------- stage UI */
 function stageHtml() {
-  return '<div class="dg-stage-head"><button class="btn ghost small" data-act="back" type="button">← Games</button>' +
+  return '<button type="button" class="arcade-exit" data-act="back" aria-label="Exit full screen and return to games">✕ <span>Exit</span></button>' +
+    '<div class="dg-stage-head"><button class="btn ghost small" data-act="back" type="button">← Games</button>' +
     '<h3 id="arcadeTitle"></h3><span class="tag" id="arcadeTag"></span></div>' +
     '<p class="dg-how" id="arcadeHow"></p>' +
     '<div class="arcade-modes" role="group" aria-label="How to play">' +
@@ -3864,6 +3922,34 @@ function startArcade() {
   };
   AC.raf = window.requestAnimationFrame ? requestAnimationFrame(tick) : setTimeout(() => tick(Date.now()), 33);
 }
+function enterArcadeFull() {
+  const box = $('#arcadeFull'), st = $('#gameStage');
+  if (!box || !st) return;
+  if (st.parentNode !== box) box.appendChild(st);
+  box.classList.remove('hidden'); box.classList.add('on');
+  document.body.classList.add('arcade-playing');
+  AC.full = true;
+  /* Real fullscreen when the browser allows it; the fixed overlay works
+     everywhere else (and in installed/PWA copies without the API). */
+  try {
+    if (box.requestFullscreen) {
+      const p = box.requestFullscreen({ navigationUI: 'hide' });
+      if (p && p.catch) p.catch(() => {});
+    }
+  } catch (e) { /* keep the CSS fullscreen surface */ }
+}
+function exitArcadeFull() {
+  const box = $('#arcadeFull'), st = $('#gameStage'), hub = $('#gamesHub');
+  AC.full = false;
+  if (box) { box.classList.add('hidden'); box.classList.remove('on'); }
+  document.body.classList.remove('arcade-playing');
+  if (st && hub && st.parentNode !== hub) hub.appendChild(st);
+  try {
+    if (document.fullscreenElement && document.exitFullscreen) {
+      const p = document.exitFullscreen(); if (p && p.catch) p.catch(() => {});
+    }
+  } catch (e) {}
+}
 function openGame(g, opts) {
   if (!g) return;
   if (g.kind === 'route') { if (typeof bgPick === 'function') bgPick(g.cfg.board, false); go('board'); sfx('game'); return; }
@@ -3872,7 +3958,7 @@ function openGame(g, opts) {
   AC.mode = mode;
   AC.cur = { g: g, seed: seed, mode: mode, w: newWorld(g, seed, mode), last: 0 };
   AC.results[seed] = AC.results[seed] || {};
-  renderStage(); startArcade();
+  enterArcadeFull(); renderStage(); startArcade();
   send('arcade', { a: mode === 'remote' ? 'challenge' : 'play', id: g.id, seed: seed, from: S.name || 'You' });
   sfx('game'); haptic(12);
   try { $('#gameStage').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
@@ -3897,6 +3983,7 @@ function setMode(m) {
 }
 function closeGame() {
   stopArcade(); AC.cur = null; AC.ctx = null;
+  exitArcadeFull();
   $('#gameStage').classList.add('hidden');
   send('arcade', { a: 'close' });
   renderGameGrid();
@@ -4025,6 +4112,10 @@ function wireGames() {
   document.addEventListener('keyup', e => {
     if (!AC.cur) return;
     worldKey(AC.cur.w, e.key === ' ' ? ' ' : e.key, false);
+  });
+  document.addEventListener('fullscreenchange', () => {
+    /* Browser/OS fullscreen exit (Esc, gesture) returns to the games list. */
+    if (AC.cur && AC.full && !document.fullscreenElement) closeGame();
   });
 }
 
@@ -5210,7 +5301,11 @@ function wireGlobal() {
     $('#keyInput').value = k; sfx('tick'); toast('✦ A key made just for us');
   });
   $('#leaveBtn').addEventListener('click', leaveRoom);
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeSheet(); $('#penMenu').classList.add('hidden'); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') {
+    closeSheet(); $('#penMenu').classList.add('hidden');
+    const mr = $('#modalRoot');
+    if (AC.cur && !(mr && mr.firstElementChild)) closeGame();
+  } });
 }
 function boot() {
   loadState(); applyPrefs(); buildShell();

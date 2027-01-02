@@ -4,9 +4,9 @@
    internet to connect with your person. */
 'use strict';
 
-const CACHE = 'vaanila-fm-leave-station';
+const CACHE = 'vaanila-fm-fullscreen-games';
 // Still a single self-contained index.html (styles, scripts and art inlined);
-// bumped so the station leave guard reaches installed copies.
+// bumped so full-screen play reaches installed copies.
 const SHELL = [
   './',
   'index.html',
