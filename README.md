@@ -1,8 +1,8 @@
-# 📻 Vaanila FM — signal
+# 📻 Vaanila FM — doodle radio
 
 > **Two hearts, one frequency.**
-> A private little radio for two people, rebuilt from zero as a midnight
-> radio studio. Inspired by the Tamil film *Irandu Vaanam* (2026).
+> A private little radio for two people, drawn from zero as a bright
+> hand-drawn doodle radio. Inspired by the Tamil film *Irandu Vaanam* (2026).
 
 Enter the **same secret key** on both phones and everything you do lands on
 the same frequency: live voice, chat, shared music scenes, duels, gifts,
@@ -27,31 +27,30 @@ as soon as the link opens, so nothing is missed.
 
 > இரண்டு வானம், ஒரே அலைவரிசை — *Two skies, one wave.*
 
-## ✦ The "signal" design — written from zero
+## ✎ The "doodle radio" design — bright, hand-drawn, zero glow
 
-The previous notebook interface is gone. Not restyled — **replaced**: new
-layout, new type, new colours, new components, new interactions. One idea
-carries the whole app: *two people, tuned to one frequency.*
+The interface is a bright paper world built around one idea: *a little FM
+station two people run together.*
 
-- **Midnight studio** — a deep night-sky backdrop with drifting aurora
-  light, a hand-scattered star field and fine grain, so the dark never
-  bands.
-- **Signal palette** — warm ember, rose, aurora violet and mint. Pick your
-  **signal colour** (the ✦ button) and it syncs to their phone like a
-  shared pen.
-- **Glass surfaces** — frosted panels, hairline borders, layered elevation,
-  one accent gradient reserved for the thing that matters right now.
-- **Dial typography** — Unbounded for display, Manrope for reading, Space
-  Mono for frequencies, timers and day counters. Noto Sans Tamil for the
-  தமிழ் tagline.
-- **Live waveform** — the home dial and the call screen carry a breathing
-  bar-wave; during a call it follows your real microphone level.
-- **Beacon** — the header orb shows the link at a glance: amber pulse while
-  tuning, green ring when you are linked.
-- **Layout** — a grouped station rail on desktop, a floating glass dock on
-  phones, and a "More" sheet with every station.
-- Motion is springy but restrained; `prefers-reduced-motion` and a **calm
-  mode** switch dial everything back.
+- **White paper background** with faint pencil-dot speckles and scattered
+  ink doodles (squiggles, hearts, stars) — nothing dark, nothing glowing.
+- **Hand-drawn everything** — wobbly ink borders (every card, button and
+  field has its own slightly-crooked hand-drawn radius), flat offset
+  "ink shadow" instead of glows, washi-tape accents on special cards.
+- **Radio motifs** — a doodle radio mascot (lobby, header, app icon), an
+  ON AIR rubber stamp in the header, frequency digits on the dial, a
+  breathing waveform, and a squiggle divider under the logo.
+- **Marker palette** — coral (default), sun, leaf and grape. The ✦ button
+  changes *our colour* and it syncs to their phone like a shared pen.
+- **Type** — Caveat for headings, Patrick Hand for buttons and labels,
+  Nunito for reading, Space Mono for frequencies and timers. Noto Sans
+  Tamil for the தமிழ் tagline.
+- **One-tap navigation** — the Home screen carries a full **station map**:
+  eight big doodle tiles that jump straight to Voice, Chat, Music, Play,
+  Gifts, Keepsakes, Us and Profile. The phone dock keeps five favourites
+  plus "More"; desktops get a friendly rail.
+- Motion is light and springy (stamps bounce, tiles tilt);
+  `prefers-reduced-motion` and a calm-mode switch dial everything back.
 
 ## ♡ Stations
 
@@ -149,13 +148,14 @@ picked up so re-tuning is one tap.
 Open `index.html` directly, or serve the folder statically
 (`python3 -m http.server`). For Render, use `render.yaml` — a static site
 with no build command. `sw.js` caches the app shell and handles optional
-push notifications; the cache version is bumped whenever the shell changes.
+push notifications; the cache version is bumped whenever the shell changes
+(current: `vaanila-fm-doodle-v1`).
 `manifest.webmanifest` makes it installable on a phone.
 
 ## ✅ Checks
 
 The rebuilt app was validated with `node --check` on the app script, a CSS
-brace-balance pass on the single stylesheet, and a **53-check two-phone
+brace-balance pass on the single stylesheet, and a **56-check two-phone
 jsdom harness** that boots two simulated phones on a fake PeerJS cloud and
 exercises: lobby validation and key generation, host/join pairing with
 snapshot resync, partner presence and beacons, chat send/typing/unread
